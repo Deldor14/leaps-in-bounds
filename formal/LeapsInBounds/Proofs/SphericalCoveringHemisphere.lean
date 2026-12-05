@@ -39,14 +39,18 @@ public theorem exists_unit_nonpos_inner {E : Type*} [NormedAddCommGroup E]
     · simpa using (le_of_not_ge h : 0 ≤ ⟪x (Fin.last n), u⟫)
     · simp [hz i]
 
-public theorem lower : SphericalCovering.RadicalLowerBound 3 [(90, 1)] 1 := by
+/-- Up to three nonempty caps on the unit sphere require radius at least 90 degrees. -/
+public theorem lower_of_lt_three {n : ℕ} (hn : n < 3) :
+    SphericalCovering.LowerBound (n + 1) 90 := by
   intro b x hx
-  obtain ⟨y, hy, hn⟩ := exists_unit_nonpos_inner (n := 2) (by simp) x
+  obtain ⟨y, hy, hn⟩ := exists_unit_nonpos_inner (by simpa using hn) x
   obtain ⟨i, hi⟩ := hx.2 y hy
   have h := (inner_nonpos_iff_pi_div_two_le_angle.mp (hn i)).trans hi
-  suffices 90 ≤ b by simpa [radical] using this
   by_contra! hlt
   have := mul_pos (sub_pos.mpr hlt) pi_pos
   linarith
+
+public theorem lower : SphericalCovering.RadicalLowerBound 3 [(90, 1)] 1 := by
+  simpa [SphericalCovering.RadicalLowerBound, radical] using lower_of_lt_three (n := 2) (by decide)
 
 end LeapsInBounds.Proofs.SphericalCoveringHemisphere
