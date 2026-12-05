@@ -1,0 +1,15 @@
+constant: tammes-4
+bound: upper
+value: '109.4712206345'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.TammesTetrahedron
+  theorem: LeapsInBounds.Proofs.TammesTetrahedron.upper
+submitted_by: Deldor14
+date: 2026-12-05
+source: fejes-toth-1942
+notes: >-
+  The squared norm of the sum of four unit vectors forces a pair with inner
+  product at least -1/3. An alternating-series estimate for the sine gives
+  the stated rational upper enclosure in degrees. Formalized with OpenAI
+  Codex using Mathlib.
