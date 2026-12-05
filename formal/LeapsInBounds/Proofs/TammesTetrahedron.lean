@@ -64,7 +64,8 @@ public theorem sine_lower {t : ℝ} (ht : 0 ≤ t) (ht' : t ≤ 1) (k : ℕ) :
   apply dec.alternating_series_le_tendsto _ k
   simpa [f, mul_div_assoc] using (hasSum_sin t).tendsto_sum_nat
 
-private theorem cosine_bound : cos (109.4712206345 * π / 180) ≤ -(1 / 3) := by
+/-- A rational upper enclosure in degrees for the tetrahedral packing angle. -/
+public theorem cosine_bound : cos (109.4712206345 * π / 180) ≤ -(1 / 3) := by
   let t : ℝ := 0.339836909454284
   have poly := sine_lower (t := t) (by norm_num [t]) (by norm_num [t]) 3
   have third : 1 / 3 ≤ sin t := le_trans (by norm_num [t, sum_range_succ, Nat.factorial]) poly
