@@ -8,8 +8,9 @@ import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic
 
 /-! A parity refinement of sphere packing in the binary cube.
-After puncturing a distance-four code of length 15, every noncenter is
-within distance one of an uncovered word. Counting this cover gives 1024. -/
+After puncturing a distance-four code of odd length `n ≥ 3`, every noncenter
+is within distance one of an uncovered word. Counting this cover gives the
+upper bound `2^(n-1) / (n+1)` with natural division. -/
 
 namespace LeapsInBounds.Proofs.BinaryCodeEvenPacking
 
@@ -99,20 +100,22 @@ public theorem odd_packing_count [Fintype ι] (R C : Finset (Finset ι)) (odd : 
   simp only [card_univ, Fintype.card_finset] at total complement
   exact ⟨H.card, sizeB ▸ total, by omega⟩
 
-private abbrev Mask := Finset (Fin 14)
-private def ball := insert (∅ : Mask) ((univ : Mask).powersetCard 1)
-private theorem ball_card : ball.card = 15 := by
+private abbrev Mask (k : ℕ) := Finset (Fin k)
+private def ball (k : ℕ) := insert (∅ : Mask k) ((univ : Mask k).powersetCard 1)
+private theorem ball_card (k : ℕ) : (ball k).card = k + 1 := by
   simp [ball, card_insert_of_notMem, card_powersetCard]
 
-private theorem ball_small {x : Mask} (h : x ∈ ball) : x.card ≤ 1 := by
+private theorem ball_small {k : ℕ} {x : Mask k} (h : x ∈ ball k) : x.card ≤ 1 := by
   rcases mem_insert.mp h with rfl | hx
   · simp
   · exact (mem_powersetCard.mp hx).2.le
 
-private abbrev Separated (C : Finset Mask) := ∀ a ∈ C, ∀ b ∈ C, a ≠ b → 3 ≤ (a ∆ b).card
+private abbrev Separated {k : ℕ} (C : Finset (Mask k)) :=
+  ∀ a ∈ C, ∀ b ∈ C, a ≠ b → 3 ≤ (a ∆ b).card
 
-private theorem mask_bound (C : Finset Mask) (sep : Separated C) : C.card ≤ 1024 := by
-  have disj : (C : Set Mask).PairwiseDisjoint (translate ball) := by
+private theorem mask_bound {k : ℕ} (hk : 0 < k) (odd : Odd (k + 1))
+    (C : Finset (Mask k)) (sep : Separated C) : C.card ≤ 2 ^ k / (k + 2) := by
+  have disj : (C : Set (Mask k)).PairwiseDisjoint (translate (ball k)) := by
     intro a ha b hb hab
     apply disjoint_left.mpr
     intro z hz hz'
@@ -123,17 +126,21 @@ private theorem mask_bound (C : Finset Mask) (sep : Separated C) : C.card ≤ 10
     have := ball_small (mem_translate.mp hz')
     have := sep a ha b hb hab
     omega
-  obtain ⟨holes, volume, cover⟩ := odd_packing_count ball C (by rw [ball_card]; decide) disj
+  obtain ⟨holes, volume, cover⟩ := odd_packing_count (ball k) C (by rwa [ball_card]) disj
   rw [ball_card, Fintype.card_fin] at volume cover
-  omega
+  apply (Nat.le_div_iff_mul_le (by omega)).mpr
+  by_contra! h
+  have scaled := congrArg (· * (k + 1)) volume
+  have strict := Nat.mul_lt_mul_of_pos_left h hk
+  nlinarith only [scaled, cover, strict]
 
-private def bits (x : Fin 15 → Fin 2) : Mask := univ.filter (fun i => x i.succ ≠ 0)
+private def bits {k : ℕ} (x : Fin (k + 1) → Fin 2) : Mask k := univ.filter (fun i => x i.succ ≠ 0)
 
-private theorem separated_bits {x y : Fin 15 → Fin 2} (d : 4 ≤ hammingDist x y) :
+private theorem separated_bits {k : ℕ} {x y : Fin (k + 1) → Fin 2} (d : 4 ≤ hammingDist x y) :
     3 ≤ (bits x ∆ bits y).card := by
   unfold hammingDist at d
   rw [Fin.card_filter_univ_succ'] at d
-  have sub : (univ.filter fun i : Fin 14 => x i.succ ≠ y i.succ) ⊆ bits x ∆ bits y := by
+  have sub : (univ.filter fun i : Fin k => x i.succ ≠ y i.succ) ⊆ bits x ∆ bits y := by
     intro i hi
     have h := (mem_filter.mp hi).2
     simp only [mem_symmDiff, bits, mem_filter, mem_univ, true_and, ne_eq, not_not]
@@ -143,9 +150,14 @@ private theorem separated_bits {x y : Fin 15 → Fin 2} (d : 4 ≤ hammingDist x
   have le := card_le_card sub
   split_ifs at d <;> omega
 
-public theorem upper : BinaryCode.UpperBound 15 4 1024 := by
+/-- Parity-refined sphere packing for binary distance-four codes of odd
+length at least three. Natural division takes the floor. -/
+public theorem odd_length_upper {n : ℕ} (hn : 3 ≤ n) (odd : Odd n) :
+    BinaryCode.UpperBound n 4 (2 ^ (n - 1) / (n + 1)) := by
+  obtain _ | k := n
+  · omega
   intro C hC
-  have b := mask_bound (C.image bits) (by
+  have b := mask_bound (k := k) (by omega) odd (C.image bits) (by
     intro a ha b hb hab
     obtain ⟨x, hx, rfl⟩ := mem_image.mp ha
     obtain ⟨y, hy, rfl⟩ := mem_image.mp hb
@@ -156,5 +168,17 @@ public theorem upper : BinaryCode.UpperBound 15 4 1024 := by
     by_contra hn
     have d := separated_bits (hC x hx y hy hn)
     simp [he] at d
+
+public theorem upper : BinaryCode.UpperBound 15 4 1024 :=
+  odd_length_upper (by decide) (by decide)
+
+public theorem upper_19 : BinaryCode.UpperBound 19 4 13107 :=
+  odd_length_upper (by decide) (by decide)
+
+public theorem upper_23 : BinaryCode.UpperBound 23 4 174762 :=
+  odd_length_upper (by decide) (by decide)
+
+public theorem upper_27 : BinaryCode.UpperBound 27 4 2396745 :=
+  odd_length_upper (by decide) (by decide)
 
 end LeapsInBounds.Proofs.BinaryCodeEvenPacking

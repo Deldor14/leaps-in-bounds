@@ -1,0 +1,13 @@
+constant: binary-code-27-4
+bound: upper
+value: 2396745
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCodeEvenPacking
+  theorem: LeapsInBounds.Proofs.BinaryCodeEvenPacking.upper_27
+submitted_by: Deldor14
+date: 2026-12-06
+notes: >-
+  Formalized with Codex. The parity refinement of radius-one packing after
+  puncturing gives floor(2^26/28) = 2396745. The registry's literature
+  upper bound is 2396736.

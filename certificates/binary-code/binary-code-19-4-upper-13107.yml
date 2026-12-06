@@ -1,0 +1,13 @@
+constant: binary-code-19-4
+bound: upper
+value: 13107
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCodeEvenPacking
+  theorem: LeapsInBounds.Proofs.BinaryCodeEvenPacking.upper_19
+submitted_by: Deldor14
+date: 2026-12-06
+notes: >-
+  Formalized with Codex. The parity refinement of radius-one packing after
+  puncturing gives floor(2^18/20) = 13107. The registry's literature
+  upper bound is 13104.
