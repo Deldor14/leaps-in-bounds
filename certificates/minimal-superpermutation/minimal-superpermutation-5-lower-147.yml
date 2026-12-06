@@ -1,0 +1,15 @@
+constant: minimal-superpermutation-5
+bound: lower
+value: 147
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.SuperpermutationRotations
+  theorem: LeapsInBounds.Proofs.SuperpermutationRotations.lower_5
+submitted_by: Deldor14
+date: 2026-12-06
+source: ashlock-tillotson-1993
+notes: >-
+  Formalized with OpenAI Codex. Selected occurrences of distinct permutations
+  cannot fill 6 consecutive starts, since successive permutation windows
+  rotate and repeat after 5 steps. This specializes the classical rotation
+  lower bound.
