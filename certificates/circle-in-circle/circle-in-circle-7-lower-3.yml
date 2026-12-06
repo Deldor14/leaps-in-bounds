@@ -1,0 +1,13 @@
+constant: circle-in-circle-7
+bound: lower
+value: '3'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CircleInCircleSeven
+  theorem: LeapsInBounds.Proofs.CircleInCircleSeven.lower_seven
+submitted_by: Deldor14
+date: 2026-12-06
+notes: >-
+  Any six disks selected from a packing of seven satisfy the same packing
+  hypotheses. The six-disk lower bound therefore applies. Formalized with
+  OpenAI Codex.
