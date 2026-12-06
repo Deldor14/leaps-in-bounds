@@ -1,0 +1,15 @@
+constant: binary-code-9-4
+bound: upper
+value: 20
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCodeNineFour
+  theorem: LeapsInBounds.Proofs.BinaryCodeNineFour.upper
+submitted_by: Deldor14
+date: 2026-12-06
+source: best-et-al-1976
+notes: >-
+  Formalized with Codex from the degree-one and degree-two sign constraints
+  in Theorem 6 of Best, Brouwer, MacWilliams, Odlyzko and Sloane. For a
+  hypothetical 21-word code, counting squared inner products by rows gives
+  at most 4452, while counting by columns gives at least 4500.
