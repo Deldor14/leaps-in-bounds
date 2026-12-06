@@ -1,0 +1,14 @@
+constant: degree-diameter-19-2
+bound: upper
+value: 360
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.DegreeDiameterModFive
+  theorem: LeapsInBounds.Proofs.DegreeDiameterModFive.upper_19_2
+submitted_by: Deldor14
+date: 2026-12-06
+source: erdos-fajtlowicz-hoffman-1980
+notes: >-
+  Formalized with OpenAI Codex by specializing the diameter-two trace
+  obstruction for degrees congruent to four modulo five. This certifies the
+  historical bound 360; the literature also gives the stronger bound 359.
