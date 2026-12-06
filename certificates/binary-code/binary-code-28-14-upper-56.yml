@@ -1,0 +1,13 @@
+constant: binary-code-28-14
+bound: upper
+value: 56
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCodeShortening
+  theorem: LeapsInBounds.Proofs.BinaryCodeShortening.upper_28_14
+submitted_by: Deldor14
+date: 2026-12-06
+source: brouwer-binary-codes-table
+notes: >-
+  Formalized with OpenAI Codex. Partition by the first bit and delete it in each class.
+  Each shortened code has at most 28 words by the length-27 Plotkin bound.

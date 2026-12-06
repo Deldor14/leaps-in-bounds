@@ -1,0 +1,13 @@
+constant: binary-code-25-14
+bound: upper
+value: 8
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCodeShortening
+  theorem: LeapsInBounds.Proofs.BinaryCodeShortening.upper_25_14
+submitted_by: Deldor14
+date: 2026-12-06
+source: brouwer-binary-codes-table
+notes: >-
+  Formalized with OpenAI Codex. Among 9 words, the sum of pairwise distances would be at least
+  504, while the 25 binary columns contribute at most 500 in total.

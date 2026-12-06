@@ -1,0 +1,13 @@
+constant: binary-code-22-12
+bound: upper
+value: 12
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCodeShortening
+  theorem: LeapsInBounds.Proofs.BinaryCodeShortening.upper_22_12
+submitted_by: Deldor14
+date: 2026-12-06
+source: brouwer-binary-codes-table
+notes: >-
+  Formalized with OpenAI Codex. Among 13 words, the sum of pairwise distances would be at least
+  936, while the 22 binary columns contribute at most 924 in total.

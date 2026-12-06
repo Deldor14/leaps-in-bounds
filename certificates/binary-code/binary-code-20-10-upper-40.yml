@@ -1,0 +1,13 @@
+constant: binary-code-20-10
+bound: upper
+value: 40
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCodeShortening
+  theorem: LeapsInBounds.Proofs.BinaryCodeShortening.upper_20_10
+submitted_by: Deldor14
+date: 2026-12-06
+source: best-et-al-1976
+notes: >-
+  Formalized with OpenAI Codex. Partition by the first bit and delete it in each class.
+  Each shortened code has at most 20 words by the length-19 Plotkin bound.

@@ -1,0 +1,13 @@
+constant: binary-code-15-8
+bound: upper
+value: 16
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCodeShortening
+  theorem: LeapsInBounds.Proofs.BinaryCodeShortening.upper_15_8
+submitted_by: Deldor14
+date: 2026-12-06
+source: best-et-al-1976
+notes: >-
+  Formalized with OpenAI Codex. Among 17 words, the sum of pairwise distances would be at least
+  1088, while the 15 binary columns contribute at most 1080 in total.
