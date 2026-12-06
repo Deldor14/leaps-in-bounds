@@ -1,0 +1,14 @@
+constant: ramsey-3-6
+bound: upper
+value: 18
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.Ramsey36
+  theorem: LeapsInBounds.Proofs.Ramsey36.upper
+submitted_by: Deldor14
+date: 2026-12-05
+notes: >-
+  Classical upper bound of Kéry (1964). Adapted with OpenAI Codex from
+  Mayank Kejriwal's MIT-licensed Lean proof (small-ramsey-lean, commit
+  8b95565298eb8dc503310ae7ba4ee92bc1373f85), using this registry's
+  upper bounds for R(3,4) and R(3,5).
