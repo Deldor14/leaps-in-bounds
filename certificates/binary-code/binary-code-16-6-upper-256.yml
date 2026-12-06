@@ -1,0 +1,14 @@
+constant: binary-code-16-6
+bound: upper
+value: 256
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCodeSixteenSix
+  theorem: LeapsInBounds.Proofs.BinaryCodeSixteenSix.upper
+submitted_by: Deldor14
+date: 2026-12-06
+source: best-et-al-1976
+notes: >-
+  Formalized with OpenAI Codex by counting weighted neighborhoods after
+  puncturing. Each codeword contributes total weight 640, and every word
+  in the 15-cube receives weight at most five.
