@@ -1,0 +1,14 @@
+constant: binary-code-16-4
+bound: upper
+value: 2048
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCodeSixteenFour
+  theorem: LeapsInBounds.Proofs.BinaryCodeSixteenFour.upper
+submitted_by: Deldor14
+date: 2026-12-06
+source: best-et-al-1976
+notes: >-
+  Formalized with OpenAI Codex using the registry's punctured packing
+  lemma. Deleting a coordinate leaves disjoint radius-one balls in
+  length fifteen, giving at most 32768 / 16 = 2048 codewords.
