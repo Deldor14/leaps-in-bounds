@@ -9,4 +9,4 @@ These notes cover both `busy-beaver-shift` and `busy-beaver-ones`.
 
 ## Upper bounds
 
-The exact values for n ≤ 5 were proved by exhaustive enumeration with non-halting deciders: BB(5) in Coq by bbchallenge (2024). Nothing is in Lean here yet. BB(1) ≤ 1 is a short Lean proof (a 1-state machine that doesn't halt on its first step reads a blank cell forever). BB(2) and beyond need a verified decider for cyclers and translated cyclers, a substantial project.
+The exact values for n ≤ 5 were proved by exhaustive enumeration with non-halting deciders: BB(5) in Coq by bbchallenge (2024). BB(2) ≤ 6 is certified in Lean (`BusyBeaver2Upper`, adapted from ldy985's proof in Left to Solve PR 134): `decide +kernel` checks all 13^4 two-state tables, each of which either halts within 7 steps or has a closed set of abstract configurations (the state, the head symbol, and on each side the next cell, if known, and whether the rest is blank) with no halting transition. BB(1) ≤ 1 is a short Lean proof (a 1-state machine that doesn't halt on its first step reads a blank cell forever). BB(3) and beyond need a verified decider for cyclers and translated cyclers, a substantial project.

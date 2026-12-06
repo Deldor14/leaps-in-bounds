@@ -1,0 +1,11 @@
+constant: cage-9-5
+bound: upper
+value: 96
+kind: witness
+witness:
+  format: sparse6
+  data: ':~?@___?@`??B_OMS@_uJCGcR`o}KCggMa@Ea@`mHGGo]a@qJGW[^a`uLExG]cAEMFXK_cPqNFw?FB`S[GqiBA`CWFqWlKGOJC`c_Hqy@A?{UFQOjKRIAAP?VFaSkKgSKCpg`IA{oLGWFA?cIAoq?@`KXFqSj_oWOE`sfIgOEBp_`Gqq@@`GVFA_l__WPDQ?cJwSEB`W]HayZF@s]Fq?`Lg?KCPWZHqoy_ocNDPkgJb]CA@KVEqWiMwCJB`_ZHQ{w__gQE`kbIrqD@p?XEqOlMYGbHASeHqa?Ao{YFaGl_ooMDq?aIwOIC@W[Ga}@APCXGQGi__[RE@saJgSGC`S^GaqLB_{OCPGRNSQ?A_sVGQOmOSiBA?sXFaKnNceCB?sTFQSlOca@@osYGAWkNs]AAosUFq_iOsYDAOsWFA[jOCUSDPWVE@cYPG?HC`O\Ha|E_okRD@ocJCaC@pCSFa_jQgCKC@O^GqxD___MDACfJS]DA_{SGASiQYciIqolJa{uSg?GC@__IAc{TGKFC`W`HQczTgOHB`g^HAcyUGCICpS]HqcxSwGKBpc[HacwTWSJCP[\GqcvT~'
+submitted_by: himin397
+date: 2026-12-05
+source: jorgensen-2005
+notes: 'Points are the pairs (x, y) other than (0, 0) over GF(7) and lines the pairs [a, b] other than [0, 0], with (x, y) on [a, b] when a x + b y = 1: the projective plane of order 7 without a point, a line not through it, the points of that line and the lines through that point. Point (x, y) is vertex 7x + y - 1 and line [a, b] is vertex 48 + 7a + b - 1. Two points on a line through (0, 0), or two parallel lines, have no common neighbour, and each such class is {3^t v : t in Z_6} for a representative v, taken as (1, m) for m in 0..6 or (0, 1), for points and lines alike. Inside each class of points, 3^s v and 3^t v are joined when {s, t} is an edge of G, and inside each class of lines when it is an edge of H, where G = [0-1, 1-2, 2-3, 3-4, 4-5, 5-0] and H = [0-2, 2-4, 4-1, 1-5, 5-3, 3-0] are 2-regular graphs of girth at least 5 on Z_6. A 4-cycle through two points of a class and two lines of a class would need an edge of G and an edge of H with the same difference up to sign, and the differences in G are {1} and in H are {2, 3}. A 9-regular graph of girth 5 on 96 vertices, the order of the bound this page credits to Jørgensen (2005), whose paper wasn''t read; this graph was found here and wasn''t compared with his. Built and checked by Claude Fable 5.2, an AI agent.'
