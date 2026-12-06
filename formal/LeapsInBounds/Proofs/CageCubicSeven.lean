@@ -70,7 +70,7 @@ private theorem three_walks (G : SimpleGraph V) [DecidableRel G.Adj]
   simpa [hc] using Nat.add_le_add_right hs 3
 
 private theorem walk_inequality (G : SimpleGraph V) [DecidableRel G.Adj]
-    (hd : ∀ v, G.degree v = 3) (hg : G.egirth = 7) (v w : V) :
+    (hd : ∀ v, G.degree v = 3) (hdiam : ∀ u v, ∃ p : G.Walk u v, p.length ≤ 3) (v w : V) :
     let A : Mat := G.adjMatrix ℕ
     (J + (3 : ℕ) • (1 : Mat) + (5 : ℕ) • A) v w ≤ ((1 : Mat) + A + A ^ 2 + A ^ 3) v w := by
   classical
@@ -87,7 +87,7 @@ private theorem walk_inequality (G : SimpleGraph V) [DecidableRel G.Adj]
     · have h3 := three_walks G hd ha
       simp only [SimpleGraph.adjMatrix_apply, Matrix.one_apply, ite_eq_right he, ite_eq_left ha]
       omega
-    · obtain ⟨p, hp⟩ := short_walk G hd hg v w
+    · obtain ⟨p, hp⟩ := hdiam v w
       have hw : 0 < (G.adjMatrix ℕ ^ p.length) v w := by
         rw [G.adjMatrix_pow_apply_eq_card_walk]
         exact Fintype.card_pos_iff.mpr ⟨⟨p, rfl⟩⟩
@@ -108,7 +108,7 @@ private theorem pow_mul_ones (G : SimpleGraph V) [DecidableRel G.Adj]
     rw [pow_succ', Matrix.mul_assoc, ih, Matrix.mul_smul, one_step, smul_smul, pow_succ]
 
 private theorem walk_identity (G : SimpleGraph V) [DecidableRel G.Adj]
-    (hd : ∀ v, G.degree v = 3) (hg : G.egirth = 7) :
+    (hd : ∀ v, G.degree v = 3) (hdiam : ∀ u v, ∃ p : G.Walk u v, p.length ≤ 3) :
     let A : Mat := G.adjMatrix ℕ
     1 + A + A ^ 2 + A ^ 3 = J + (3 : ℕ) • (1 : Mat) + (5 : ℕ) • A := by
   let A : Mat := G.adjMatrix ℕ
@@ -124,7 +124,7 @@ private theorem walk_identity (G : SimpleGraph V) [DecidableRel G.Adj]
     simp [Matrix.one_apply, ← Finset.mul_sum, r1, rows, J, V]
   apply Matrix.ext
   intro v w
-  exact ((Finset.sum_eq_sum_iff_of_le (fun x _ => walk_inequality G hd hg v x)).mp
+  exact ((Finset.sum_eq_sum_iff_of_le (fun x _ => walk_inequality G hd hdiam v x)).mp
     (hsum v).symm w (mem_univ w)).symm
 
 private theorem trace_recurrence (A : Mat) (k : ℕ)
@@ -141,14 +141,15 @@ private theorem trace_recurrence (A : Mat) (k : ℕ)
 
 private theorem residue : (528 : ZMod 7) ≠ (0 : ZMod 7) ^ 7 := by decide
 
-private theorem no_twenty_two (G : SimpleGraph V) [DecidableRel G.Adj]
-    (hd : ∀ v, G.degree v = 3) (hg : G.egirth = 7) : False := by
+/-- The cubic Moore graph of diameter three on 22 vertices does not exist. -/
+public theorem no_cubic_diameter_three (G : SimpleGraph (Fin 22)) [DecidableRel G.Adj]
+    (hd : ∀ v, G.degree v = 3) (hdiam : ∀ u v, ∃ p : G.Walk u v, p.length ≤ 3) : False := by
   let A : Mat := G.adjMatrix ℕ
   let t (k : ℕ) := Matrix.trace (A ^ k)
   have recurrence (k : ℕ) :
       t k + t (k + 1) + t (k + 2) + t (k + 3) =
         3 ^ k * 22 + 3 * t k + 5 * t (k + 1) :=
-    trace_recurrence A k (walk_identity G hd hg) (pow_mul_ones G hd k)
+    trace_recurrence A k (walk_identity G hd hdiam) (pow_mul_ones G hd k)
   have t0 : t 0 = 22 := by simp [t, V]
   have t1 : t 1 = 0 := by simp [t, A]
   have t2 : t 2 = 66 := by
@@ -185,6 +186,6 @@ public theorem lower : Cage.LowerBound 3 7 24 := by
   simp [hd] at parity
   have heq : m = 22 := by omega
   subst m
-  exact no_twenty_two G hd hG.2
+  exact no_cubic_diameter_three G hd (short_walk G hd hG.2)
 
 end LeapsInBounds.Proofs.CageCubicSeven
