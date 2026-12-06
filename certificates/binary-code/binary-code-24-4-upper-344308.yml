@@ -1,0 +1,15 @@
+constant: binary-code-24-4
+bound: upper
+value: 344308
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCodeJohnson24
+  theorem: LeapsInBounds.Proofs.BinaryCodeJohnson24.upper
+submitted_by: Deldor14
+date: 2026-12-06
+source: johnson-1971
+notes: >-
+  Formalized with OpenAI Codex using Johnson's punctured packing bound.
+  A triple packing on 23 coordinates leaves at least four pairs. These
+  give four holes at distance two from each center, and each hole lies
+  at distance two from at most eleven centers.
