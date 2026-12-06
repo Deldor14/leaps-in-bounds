@@ -1,0 +1,15 @@
+constant: unit-distance-6
+bound: upper
+value: 9
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.UnitDistanceSix
+  theorem: LeapsInBounds.Proofs.UnitDistanceSix.upper
+submitted_by: Deldor14
+date: 2026-12-05
+notes: >-
+  The neighbours of a vertex form a forest on at most five points
+  (Winkler, arXiv:2610.40725, section 2, property P2). Cubing the translated
+  complex coordinates excludes odd cycles, and Mathlib's intersection theorem
+  for two circles excludes a four-cycle. Counting at a high-degree vertex gives
+  the classical bound recorded by Schade (1993). Formalized with OpenAI Codex.

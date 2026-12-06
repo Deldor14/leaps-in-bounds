@@ -1,0 +1,14 @@
+constant: unit-distance-4
+bound: upper
+value: 5
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.UnitDistanceFour
+  theorem: LeapsInBounds.Proofs.UnitDistanceFour.upper
+submitted_by: Deldor14
+date: 2026-12-05
+notes: >-
+  Four mutually unit-distant points would give three planar vectors with
+  nonsingular Gram matrix. The proof first excludes a four-clique in the
+  unit-distance graph of any planar set, then counts edges on four vertices.
+  Formalized with OpenAI Codex for the classical bound recorded by Schade (1993).
