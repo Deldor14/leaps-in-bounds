@@ -6787,6 +6787,11 @@ equiangular-lines-4-lower-6:
   checker: 4add530bb776547d1323d338cfeb6aa6b5c5a6f0
   verified_by: daniel-munro
   date: '2026-12-01'
+equiangular-lines-4-upper-6:
+  sha256: 03d92e2db35442c7d2130c9d65fb0fcc26707aa90a25d5cbf9b8cdc18f1b6558
+  checker: ec96c55091fcd295071867ccc25e2a6696a6c68b
+  verified_by: daniel-munro
+  date: '2026-12-06'
 equiangular-lines-40-lower-276:
   sha256: a385d7d877eb97cb88ad23c0f81fd8c978a47662546f0675f00861e7b1030e61
   checker: 4e92d71d5dfb64ba0af58aa9ce90694ee6a13e2d
