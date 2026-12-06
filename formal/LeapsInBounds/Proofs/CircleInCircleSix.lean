@@ -60,18 +60,23 @@ public theorem close_directions {k : ℕ} (a : Fin (k+2) → ℝ)
   rw [cos_add_two_pi] at hc
   exact (separated (p 0) (p last) (p.injective.ne ne)).not_ge hc
 
-/-- Six packed unit disks require a container of radius at least three. -/
-public theorem lower_six : RadicalLowerBound 6 [(3, 1)] 1 := by
-  intro R c hc
-  let z (i : Fin 6) : ℂ := ⟨c i 0, c i 1⟩
-  let a (i : Fin 6) := (z i).arg
-  obtain ⟨i,j,hij,hangle⟩ := close_directions (k := 4) a
+private theorem radial_bound {x y ρ g : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y)
+    (ord : x ≤ y) (bound : y^2 ≤ ρ^2) (hg : g ≤ 1/2) :
+    x^2+y^2-2*x*y*g ≤ (2-2*g)*ρ^2 := by
+  have factor : 0 ≤ (1-2*g)*y + x := add_nonneg (mul_nonneg (by linarith) hy) hx
+  nlinarith only [mul_nonneg (sub_nonneg.mpr ord) factor,
+    mul_nonneg (show 0 ≤ 2-2*g by linarith) (sub_nonneg.mpr bound)]
+
+/-- A squared separation inequality for packed unit disks when a closest pair
+of directions has cosine at least `g`, for `g ≤ 1/2`. -/
+public theorem packing_separation {k : ℕ} {R g : ℝ} {c : Fin (k+2) → Plane}
+    (hc : IsPacking R c) (hg : g ≤ 1/2) (hangle' : g ≤ cos (2*π/((k:ℝ)+2))) :
+    4 ≤ (2-2*g)*(R-1)^2 := by
+  let z (i : Fin (k+2)) : ℂ := ⟨c i 0, c i 1⟩
+  let a (i : Fin (k+2)) := (z i).arg
+  obtain ⟨i,j,hij,hangle⟩ := close_directions (k := k) a
     (fun t => (Complex.neg_pi_lt_arg _).le) (fun t => Complex.arg_le_pi _)
-  have angle : 1/2 ≤ cos (a i - a j) := by
-    convert hangle using 1
-    norm_num
-    rw [show 2*π/6 = π/3 by ring, cos_pi_div_three]
-  have norms (t : Fin 6) : ‖z t‖^2 = c t 0 ^ 2 + c t 1 ^ 2 := by
+  have norms (t : Fin (k+2)) : ‖z t‖^2 = c t 0 ^ 2 + c t 1 ^ 2 := by
     rw [Complex.sq_norm, Complex.normSq_apply]; dsimp [z]; ring
   have dot : ‖z i‖ * ‖z j‖ * cos (a i - a j) = c i 0*c j 0 + c i 1*c j 1 := by
     rw [cos_sub]
@@ -79,16 +84,26 @@ public theorem lower_six : RadicalLowerBound 6 [(3, 1)] 1 := by
       _ = (‖z i‖*cos (a i))*(‖z j‖*cos (a j)) + (‖z i‖*sin (a i))*(‖z j‖*sin (a j)) := by ring
       _ = _ := by simp only [a, Complex.norm_mul_cos_arg, Complex.norm_mul_sin_arg]; rfl
   have strong := mul_nonneg (mul_nonneg (norm_nonneg (z i)) (norm_nonneg (z j)))
-    (sub_nonneg.mpr angle)
-  obtain ⟨hR,hi⟩ := center_norm_sq (hc.2.1 i)
+    (sub_nonneg.mpr (hangle'.trans hangle))
+  have hi := (center_norm_sq (hc.2.1 i)).2
   have hj := (center_norm_sq (hc.2.1 j)).2
   have hd := four_le_dist_sq hc hij
-  have big : 4 ≤ (R-1)^2 := by
-    rcases le_total ‖z i‖ ‖z j‖ with ord | ord
-    · nlinarith only [hd, hj, norms i, dot, strong,
-        mul_nonneg (norm_nonneg (z i)) (sub_nonneg.mpr ord)]
-    · nlinarith only [hd, hi, norms j, dot, strong,
-        mul_nonneg (norm_nonneg (z j)) (sub_nonneg.mpr ord)]
+  rcases le_total ‖z i‖ ‖z j‖ with ord | ord
+  · have bound := radial_bound (norm_nonneg (z i)) (norm_nonneg (z j)) ord
+      ((norms j).le.trans hj) hg
+    nlinarith only [hd, norms i, norms j, dot, strong, bound]
+  · have bound := radial_bound (norm_nonneg (z j)) (norm_nonneg (z i)) ord
+      ((norms i).le.trans hi) hg
+    nlinarith only [hd, norms i, norms j, dot, strong, bound]
+
+/-- Six packed unit disks require a container of radius at least three. -/
+public theorem lower_six : RadicalLowerBound 6 [(3, 1)] 1 := by
+  intro R c hc
+  have hR := (center_norm_sq (hc.2.1 0)).1
+  have big := packing_separation (k := 4) hc (le_refl (1/2 : ℝ)) (by
+    norm_num
+    rw [show 2*π/6 = π/3 by ring, cos_pi_div_three])
+  norm_num at big
   have order : (2 : ℝ) ≤ R-1 :=
     (sq_le_sq₀ (by norm_num) (by linarith)).mp (by linarith)
   simpa [radical] using (show (3 : ℝ) ≤ R by linarith)
