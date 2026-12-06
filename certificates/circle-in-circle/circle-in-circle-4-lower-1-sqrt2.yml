@@ -1,0 +1,14 @@
+constant: circle-in-circle-4
+bound: lower
+value: '1+\sqrt{2}'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CircleInCircleFour
+  theorem: LeapsInBounds.Proofs.CircleInCircleFour.lower_four
+submitted_by: Deldor14
+date: 2026-12-06
+notes: >-
+  The four-disk bound is due to M. G. Greening in the solutions to E1921.
+  Among four planar center vectors some pair has nonnegative dot product.
+  Their squared distance is at least four and at most twice (R-1)^2.
+  Formalized with OpenAI Codex.
