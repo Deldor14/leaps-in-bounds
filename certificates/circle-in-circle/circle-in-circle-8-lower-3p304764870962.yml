@@ -1,0 +1,15 @@
+constant: circle-in-circle-8
+bound: lower
+value: '3.304764870962'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CircleInCircleEight
+  theorem: LeapsInBounds.Proofs.CircleInCircleEight.lower_eight
+submitted_by: Deldor14
+date: 2026-12-06
+notes: >-
+  The Lean module proves Pirl's exact lower bound 1 + 1/sin(pi/7). At most
+  one center can be in the inner third of the available center radius. The
+  remaining seven yield a close pair in the outer annulus. A cubic for
+  cos(2*pi/7) certifies the rounding down to twelve decimal places.
+  Formalized with OpenAI Codex.
