@@ -14827,6 +14827,11 @@ unit-distance-5-lower-7:
   checker: c3de76d4179d4200352414dbbf879a745b5ed21d
   verified_by: daniel-munro
   date: '2026-12-01'
+unit-distance-5-upper-7:
+  sha256: 210644947b70fe6f0dc386ae4ec9c26aab747bfbbe4addcd4ad2db261862412a
+  checker: a77dd051248c41509bcd77eeb9529be0c8a67281
+  verified_by: daniel-munro
+  date: '2026-12-05'
 unit-distance-6-lower-9:
   sha256: 807f34adbff072997ef3505f9951b86f47b1da7355be4d1d9a0750c3779c0a33
   checker: c3de76d4179d4200352414dbbf879a745b5ed21d
