@@ -14472,6 +14472,11 @@ tammes-3-lower-120:
   checker: 710f80125d550773b29dfc1c62cf1bd7cfaea49d
   verified_by: daniel-munro
   date: '2026-11-17'
+tammes-3-upper-120:
+  sha256: 7b7ae1b5791c892e3544ace14a6cdfbe19e06177018df3ae7e925fe4d0edc39e
+  checker: e1b756110b80051d2fffd8c8c4904b8c3f347e29
+  verified_by: daniel-munro
+  date: '2026-12-06'
 tammes-30-lower-38p59711595:
   sha256: f3c987f50013a0becf78f1591de1ae196d00112d7d28d15cdb7ec504198b6b68
   checker: 710f80125d550773b29dfc1c62cf1bd7cfaea49d
