@@ -7,7 +7,7 @@ import Mathlib.Tactic.IntervalCases
 # The upper bound W(2, 4) ≤ 35
 
 The finite search certificates below are the two binary decision trees
-`cert24a` and `cert24b` in [xor2k's Left to Solve proof](https://github.com/lefttosolve2/open-math-agents/blob/5aab6e2bb08741992b0277a9a0d2f13de2f633b8/proofs/wp-values-of-the-van-der-waerden-numbers.lean#L407).
+`cert24a` and `cert24b` in [xor2k's Left to Solve proof](https://github.com/lefttosolve2/open-math-agents/blob/5aab6e2bb08741992b0277a9a0d2f13de2f633b8/proofs/wp-values-of-the-van-der-waerden-numbers.lean#L407) (Apache-2.0).
 The tree shapes and the progressions at the leaves are unchanged. Here the
 leaves store the positive common difference directly. Each branch compares
 a position with the color of position 17. Reflection handles the remaining
