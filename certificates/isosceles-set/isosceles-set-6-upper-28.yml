@@ -1,0 +1,15 @@
+constant: isosceles-set-6
+bound: upper
+value: 28
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.IsoscelesBlokhuis
+  theorem: LeapsInBounds.Proofs.IsoscelesBlokhuis.upper_six
+submitted_by: Deldor14
+date: 2026-12-06
+notes: >-
+  In dimension six, Blokhuis's bound (d+2 choose 2) gives 28, matching the
+  checked construction. Adapted from Eonwoo Yoo's Lean proof in
+  https://github.com/yooeonwoo/erdos-503-blokhuis-lean at commit
+  933e52ac4f7d9a50a9ea76f8b402ba6adc3be962 (Apache-2.0), using the shared
+  set-to-finset transfer. Ported with OpenAI Codex.

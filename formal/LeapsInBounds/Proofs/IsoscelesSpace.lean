@@ -1,6 +1,6 @@
 module
 
-public import LeapsInBounds.Proofs.IsoscelesPlane
+public import LeapsInBounds.Proofs.IsoscelesTransfer
 import LeapsInBounds.Proofs.IsoscelesSpace.Yoo
 
 namespace LeapsInBounds.Proofs.IsoscelesSpace
