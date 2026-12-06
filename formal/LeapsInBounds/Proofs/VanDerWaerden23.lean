@@ -6,7 +6,7 @@ import Mathlib.Tactic.IntervalCases
 /-!
 # A certificate for the upper bound W(2, 3) ≤ 9
 
-This is a replay of `cert23` from [xor2k's Left to Solve proof, line 406](https://github.com/lefttosolve2/open-math-agents/blob/5aab6e2bb08741992b0277a9a0d2f13de2f633b8/proofs/wp-values-of-the-van-der-waerden-numbers.lean#L406).
+This is a replay of `cert23` from [xor2k's Left to Solve proof, line 406](https://github.com/lefttosolve2/open-math-agents/blob/5aab6e2bb08741992b0277a9a0d2f13de2f633b8/proofs/wp-values-of-the-van-der-waerden-numbers.lean#L406) (Apache-2.0).
 A left branch means that the queried position has the color of position four.
 A right branch means it has the other color. Each leaf gives the start and
 positive common difference of a monochromatic triple in positions zero to eight.
