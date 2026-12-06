@@ -642,6 +642,11 @@ binary-code-7-4-lower-8:
   checker: 8f9d055b25ba778d334a49ed04d4692fc744ed38
   verified_by: daniel-munro
   date: '2026-12-03'
+binary-code-7-4-upper-8:
+  sha256: cb4ee0cc7ec1db844e4d4088a5412e195e5ebae87dd9764783761b80304d038a
+  checker: 548cb62f44826d7c78587d0be0f0f9f72ff38624
+  verified_by: daniel-munro
+  date: '2026-12-05'
 binary-code-8-4-lower-16:
   sha256: dfb5f8bd0fd34b3a8da4f56953a0943a3f51085953f8d21d420d98bf1aa2f760
   checker: 8f9d055b25ba778d334a49ed04d4692fc744ed38
