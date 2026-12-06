@@ -12307,6 +12307,11 @@ snake-in-the-box-3-lower-4:
   checker: 0c795a5fe43ff18c5c0e79e8fa9f596ff5a4b746
   verified_by: daniel-munro
   date: '2026-11-08'
+snake-in-the-box-3-upper-4:
+  sha256: e05331cac0ed2d3ba92e4f8b0f92359d66a2a082b8937a1c0801ba8e37e17411
+  checker: dc8ab5df7ffc7614a70d3ee6f549ef2d732fe212
+  verified_by: daniel-munro
+  date: '2026-12-06'
 snake-in-the-box-3-upper-7:
   sha256: 9e0aeaccd7f170819d41ee63f524ebf4776bcbc996d40b12d1c9c4a0c9b37454
   checker: 5af057d28c18484643637ed3cb84d61047407389
