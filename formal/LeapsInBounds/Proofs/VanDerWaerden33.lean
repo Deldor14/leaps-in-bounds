@@ -7,7 +7,7 @@ import Mathlib.Tactic.IntervalCases
 # The upper bound W(3, 3) ≤ 27
 
 The three decision trees are adapted from
-[xor2k's Left to Solve certificate](https://github.com/lefttosolve2/open-math-agents/blob/5aab6e2bb08741992b0277a9a0d2f13de2f633b8/proofs/wp-values-of-the-van-der-waerden-numbers.lean#L409).
+[xor2k's Left to Solve certificate](https://github.com/lefttosolve2/open-math-agents/blob/5aab6e2bb08741992b0277a9a0d2f13de2f633b8/proofs/wp-values-of-the-van-der-waerden-numbers.lean#L409) (Apache-2.0).
 Each internal node inspects one position and has a branch for each color.
 Each leaf records the start and positive common difference of a monochromatic
 progression. We check the trees under three initial assignments around the
