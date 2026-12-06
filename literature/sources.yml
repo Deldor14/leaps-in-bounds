@@ -8942,6 +8942,14 @@ gijswijt-polak-2025:
   notes: "Read v1 (2025-04-02) and v2 (2026-06-19), whose ternary bounds agree. Table 2: K3(8,1) >= 403, K3(9,1) >= 1064, K3(7,2) >= 27, K3(8,2) >= 58, K3(9,2) >= 132, K3(14,2) >= 12323, K3(8,3) >= 16, K3(9,3) >= 31, K3(10,3) >= 61, K3(11,3) >= 129, K3(13,3) >= 640, K3(10,4) >= 18, K3(11,4) >= 34, K3(12,4) >= 65, K3(13,4) >= 130, K3(14,4) >= 273, K3(11,5) >= 12, K3(12,5) >= 21, K3(13,5) >= 37, K3(14,5) >= 69, K3(13,6) >= 14 and K3(14,6) >= 24. These are rounded up from semidefinite programs solved numerically with SDPA-GMP at high precision, not rigorously verified (for example 17.9976 for K3(10,4)). Code at https://github.com/CoveringCodes."
   added_by: daniel-munro
 
+hashimoto-2026-cap-set:
+  string: "K. Hashimoto, A Recursive Codimension-2 Affine-Plane Flag Hierarchy and Exact Integer Farkas Certificates for Cap Sets in AG(n, 3), Zenodo preprint, December 2026."
+  date: "2026-12-05"
+  doi: "https://doi.org/10.5281/zenodo.24850387"
+  url: "https://github.com/ramuza0113-sketch/cap-set-flag-lean4"
+  notes: "Not peer reviewed. Theorem 5.1 and Tables 2 and 4: exact 128-bit integer Farkas certificates for the codimension-2 12-line affine-plane flag hierarchy (archived at doi:10.5281/zenodo.24850402 with standalone C++17 __int128 and Python int verifiers, zero floating-point operations) reproving r(6) <= 112 and Potechin's 112-cap hyperplane spectrum {(22,45,45), (36,36,40)} and proving r(7) <= 286 (across 1,458,139,146 normalized 3x3 coset grids), together with level-1 integer Farkas propagation r(8) <= 759, r(9) <= 2041 and r(10) <= 5548 (checked conditionally in Lean 4 as LeapsInBounds.Proofs.CapSetFlag.upper_8_of_286, upper_9_of_286 and upper_10_of_286). Section 4 also gives pure-kernel Lean 4 proofs (0 sorry, 0 native_decide) of r(5) <= 45, r(6) <= 114, r(7) <= 296 and r(8) <= 783. Developed with Google DeepMind Antigravity under the author's direction."
+  added_by: ramuza0113-sketch
+
 hashimoto-2026-cages:
   string: "K. Hashimoto, Bilateral Good Substructures in Generalized Hexagons, Metabelian Girth Obstructions, and Improved Upper Bounds for the Cage Problem, Zenodo preprint, December 2026."
   date: "2026-12-05"

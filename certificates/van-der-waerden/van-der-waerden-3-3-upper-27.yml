@@ -1,0 +1,15 @@
+constant: van-der-waerden-3-3
+bound: upper
+value: 27
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.VanDerWaerden33
+  theorem: LeapsInBounds.Proofs.VanDerWaerden33.upper
+submitted_by: Deldor14
+date: 2026-12-05
+notes: >-
+  Codex adapted xor2k's three ternary decision trees (cert33a, cert33b, cert33c)
+  from Left to Solve PR 54237. Each leaf certifies a positive-step three-term
+  progression on positions 0 through 26. The proof covers all initial assignments
+  by relabeling colors and reflecting the interval.
+  https://github.com/lefttosolve2/open-math-agents/pull/54237

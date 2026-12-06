@@ -1,0 +1,14 @@
+constant: book-ramsey-6-6
+bound: upper
+value: 26
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BookRamseyDiagonal
+  theorem: LeapsInBounds.Proofs.BookRamseyDiagonal.upper_6_6
+submitted_by: Deldor14
+date: 2026-12-05
+notes: >-
+  The six-page case of the diagonal upper bound R(B_k, B_k) <= 4k + 2 of
+  Rousseau and Sheehan (1978), from the same Lean theorem as the four-page
+  certificate (formalized by Codex for Deldor14). A maintainer added this
+  certificate when preparing that pull request.

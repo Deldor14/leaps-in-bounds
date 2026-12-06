@@ -1,0 +1,11 @@
+constant: cap-set-6
+bound: upper
+value: 114
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CapSetFlag
+  theorem: LeapsInBounds.Proofs.CapSetFlag.upper_6
+submitted_by: ramuza0113-sketch
+date: 2026-12-05
+source: bierbrauer-edel-2002
+notes: Unconditional level-1 integer Farkas propagation from the pure-kernel proof of r(5) <= 45 (5000 Q + 83 phi_3 >= 22045166 at M = 115), establishing r(6) <= 114 (Bierbrauer-Edel 2002) with 0 sorry and 0 native_decide. Formalized with Google DeepMind Antigravity under the direction of Katsutoshi Hashimoto (doi:10.5281/zenodo.24850387).

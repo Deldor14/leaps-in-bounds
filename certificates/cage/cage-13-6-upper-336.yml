@@ -1,0 +1,11 @@
+constant: cage-13-6
+bound: upper
+value: 336
+kind: witness
+witness:
+  format: sparse6
+  file: cage-13-6-upper-336.s6
+submitted_by: himin397
+date: 2026-12-05
+source: abreu-funk-labbate-napolitano-2006
+notes: 'Points are the pairs (x, y) other than (0, 0) over GF(13) and lines the pairs [a, b] other than [0, 0], with (x, y) on [a, b] when a x + b y = 1: the projective plane of order 13 without a point, a line not through it, the points of that line and the lines through that point. Point (x, y) is vertex 13x + y - 1 and line [a, b] is vertex 168 + 13a + b - 1. Every point is on 13 lines and two lines share at most one point, so this is a 13-regular graph of girth 6 on 2(13^2 - 1) = 336 vertices. It has the order of the bound that this page credits to Abreu, Funk, Labbate and Napolitano (2006), whose source note describes constructions from PG(2,q) by deleting points and lines; the paper wasn''t read. Built and checked by Claude Fable 5.2, an AI agent.'
