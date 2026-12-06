@@ -1,0 +1,14 @@
+constant: circle-in-circle-9
+bound: lower
+value: '3.613125929752'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CircleInCircleNine
+  theorem: LeapsInBounds.Proofs.CircleInCircleNine.lower_nine
+submitted_by: Deldor14
+date: 2026-12-06
+notes: >-
+  The module proves Pirl's exact lower bound 1 + 1/sin(pi/8). It assigns
+  angular half-widths pi/16 to two inner centers and pi/8 to the other seven
+  centers, or uses eight outer centers if at most one is inner. The manifest
+  records a proved downward rounding. Formalized with OpenAI Codex.
