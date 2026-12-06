@@ -14492,11 +14492,21 @@ tammes-5-lower-90:
   checker: 710f80125d550773b29dfc1c62cf1bd7cfaea49d
   verified_by: daniel-munro
   date: '2026-11-17'
+tammes-5-upper-90:
+  sha256: 914aa3299dbeb63c40c7d2f09763ad91801cf07557cff9889473c8bf5645949d
+  checker: 5f1112c272ae175027f4de27d93d646ded4e8877
+  verified_by: daniel-munro
+  date: '2026-12-06'
 tammes-6-lower-90:
   sha256: 84909e4d8b3c0c58625fa099aaf142cd2df89b30d398d761c741569a1ef5acbd
   checker: 710f80125d550773b29dfc1c62cf1bd7cfaea49d
   verified_by: daniel-munro
   date: '2026-11-17'
+tammes-6-upper-90:
+  sha256: 9ea603ac0725c6625096f4d58a60b905a66c04e479ceca168e4170ca6cb4345b
+  checker: 5f1112c272ae175027f4de27d93d646ded4e8877
+  verified_by: daniel-munro
+  date: '2026-12-06'
 tammes-7-lower-77p86954215:
   sha256: fad7e77983d040dd08994a74438529141e0444a8b62257df91a7609733159d38
   checker: 710f80125d550773b29dfc1c62cf1bd7cfaea49d
