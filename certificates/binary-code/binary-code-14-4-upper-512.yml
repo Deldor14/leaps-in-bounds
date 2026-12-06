@@ -1,0 +1,12 @@
+constant: binary-code-14-4
+bound: upper
+value: 512
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCodeShortenedHamming
+  theorem: LeapsInBounds.Proofs.BinaryCodeShortenedHamming.upper_14
+submitted_by: Deldor14
+date: 2026-12-06
+source: best-et-al-1976
+notes: >-
+  Formalized with OpenAI Codex. Partition by the first bit and apply the certified length-thirteen bound to each class.

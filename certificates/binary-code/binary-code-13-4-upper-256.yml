@@ -1,0 +1,12 @@
+constant: binary-code-13-4
+bound: upper
+value: 256
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCodeShortenedHamming
+  theorem: LeapsInBounds.Proofs.BinaryCodeShortenedHamming.upper_13
+submitted_by: Deldor14
+date: 2026-12-06
+source: best-et-al-1976
+notes: >-
+  Formalized with OpenAI Codex. Puncture to twelve coordinates and use the Walsh spectrum of the radius-one neighborhood augmented by the antipode, following Best and Brouwer, Theorem 8.
