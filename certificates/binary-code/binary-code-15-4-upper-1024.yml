@@ -1,0 +1,15 @@
+constant: binary-code-15-4
+bound: upper
+value: 1024
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCodeEvenPacking
+  theorem: LeapsInBounds.Proofs.BinaryCodeEvenPacking.upper
+submitted_by: Deldor14
+date: 2026-12-06
+source: best-et-al-1976
+notes: >-
+  Formalized with Codex. Puncturing gives disjoint radius-one balls of size
+  15 in the 14-cube. Two distinct translates of a ball intersect in pairs.
+  Every ball about a noncenter therefore contains an uncovered word. The
+  resulting count proves the known sharp upper bound.
