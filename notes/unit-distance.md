@@ -7,9 +7,11 @@ Lower bounds for every n from 2 to 30 are certified by exact points in the Moser
 - n ≤ 26 and 28: a beam search from a single point, adding one lattice point at a time (keeping 400 graphs per size, after canonizing under the lattice's 12 rotations and reflections and translation) with two rounds of backward passes that delete a point. It matches every record for n ≤ 28 except n = 27 (it reaches 80, like plain beam search in Engel et al.), 29 (88) and 30 (92).
 - n = 27 to 30: the Minkowski sum of three unit triangles of the lattice, found by trying all triples of its 18 triangles at the origin, gives H(3, 3) with 81 edges; adding three more points exhaustively gives 85, 89 and 93.
 
+Upper bounds for n from 4 to 9 are certified by Lean proofs: u(4) ≤ 5 and u(5) ≤ 7 (`UnitDistanceFour`, `UnitDistanceFive`), and u(6) ≤ 9, u(7) ≤ 12, u(8) ≤ 14 and u(9) ≤ 18 (`UnitDistanceSix` to `UnitDistanceNine`, by deletion counting, with u(8) excluding the forbidden graph F(6,9,1) by a midpoint argument).
+
 ## Not yet certified
 
-Upper bounds need Lean proofs. Alexeev, Mixon and Parshall's are computer-assisted (enumerating graphs free of 74 forbidden subgraphs, then a custom embedding solver), and Ágoston and Pálvölgyi's for 22 ≤ n ≤ 30 come from a crossing-number inequality (the proposition in their Section 6), which could be more tractable to formalize, though it rests on a multigraph crossing lemma.
+Upper bounds for n ≥ 10 need Lean proofs. Alexeev, Mixon and Parshall's are computer-assisted (enumerating graphs free of 74 forbidden subgraphs, then a custom embedding solver), and Ágoston and Pálvölgyi's for 22 ≤ n ≤ 30 come from a crossing-number inequality (the proposition in their Section 6), which could be more tractable to formalize, though it rests on a multigraph crossing lemma.
 
 ## Searches
 

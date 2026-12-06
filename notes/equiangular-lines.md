@@ -14,10 +14,13 @@ Lower bounds for d = 5 to 42 are certified by Seidel-matrix witnesses (graph6 pl
 
 - d = 2 and d = 4 (2026-12-01, by an AI agent, Claude): K_3 with lambda = 2 (three lines 60 degrees apart) and the 6-cycle with lambda = 3 (Seidel eigenvalues -3 twice, 1 three times, and 3). The 6-cycle came from an exhaustive search over the graphs on 6 vertices with integer lambda from 2 to 7.
 
+- Upper bounds for d = 2, 3, 7 and 23 (3, 6, 28 and 276) are certified by a Lean proof of Gerzon's absolute bound N(d) ≤ d(d+1)/2 (`EquiangularGerzon.absolute`), which is tight in those dimensions.
+- d = 3, lower bound 6: the 6 diagonals of the icosahedron, at angle arccos(1/√5), certified by a Lean proof with exact golden-ratio coordinates (`EquiangularIcosahedron`), since a Seidel-matrix witness needs an integer `lambda`, which certifies at most 4 lines in R^3.
+- d = 4, upper bound 6: a Lean proof (`EquiangularFour`) that splits on the signs of the inner products, shows that every 5 × 5 Gram determinant must vanish, and checks the 2^15 sign patterns by kernel computation. With the 6-cycle above, N(4) = 6 is certified.
+
 ## Not yet certified
 
-- d = 3: the 6 diagonals of the icosahedron are at angle arccos(1/√5), and witnesses need an integer `lambda`, which certifies at most 4 lines in R^3 (see `certificates/blocked.yml`). It needs a checker change.
-- Upper bounds need Lean proofs. The recent ones are computer-assisted (characteristic-polynomial enumeration in greaves-et-al-2020, greaves-et-al-2021 and greaves-syatriadi-2022, with code at github.com/grwgrvs; lattice embeddings in djaljapayan-et-al-2026, code at github.com/Wideep886/Equiangular_Lines_Maxima), so formalizing them would be a large project.
+- Other upper bounds need Lean proofs. The recent ones are computer-assisted (characteristic-polynomial enumeration in greaves-et-al-2020, greaves-et-al-2021 and greaves-syatriadi-2022, with code at github.com/grwgrvs; lattice embeddings in djaljapayan-et-al-2026, code at github.com/Wideep886/Equiangular_Lines_Maxima), so formalizing them would be a large project.
 
 ## Searches
 
