@@ -1,0 +1,15 @@
+constant: binary-code-24-8
+bound: upper
+value: 4096
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCodeGolayPacking
+  theorem: LeapsInBounds.Proofs.BinaryCodeGolayPacking.upper
+submitted_by: Deldor14
+date: 2026-12-06
+source: best-et-al-1976
+notes: >-
+  Formalized with OpenAI Codex by extending the punctured sphere-packing
+  argument to error supports of size at most three. Puncturing leaves
+  distance at least seven. The disjoint radius-three balls have 2048 words
+  each in the binary space of length 23.
