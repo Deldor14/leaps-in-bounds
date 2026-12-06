@@ -1,0 +1,14 @@
+constant: snake-in-the-box-5
+bound: upper
+value: 13
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.SnakeFiveUpper
+  theorem: LeapsInBounds.Proofs.SnakeFiveUpper.upper
+submitted_by: Deldor14
+date: 2026-12-06
+source: davies-1965
+notes: >-
+  Formalized with OpenAI Codex. XOR translation and cyclic coordinate
+  permutations fix the first edge at 0–1. The Lean kernel rules out
+  thirteen more induced extensions from that edge.
