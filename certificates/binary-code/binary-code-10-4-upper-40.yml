@@ -1,0 +1,14 @@
+constant: binary-code-10-4
+bound: upper
+value: 40
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCodeNineFour
+  theorem: LeapsInBounds.Proofs.BinaryCodeNineFour.upper_10
+submitted_by: Deldor14
+date: 2026-12-06
+source: best-et-al-1976
+notes: >-
+  Formalized with Codex. Split the code by its first bit. Within each
+  class, deleting that bit preserves distance, so the sharp bound at
+  length nine gives at most 20 words in each of the two classes.

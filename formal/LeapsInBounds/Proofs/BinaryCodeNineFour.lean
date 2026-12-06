@@ -182,4 +182,26 @@ public theorem upper : BinaryCode.UpperBound 9 4 20 := by
   simp [hS] at rows
   omega
 
+/-- The tails following each first bit form a length-nine code with at
+most twenty words. Together the two classes cover the length-ten code. -/
+public theorem upper_10 : BinaryCode.UpperBound 10 4 40 := by
+  intro C hC
+  let tails (b : Fin 2) := univ.filter (fun t : Word => Fin.cons b t ∈ C)
+  have cap (b : Fin 2) : (tails b).card ≤ 20 := by
+    apply upper
+    intro x hx y hy hxy
+    have d := hC _ (mem_filter.mp hx).2 _ (mem_filter.mp hy).2
+      (fun he => hxy (Fin.cons_inj.mp he).2)
+    simpa [hammingDist, Fin.card_filter_univ_succ'] using d
+  have covers : C ⊆ (univ : Finset (Fin 2)).biUnion (fun b => (tails b).image (Fin.cons b)) := by
+    intro x hx
+    refine mem_biUnion.mpr ⟨x 0, mem_univ _, mem_image.mpr ⟨Fin.tail x, ?_, Fin.cons_self_tail x⟩⟩
+    exact mem_filter.mpr ⟨mem_univ _, (Fin.cons_self_tail x).symm ▸ hx⟩
+  calc
+    C.card ≤ _ := (card_le_card covers).trans (card_biUnion_le ..)
+    _ ≤ ∑ b : Fin 2, (tails b).card := sum_le_sum (fun _ _ => card_image_le)
+    _ ≤ 40 := by
+      rw [Fin.sum_univ_two]
+      exact add_le_add (cap 0) (cap 1)
+
 end LeapsInBounds.Proofs.BinaryCodeNineFour
