@@ -1,0 +1,16 @@
+constant: busy-beaver-shift-2
+bound: upper
+value: 6
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BusyBeaver2Upper
+  theorem: LeapsInBounds.Proofs.BusyBeaver2Upper.upper
+submitted_by: Deldor14
+date: 2026-12-05
+source: brady-1964
+notes: >-
+  Formalizes Brady's known bound using ldy985's two-state table certificate
+  from Left to Solve PR 134. The simulation matches the two-sided tapes at every
+  offset and works from either starting state. If the machine first halts at
+  shift k, the table run has a halted configuration at k and none at k+1.
+  https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/134

@@ -1,0 +1,11 @@
+constant: cage-16-8
+bound: upper
+value: 8032
+kind: witness
+witness:
+  format: sparse6
+  file: cage-16-8-upper-8032.s6.xz
+submitted_by: himin397
+date: 2026-12-05
+source: bamberg-bishnoi-royle-2017
+notes: 'The 16-regular induced subgraph of the incidence graph of W(3,16) from Theorem 4.1 of Bamberg, Bishnoi and Royle (arXiv:1708.01095), which gives their Theorem 4.2 for q = 16. W(3,16) is the generalized quadrangle of the points of PG(3,16) and the lines totally isotropic for x0 y1 - x1 y0 + x2 y3 - x3 y2, over GF(16) = GF(2)[t]/(t^4 + t^3 + 1) with elements written as the integers 0..15 by their binary digits; its incidence graph is 17-regular of girth 8 on 8738 vertices. Points are numbered in lexicographic order of their normalized coordinates (first nonzero coordinate 1), and lines in lexicographic order of their sorted lists of point numbers. Take P = (1,0,0,0), the plane pi = P^perp (x1 = 0), and in pi the Baer subplane B = {(a, 0, b + t a, c) : a, b, c in GF(4), not all 0}, which doesn''t contain P. Delete the points P, the 21 points of B, and every point X for which X^perp meets pi in a line of B; and delete the lines through P and the lines that meet B. That is 353 points and 353 lines, and the remaining points and lines, numbered in the same order (points first), give a 16-regular graph of girth 8 on 2(16^3 - 16 * 4 - 16) = 8032 vertices. Built from the paper, which was read, and checked by Claude Fable 5.2, an AI agent.'
