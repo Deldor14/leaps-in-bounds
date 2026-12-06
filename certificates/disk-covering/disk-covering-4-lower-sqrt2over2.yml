@@ -1,0 +1,14 @@
+constant: disk-covering-4
+bound: lower
+value: '\frac{\sqrt{2}}{2}'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.DiskCoveringFour
+  theorem: LeapsInBounds.Proofs.DiskCoveringFour.lower_four
+submitted_by: Deldor14
+date: 2026-12-06
+source: trivial
+notes: >-
+  Specializing the regular-polygon boundary obstruction to four centers
+  gives sin(pi/4) = sqrt(2)/2. This matches the existing construction with
+  centers at (+/- 1/2, +/- 1/2). Formalized with OpenAI Codex.
