@@ -1,0 +1,14 @@
+constant: snake-in-the-box-7
+bound: upper
+value: 63
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.SnakeHuang
+  theorem: LeapsInBounds.Proofs.SnakeHuang.upper_seven
+submitted_by: Deldor14
+date: 2026-12-06
+source: taylor-2026
+notes: >-
+  Formalized with OpenAI Codex using Huang's degree theorem.
+  An induced path has at most two neighbors per vertex and one fewer edge than vertices.
+  The catalogued literature upper bound is 50.

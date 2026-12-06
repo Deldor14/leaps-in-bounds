@@ -1,0 +1,14 @@
+constant: coil-in-the-box-8
+bound: upper
+value: 128
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.SnakeHuang
+  theorem: LeapsInBounds.Proofs.SnakeHuang.coil_eight
+submitted_by: Deldor14
+date: 2026-12-06
+source: abbott-1965
+notes: >-
+  Formalized with OpenAI Codex using Huang's degree theorem.
+  An induced cycle has at most two neighbors per vertex and as many edges as vertices.
+  The catalogued literature upper bound is 96.
