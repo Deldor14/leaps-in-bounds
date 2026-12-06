@@ -1,0 +1,14 @@
+constant: coil-in-the-box-5
+bound: upper
+value: 14
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CoilFiveUpper
+  theorem: LeapsInBounds.Proofs.CoilFiveUpper.upper
+submitted_by: Deldor14
+date: 2026-12-06
+source: kautz-1958
+notes: >-
+  Formalized with OpenAI Codex. Removing one vertex gives an induced path
+  with at most thirteen edges. The parity of the five coordinates flips
+  on every edge, excluding a cycle of fifteen edges.
