@@ -24,11 +24,13 @@ Added on 2026-12-05 by Claude Fable 5.2 (himin397):
 
 Lower bounds in Lean (`formal/LeapsInBounds/Proofs/TernaryCoveringSphere.lean`): the sphere-covering bound, exact for the perfect codes, K3(4,1) >= 9, K3(13,1) >= 59049 and K3(11,2) >= 729; and K3(3,1) >= 5 (`TernaryCoveringThreeOne.lean`), both following Florath's library.
 
+Lower bounds for every other constant of lengths 5 to 14 (`TernaryCoveringShellCG.lean`, ramuza0113-sketch, 2026-12-05): the sphere-covering bound for 11 of them and a two-round Chvátal–Gomory shell-convolution bound for the other 37, each checked by `decide`. All are below the literature records.
+
 ## Not yet certified
 
 - Upper bounds from the literature whose codes weren't found in what was read: K3(9,3) <= 54 (from a (3,6,18)2 code and partition in Östergård 1991, not read) and K3(13,5) <= 108 (Östergård 1999, Theorem 5, which needs Honkala's strongly 4-seminormal (3,7,12)3 code and a K4,3(1,6;2) <= 36 code from Östergård and Hämäläinen 1997's proof of their Theorem 15). Östergård's papers (1991, 1992; IEEE Trans. Inform. Theory) weren't available. His K3(10,5) <= 12, K3(12,6) <= 18, K3(12,7) <= 6 and K3(13,7) <= 12 are now certified by block-constant codes found by search (see above).
 - Website-only codes, now offline (see `certificates/blocked.yml`): Rivas Soriano's K3(12,3) <= 657 and K3(13,4) <= 335, and Bertolo, Di Pasquale and Santisi's K3(10,3) <= 105 and K3(12,4) <= 175.
-- Lower bounds other than the four above. Most come from counting arguments (Habsieger, Haas, the improved sphere-covering bound) that could be formalized, from exhaustive searches (Kéri and Östergård), or from semidefinite programming (Gijswijt and Polak 2025, solved numerically, so a rigorous version would need exact dual solutions).
+- Lower bounds at the record values, except the four exact ones above. Most come from counting arguments (Habsieger, Haas, the improved sphere-covering bound) that could be formalized, from exhaustive searches (Kéri and Östergård), or from semidefinite programming (Gijswijt and Polak 2025, solved numerically, so a rigorous version would need exact dual solutions). Hashimoto's preprint (`hashimoto-2026-covering-codes`) claims K3(9,2) >= 133, K3(10,4) >= 19 and K3(12,3) >= 283, and exact versions of Gijswijt and Polak's bounds, from exact rational SDP dual certificates (doi:10.5281/zenodo.24867132) that haven't been checked here.
 
 ## Searches that fell short
 
