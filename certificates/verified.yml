@@ -1112,6 +1112,11 @@ busy-beaver-shift-2-lower-6:
   checker: 188e206ae293886f7c74ee34337f1fae091bed37
   verified_by: daniel-munro
   date: '2026-11-15'
+busy-beaver-shift-2-upper-6:
+  sha256: 19aab3edbece40a6dca778d546becf9687c7b320f54a339a747a3740e3aece11
+  checker: 27acd67e3940bcf7b9197d440ced2aea3eec69d0
+  verified_by: daniel-munro
+  date: '2026-12-05'
 busy-beaver-shift-3-lower-21:
   sha256: 28d3445e1e32329509874b30ed76789d3db195b01e965644ef0f7797643aed58
   checker: 188e206ae293886f7c74ee34337f1fae091bed37
