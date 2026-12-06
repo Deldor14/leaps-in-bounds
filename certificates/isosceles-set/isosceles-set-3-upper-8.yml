@@ -1,0 +1,16 @@
+constant: isosceles-set-3
+bound: upper
+value: 8
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.IsoscelesSpace
+  theorem: LeapsInBounds.Proofs.IsoscelesSpace.upper_three
+submitted_by: Deldor14
+date: 2026-12-06
+notes: >-
+  Adaptation of Eonwoo Yoo's Lean proof of Croft's three-dimensional upper bound,
+  OMA.E503R3.ncard_le_eight in https://github.com/yooeonwoo/erdos-503-r3-lean
+  at commit 8e27df350e529232ba9498939924f012e30bc560 (Apache-2.0).
+  The set definitions are by the Formal Conjectures Authors and Yoo. The port
+  shares Yoo's planar lemmas and the set-to-finset transfer with the plane
+  certificate. Ported to the project toolchain with OpenAI Codex.
