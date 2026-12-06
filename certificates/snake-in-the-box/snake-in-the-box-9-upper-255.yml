@@ -1,0 +1,14 @@
+constant: snake-in-the-box-9
+bound: upper
+value: 255
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.SnakeHuang
+  theorem: LeapsInBounds.Proofs.SnakeHuang.upper_nine
+submitted_by: Deldor14
+date: 2026-12-06
+source: taylor-2026
+notes: >-
+  Formalized with OpenAI Codex. Apply Mathlib's proof of Huang's degree
+  theorem to the vertices of the induced path. Its induced degrees are at
+  most two, so it occupies at most half the cube in dimensions at least five.
