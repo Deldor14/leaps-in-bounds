@@ -1,0 +1,11 @@
+constant: cap-set-8
+bound: upper
+value: 783
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CapSetFlag
+  theorem: LeapsInBounds.Proofs.CapSetFlag.upper_8
+submitted_by: ramuza0113-sketch
+date: 2026-12-05
+source: edel-et-al-2007
+notes: Unconditional level-1 integer Farkas propagation from r(7) <= 296 (10000 Q + 32 phi_3 >= 2048860064 at M = 784), establishing r(8) <= 783 (Edel et al. 2007) in the pure Lean 4 kernel (0 sorry, 0 native_decide). Formalized with Google DeepMind Antigravity under the direction of Katsutoshi Hashimoto (doi:10.5281/zenodo.24850387).
