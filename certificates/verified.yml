@@ -6662,6 +6662,11 @@ equiangular-lines-2-lower-3:
   checker: 4add530bb776547d1323d338cfeb6aa6b5c5a6f0
   verified_by: daniel-munro
   date: '2026-12-01'
+equiangular-lines-2-upper-3:
+  sha256: d4660d181f33237184445d2252410a5fa4a86df7fb2d9dd88a5a01bf5774e618
+  checker: dfa40b8aec499376a319c8658088270c4901191c
+  verified_by: daniel-munro
+  date: '2026-12-06'
 equiangular-lines-20-lower-90:
   sha256: aad9ea0e3118f979940ab78512afa4d76e5150d07b98f811bcbaad5ce3430f20
   checker: 4e92d71d5dfb64ba0af58aa9ce90694ee6a13e2d
@@ -6682,6 +6687,11 @@ equiangular-lines-23-lower-276:
   checker: 4e92d71d5dfb64ba0af58aa9ce90694ee6a13e2d
   verified_by: daniel-munro
   date: '2026-11-29'
+equiangular-lines-23-upper-276:
+  sha256: fdf1ac61c0432f013b4a08eae0631a50b2d341134699e9c82a5549f573421c37
+  checker: dfa40b8aec499376a319c8658088270c4901191c
+  verified_by: daniel-munro
+  date: '2026-12-06'
 equiangular-lines-24-lower-276:
   sha256: 2fb4543520a55cff326ba2d3a30ec7d95cc19375f50b1888116ee06c8866ef3b
   checker: 4e92d71d5dfb64ba0af58aa9ce90694ee6a13e2d
@@ -6712,6 +6722,11 @@ equiangular-lines-29-lower-276:
   checker: 4e92d71d5dfb64ba0af58aa9ce90694ee6a13e2d
   verified_by: daniel-munro
   date: '2026-11-29'
+equiangular-lines-3-upper-6:
+  sha256: 11c22d745355fe2ece971a4052acd478308e02e744ae74929feb1675d7f483bf
+  checker: dfa40b8aec499376a319c8658088270c4901191c
+  verified_by: daniel-munro
+  date: '2026-12-06'
 equiangular-lines-30-lower-276:
   sha256: 74d6f856c678ee67788331fddbaa297b915541009cb3d388cc0a5fead658c8a1
   checker: 4e92d71d5dfb64ba0af58aa9ce90694ee6a13e2d
@@ -6802,6 +6817,11 @@ equiangular-lines-7-lower-28:
   checker: 4e92d71d5dfb64ba0af58aa9ce90694ee6a13e2d
   verified_by: daniel-munro
   date: '2026-11-29'
+equiangular-lines-7-upper-28:
+  sha256: e34707071e4579cf6043a45bb00cfcc788c98ea9cd6db31b674f635f9a20402c
+  checker: dfa40b8aec499376a319c8658088270c4901191c
+  verified_by: daniel-munro
+  date: '2026-12-06'
 equiangular-lines-8-lower-28:
   sha256: 5876077c5233fe3c646a58148a0decf5c2019896aaa6a51badc00d157a13299a
   checker: 4e92d71d5dfb64ba0af58aa9ce90694ee6a13e2d
