@@ -7962,6 +7962,11 @@ kissing-number-1-lower-2:
   checker: 0c795a5fe43ff18c5c0e79e8fa9f596ff5a4b746
   verified_by: daniel-munro
   date: '2026-11-08'
+kissing-number-1-upper-2:
+  sha256: d839d7498aa7b72de700ec7493e8aa446fd02f10dde2e67e60b08b587ee0ef8e
+  checker: 6287f1a4152b184202ad26b23b76da2cdfa7a83e
+  verified_by: daniel-munro
+  date: '2026-12-06'
 kissing-number-10-lower-336:
   sha256: a27f2b6b86eb46d0ed2f12d0068d5eb38b76303d6986048532e5236f5ae39e3f
   checker: 0c795a5fe43ff18c5c0e79e8fa9f596ff5a4b746
