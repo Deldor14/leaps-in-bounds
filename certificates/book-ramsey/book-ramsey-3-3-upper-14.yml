@@ -1,0 +1,14 @@
+constant: book-ramsey-3-3
+bound: upper
+value: 14
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BookRamsey33
+  theorem: LeapsInBounds.Proofs.BookRamsey33.upper
+submitted_by: Deldor14
+date: 2026-12-05
+notes: >-
+  Codex formalized the upper bound of Rousseau and Sheehan (1978) using the
+  project's Goodman triangle identity and book-counting lemmas. At each vertex
+  the two color degrees sum to 13, so their product is at most 42. A coloring
+  with at most two monochromatic triangles at every edge violates the identity.
