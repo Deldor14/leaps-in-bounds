@@ -1,0 +1,15 @@
+constant: coil-in-the-box-3
+bound: upper
+value: 6
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CoilCubeThree
+  theorem: LeapsInBounds.Proofs.CoilCubeThree.upper
+submitted_by: Deldor14
+date: 2026-12-05
+source: kautz-1958
+notes: >-
+  The closed neighbourhoods of the opposite corners 000 and 111 cover the
+  cube. An induced cycle misses a vertex in each four-vertex neighbourhood,
+  since otherwise its centre would have three neighbours on the cycle.
+  Formalized with OpenAI Codex using SnakeVertexCount.coil_upper_3.

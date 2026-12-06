@@ -1,0 +1,14 @@
+constant: unit-distance-7
+bound: upper
+value: 12
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.UnitDistanceSeven
+  theorem: LeapsInBounds.Proofs.UnitDistanceSeven.upper
+submitted_by: Deldor14
+date: 2026-12-06
+notes: >-
+  The classical upper bound recorded by Schade (1993) follows from the
+  six-point bound by deleting one point in each of seven ways. Each
+  remaining configuration has at most nine unit pairs and each original
+  unit pair occurs five times. Formalized with OpenAI Codex.
