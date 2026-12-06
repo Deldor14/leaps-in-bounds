@@ -1,0 +1,14 @@
+constant: snake-in-the-box-4
+bound: upper
+value: 7
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.SnakeFourUpper
+  theorem: LeapsInBounds.Proofs.SnakeFourUpper.upper
+submitted_by: Deldor14
+date: 2026-12-06
+source: davies-1965
+notes: >-
+  Formalized with OpenAI Codex. Translating the start of an induced path to
+  zero reduces the proof to bounded path extension in the four-cube. The
+  Lean kernel checks that eight edges are impossible.
