@@ -1,0 +1,14 @@
+constant: binary-code-10-6
+bound: upper
+value: 6
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCodePlotkinOdd
+  theorem: LeapsInBounds.Proofs.BinaryCodePlotkinOdd.upper_10_6
+submitted_by: Deldor14
+date: 2026-12-06
+source: best-et-al-1976
+notes: >-
+  Formalized with OpenAI Codex. Among 7 words the sum of distances over
+  unordered pairs would be at least 126. The 10 binary columns
+  separate at most 120 pairs in total, counted with multiplicity.

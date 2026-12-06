@@ -1,0 +1,14 @@
+constant: binary-code-9-6
+bound: upper
+value: 4
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCodePlotkinOdd
+  theorem: LeapsInBounds.Proofs.BinaryCodePlotkinOdd.upper_9_6
+submitted_by: Deldor14
+date: 2026-12-06
+source: best-et-al-1976
+notes: >-
+  Formalized with OpenAI Codex. Among 5 words the sum of distances over
+  unordered pairs would be at least 60. The 9 binary columns
+  separate at most 54 pairs in total, counted with multiplicity.

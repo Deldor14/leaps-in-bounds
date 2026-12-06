@@ -33,7 +33,8 @@ namespace LeapsInBounds.Proofs.BinaryCodePlotkin
 open Finset
 open scoped BigOperators
 
-private theorem sum_offDiag_eq_sum_product {ι M : Type*} [AddCommMonoid M] (s : Finset ι)
+/-- A summand vanishing on the diagonal has the same sum over all ordered pairs. -/
+theorem sum_offDiag_eq_sum_product {ι M : Type*} [AddCommMonoid M] (s : Finset ι)
     {f : ι × ι → M} (hf : ∀ a ∈ s, f (a, a) = 0) :
     ∑ p ∈ s.offDiag, f p = ∑ p ∈ s ×ˢ s, f p := by
   classical
@@ -68,7 +69,8 @@ private theorem card_filter_eq_add_hammingDist {ι : Type*} {β : ι → Type*} 
   rw [hammingDist, ← card_univ]
   exact card_filter_add_card_filter_not _
 
-private theorem sum_sum_hammingDist_add_sum_sum_sq {ι : Type*} {β : ι → Type*} [Fintype ι]
+/-- Count coordinate disagreements by subtracting squared letter multiplicities. -/
+theorem sum_sum_hammingDist_add_sum_sum_sq {ι : Type*} {β : ι → Type*} [Fintype ι]
     [∀ i, DecidableEq (β i)] (C : Finset (∀ i, β i)) {A : ∀ i, Finset (β i)}
     (hA : ∀ x ∈ C, ∀ i, x i ∈ A i) :
     ∑ x ∈ C, ∑ y ∈ C, hammingDist x y + ∑ i, ∑ a ∈ A i, #{x ∈ C | x i = a} ^ 2 =
