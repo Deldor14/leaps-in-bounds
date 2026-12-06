@@ -1,0 +1,15 @@
+constant: circle-in-circle-6
+bound: lower
+value: '3'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CircleInCircleSix
+  theorem: LeapsInBounds.Proofs.CircleInCircleSix.lower_six
+submitted_by: Deldor14
+date: 2026-12-06
+source: graham-1968
+notes: >-
+  Sort the six center directions around the origin. A consecutive angular
+  gap, including the wraparound, is at most pi/3. For that pair the squared
+  separation is at most the larger squared center radius and at least four.
+  Formalized with OpenAI Codex.
