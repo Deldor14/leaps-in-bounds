@@ -1,0 +1,16 @@
+constant: unit-distance-8
+bound: upper
+value: 14
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.UnitDistanceEight
+  theorem: LeapsInBounds.Proofs.UnitDistanceEight.upper
+submitted_by: Deldor14
+date: 2026-12-06
+notes: >-
+  The sharp bound recorded by Schade (1993). A seven-point maximizer has
+  a universal centre. The proof uses the six-vertex obstruction F(6,9,1)
+  shown in Globus and Parshall, Small unit-distance graphs in the plane,
+  Figure 2. A deletion from a hypothetical eight-point set with at least
+  fifteen pairs attains the seven-point maximum, while an exterior point can
+  meet at most two of its vertices. Formalized with OpenAI Codex.

@@ -1,0 +1,11 @@
+constant: cage-19-6
+bound: upper
+value: 720
+kind: witness
+witness:
+  format: sparse6
+  file: cage-19-6-upper-720.s6
+submitted_by: himin397
+date: 2026-12-05
+source: abreu-funk-labbate-napolitano-2006
+notes: 'Points are the pairs (x, y) other than (0, 0) over GF(19) and lines the pairs [a, b] other than [0, 0], with (x, y) on [a, b] when a x + b y = 1: the projective plane of order 19 without a point, a line not through it, the points of that line and the lines through that point. Point (x, y) is vertex 19x + y - 1 and line [a, b] is vertex 360 + 19a + b - 1. Every point is on 19 lines and two lines share at most one point, so this is a 19-regular graph of girth 6 on 2(19^2 - 1) = 720 vertices. It has the order of the bound that this page credits to Abreu, Funk, Labbate and Napolitano (2006), whose source note describes constructions from PG(2,q) by deleting points and lines; the paper wasn''t read. Built and checked by Claude Fable 5.2, an AI agent.'

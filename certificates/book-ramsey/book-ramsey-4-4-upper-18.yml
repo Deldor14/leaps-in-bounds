@@ -1,0 +1,14 @@
+constant: book-ramsey-4-4
+bound: upper
+value: 18
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BookRamseyDiagonal
+  theorem: LeapsInBounds.Proofs.BookRamseyDiagonal.upper_4_4
+submitted_by: Deldor14
+date: 2026-12-05
+notes: >-
+  Codex formalized the diagonal upper bound of Rousseau and Sheehan (1978)
+  for every positive book size, using the project's Goodman identity and
+  the arithmetic mean–geometric mean inequality for the two color degrees.
+  The four-page certificate specializes that theorem to 18 vertices.
