@@ -13132,6 +13132,11 @@ spherical-covering-19-upper-30p36867482:
   checker: 28ad2e9fd9ff2f3a1d02252e3e3e96329345c37b
   verified_by: daniel-munro
   date: '2026-11-30'
+spherical-covering-2-lower-90:
+  sha256: 5679a1d8f7f2ce705d6b7c0738f70700f26f878f3938278cbd8fb9faf5b741ba
+  checker: 4f200dd3a12adc522965ded5bad11418cde9bcde
+  verified_by: daniel-munro
+  date: '2026-12-06'
 spherical-covering-2-upper-90:
   sha256: 9396f950d1f3efe9b62d93ae3a25b171bf5c199fcf1731e13fd51a7f3a1787e9
   checker: 28ad2e9fd9ff2f3a1d02252e3e3e96329345c37b
@@ -13187,6 +13192,11 @@ spherical-covering-29-upper-24p36839864:
   checker: 28ad2e9fd9ff2f3a1d02252e3e3e96329345c37b
   verified_by: daniel-munro
   date: '2026-11-30'
+spherical-covering-3-lower-90:
+  sha256: a1a530268b5f62f5a5adb78d568325eefcb343483e23281aab6193ad3d728b9e
+  checker: 4f200dd3a12adc522965ded5bad11418cde9bcde
+  verified_by: daniel-munro
+  date: '2026-12-06'
 spherical-covering-3-upper-90:
   sha256: f501d7b90bcc8de69fac47958a61dedf86cd54eecc1afe6aedb17dfad134845d
   checker: 28ad2e9fd9ff2f3a1d02252e3e3e96329345c37b
