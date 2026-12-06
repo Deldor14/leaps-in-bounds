@@ -1,0 +1,14 @@
+constant: coil-in-the-box-4
+bound: upper
+value: 8
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CoilFourUpper
+  theorem: LeapsInBounds.Proofs.CoilFourUpper.upper
+submitted_by: Deldor14
+date: 2026-12-06
+source: kautz-1958
+notes: >-
+  Formalized with OpenAI Codex. Removing one vertex gives an induced path,
+  which has at most seven edges in the four-cube. A cycle of nine edges
+  is excluded by the parity of the four coordinates.
