@@ -14757,6 +14757,11 @@ van-der-waerden-2-3-lower-9:
   checker: 0c795a5fe43ff18c5c0e79e8fa9f596ff5a4b746
   verified_by: daniel-munro
   date: '2026-11-08'
+van-der-waerden-2-3-upper-9:
+  sha256: 689a3085329ed15a63360e7ebd22119108fa80ba976e77ef8d129d0833d04a85
+  checker: ab31fc9aed582120f559518e330837a382af7de5
+  verified_by: daniel-munro
+  date: '2026-12-05'
 van-der-waerden-2-4-lower-35:
   sha256: c45d959b168739955cc3433e39e5781b918c4a118fab9cd0f1eb5c816b3eab05
   checker: 0c795a5fe43ff18c5c0e79e8fa9f596ff5a4b746
