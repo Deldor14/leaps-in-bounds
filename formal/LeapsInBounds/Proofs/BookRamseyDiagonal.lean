@@ -61,4 +61,17 @@ theorem diagonal (k : ℕ) (hk : 0 < k) : BookRamsey.UpperBound k k (4 * k + 2) 
 /-- The four-page case, in the registry's certificate format. -/
 theorem upper_4_4 : BookRamsey.UpperBound 4 4 18 := diagonal 4 (by decide)
 
+/-! Other diagonal cases where `4k + 2` is the current upper bound. -/
+theorem upper_1_1 : BookRamsey.UpperBound 1 1 6 := diagonal 1 (by decide)
+
+theorem upper_2_2 : BookRamsey.UpperBound 2 2 10 := diagonal 2 (by decide)
+
+theorem upper_6_6 : BookRamsey.UpperBound 6 6 26 := diagonal 6 (by decide)
+
+theorem upper_7_7 : BookRamsey.UpperBound 7 7 30 := diagonal 7 (by decide)
+
+theorem upper_9_9 : BookRamsey.UpperBound 9 9 38 := diagonal 9 (by decide)
+
+theorem upper_10_10 : BookRamsey.UpperBound 10 10 42 := diagonal 10 (by decide)
+
 end LeapsInBounds.Proofs.BookRamseyDiagonal
