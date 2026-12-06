@@ -16,6 +16,7 @@ Lower bounds for d = 5 to 42 are certified by Seidel-matrix witnesses (graph6 pl
 
 - Upper bounds for d = 2, 3, 7 and 23 (3, 6, 28 and 276) are certified by a Lean proof of Gerzon's absolute bound N(d) ≤ d(d+1)/2 (`EquiangularGerzon.absolute`), which is tight in those dimensions.
 - d = 3, lower bound 6: the 6 diagonals of the icosahedron, at angle arccos(1/√5), certified by a Lean proof with exact golden-ratio coordinates (`EquiangularIcosahedron`), since a Seidel-matrix witness needs an integer `lambda`, which certifies at most 4 lines in R^3.
+- d = 4, upper bound 6: a Lean proof (`EquiangularFour`) that splits on the signs of the inner products, shows that every 5 × 5 Gram determinant must vanish, and checks the 2^15 sign patterns by kernel computation. With the 6-cycle above, N(4) = 6 is certified.
 
 ## Not yet certified
 
