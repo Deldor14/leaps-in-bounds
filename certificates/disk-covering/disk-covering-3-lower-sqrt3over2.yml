@@ -1,0 +1,16 @@
+constant: disk-covering-3
+bound: lower
+value: '\frac{\sqrt{3}}{2}'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.DiskCoveringRotatedPolygon
+  theorem: LeapsInBounds.Proofs.DiskCoveringRotatedPolygon.lower_three
+submitted_by: Deldor14
+date: 2026-12-06
+source: trivial
+notes: >-
+  The classical three-disk lower bound is the Euclidean case of the
+  three-disk covering problem. A regular polygon on the boundary is rotated
+  with a gap facing the first center. At radius below sin(pi/n), the first
+  disk misses every vertex and each remaining disk covers at most one.
+  Formalized with OpenAI Codex.
