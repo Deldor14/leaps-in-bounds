@@ -1,0 +1,14 @@
+constant: binary-code-20-4
+bound: upper
+value: 26168
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCodeHaasTwenty
+  theorem: LeapsInBounds.Proofs.BinaryCodeHaasTwenty.upper
+submitted_by: Deldor14
+date: 2026-12-06
+source: haas-2008
+notes: >-
+  Formalized with OpenAI Codex from Haas's Theorem 5 at n = 19 and k = 9.
+  After puncturing, count occupied suffixes separately for each prefix.
+  An integer edge inequality on the nine-dimensional cube bounds the total.
