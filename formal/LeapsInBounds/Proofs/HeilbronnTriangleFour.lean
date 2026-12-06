@@ -333,6 +333,24 @@ private theorem convex_boundary_bound {m : ℝ} (hm : 0 < m) {a b c d : Plane}
   · intro i
     fin_cases i <;> first | exact hA.2 | exact hB.2 | exact hC.2 | exact hD.2
 
+/-- Four points appearing in strictly convex order already force a triangle
+of absolute area at most 1/8, irrespective of how many other points are present. -/
+public theorem convex_subset_upper {n : ℕ} {b : ℝ} {x : Fin n → Plane}
+    (hs : IsSpread unitTriangle b x) (v : Fin 4 ↪ Fin n)
+    (hseq : Proofs.HeilbronnHull.StrictlyConvexSeq (x ∘ v)) : b ≤ 1/8 := by
+  rcases le_or_gt b 0 with hb | hb
+  · linarith
+  have ord (i j k : Fin 4) (ij : i < j) (jk : j < k) :
+      2*b ≤ orient (x (v i)) (x (v j)) (x (v k)) := by
+    have pos := hseq i j k ij jk
+    change 0 < orient (x (v i)) (x (v j)) (x (v k)) at pos
+    have bound := hs.2 _ _ _ (v.injective.ne ij.ne) (v.injective.ne jk.ne) (v.injective.ne (ij.trans jk).ne)
+    rw [area_orient,abs_of_pos pos] at bound
+    linarith
+  exact convex_boundary_bound (m := b) hb (hs.1 (v 0)) (hs.1 (v 1)) (hs.1 (v 2))
+    (hs.1 (v 3)) ⟨ord 0 1 2 (by decide) (by decide),ord 0 1 3 (by decide) (by decide),
+      ord 0 2 3 (by decide) (by decide),ord 1 2 3 (by decide) (by decide)⟩
+
 /-- For four hull vertices, some triple occupies at most one quarter of
 the containing triangle (absolute area 1/8 in the reference simplex). -/
 public theorem convex_four_upper {b : ℝ} {x : Fin 4 → Plane} (hs : IsSpread unitTriangle b x)
@@ -347,16 +365,7 @@ public theorem convex_four_upper {b : ℝ} {x : Fin 4 → Plane} (hs : IsSpread 
   obtain ⟨g,hg,hseq⟩ := hchain.exists_seq (by decide)
   let v := f ∘ g
   have hv : Function.Injective v := hf.comp hg
-  have ord (i j k : Fin 4) (ij : i < j) (jk : j < k) :
-      2*b ≤ orient (x (v i)) (x (v j)) (x (v k)) := by
-    have pos := hseq i j k ij jk
-    change 0 < orient (x (v i)) (x (v j)) (x (v k)) at pos
-    have bound := hs.2 _ _ _ (hv.ne ij.ne) (hv.ne jk.ne) (hv.ne (ij.trans jk).ne)
-    rw [area_orient,abs_of_pos pos] at bound
-    linarith
-  exact convex_boundary_bound (m := b) hb (hs.1 (v 0)) (hs.1 (v 1)) (hs.1 (v 2))
-    (hs.1 (v 3)) ⟨ord 0 1 2 (by decide) (by decide),ord 0 1 3 (by decide) (by decide),
-      ord 0 2 3 (by decide) (by decide),ord 1 2 3 (by decide) (by decide)⟩
+  exact convex_subset_upper hs ⟨v,hv⟩ hseq
 
 /-- The smaller triangle among four points occupies at most one third of the
 containing triangle. A convex configuration in fact attains at most a quarter. -/
