@@ -7907,6 +7907,11 @@ isosceles-set-1-lower-3:
   checker: 0c795a5fe43ff18c5c0e79e8fa9f596ff5a4b746
   verified_by: daniel-munro
   date: '2026-11-08'
+isosceles-set-1-upper-3:
+  sha256: 2293cbe5e6381b467742122e226e82d96792fde01fa9519fe3b5e52a3bf8881e
+  checker: 737b6ea951c0e65b8c131c8a4ef5fd820d7812a6
+  verified_by: daniel-munro
+  date: '2026-12-06'
 isosceles-set-10-lower-56:
   sha256: 767c90f160ab35307884cd1e0b6b44375b14574a4c76f9f4d6525f5c0535ed6d
   checker: 0c795a5fe43ff18c5c0e79e8fa9f596ff5a4b746
