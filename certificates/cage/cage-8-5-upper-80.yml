@@ -1,0 +1,11 @@
+constant: cage-8-5
+bound: upper
+value: 80
+kind: witness
+witness:
+  format: sparse6
+  data: ':~?@O_GEA_?ME@WYF`OaJAgmKa_uOBxAPbpITDHUUd@]YEXiZePq^Fh}_faEcGyQdgqY?AOwVFaU@@OgWFqYA@_kSGA[g_o[KDQCbIAeCA?sUGaOhIgODCpo_Gw?EBps`HGCFC@caHQuAA@CYFaWlJgKHC`k^Hqwn_?_IC@S__OcJCPW`__SKC`[aKgKEBPKWFbGr`?[MBpO^KrQB@OkNEaUC@_oOEqY?@osPFA[v_O_MC`sbLraAAOgREQOwMWKICPO\GgOJC`SXFg?KCpWYFrq@BO{VEq?{NWGMC@_[GRs}a?oNE@cfaOsOD@gb`OwPDPkcOWWIC`W[HSDA`okRDpseOcM@B@O[FaQABPS\FqUBB`WXGAXE`?gVEaCfPc]?Ap_ZGaLFQGWPDpc^Gw[QE@g_HG_RD@k`HSmHBpS[GaXJRGSOD`s]HspL'
+submitted_by: himin397
+date: 2026-12-05
+source: royle-cages-2001-08
+notes: 'Let Gamma be the group of triples (u, a, b) in Z_5 x Z_4 x Z_2 with (u, a, b)(u'', a'', b'') = (u + (-1)^a u'', a + a'', b + b''), of order 40, and number its elements 5(2a + b) + u. Points and lines are both the elements of Gamma: point x is vertex number(x), line y is vertex 40 + number(y), and x is on y when y = x d for d in D = [[0, 0, 0], [1, 0, 1], [0, 1, 0], [2, 1, 1], [2, 2, 0], [4, 3, 0]]. The quotients d d''^-1 of distinct elements of D are all different and none lies in the normal subgroup N = {(u, 0, 0)}, so the incidence graph is 6-regular of girth 6 and two points, or two lines, in a coset of N have no common neighbour. Inside each coset, point x is joined to x (1, 0, 0) and line y to y (2, 0, 0), two pentagons with different steps. Every element of D acts on N as 1 or -1, so a step of 1 is never conjugate to a step of 2, which rules out 4-cycles through two points and two lines. An 8-regular graph of girth 5 on 80 vertices, the order of Royle''s 2001 graph; it was found here by a search over the groups Z_5 : K with K of order 8, and wasn''t compared with his. Built and checked by Claude Fable 5.2, an AI agent.'

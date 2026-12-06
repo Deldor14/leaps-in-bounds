@@ -68,6 +68,7 @@ ternary-covering-code-8-2,,81,hamalainen-rankinen-1991,
 ternary-covering-code-9-2,128,,,habsieger-1996
 ternary-covering-code-9-2,130,,habsieger-1996,
 ternary-covering-code-9-2,132,,gijswijt-polak-2025,
+ternary-covering-code-9-2,133,,hashimoto-2026-covering-codes,
 ternary-covering-code-9-2,,219,ostergard-1989,hamalainen-rankinen-1991
 ternary-covering-code-10-2,323,,chen-honkala-1990,cohen-litsyn-lobstein-mattson-1997
 ternary-covering-code-10-2,,558,hamalainen-rankinen-1991,
@@ -106,6 +107,7 @@ ternary-covering-code-11-3,117,,lang-quistorff-schneider-2006,
 ternary-covering-code-11-3,129,,gijswijt-polak-2025,
 ternary-covering-code-11-3,,243,ericson-1974,hamalainen-rankinen-1991
 ternary-covering-code-12-3,282,,chen-honkala-1990,cohen-litsyn-lobstein-mattson-1997
+ternary-covering-code-12-3,283,,hashimoto-2026-covering-codes,
 ternary-covering-code-12-3,,729,trivial,keri-ternary-covering-table
 ternary-covering-code-12-3,,690,rivas-soriano-2005,keri-ternary-covering-table
 ternary-covering-code-12-3,,660,bertolo-2005,keri-ternary-covering-table
@@ -127,6 +129,7 @@ ternary-covering-code-9-4,,18,ostergard-1991,keri-ternary-covering-table
 ternary-covering-code-10-4,16,,,keri-ternary-covering-table
 ternary-covering-code-10-4,17,,haas-halupczok-schlage-puchta-2009,
 ternary-covering-code-10-4,18,,gijswijt-polak-2025,
+ternary-covering-code-10-4,19,,hashimoto-2026-covering-codes,
 ternary-covering-code-10-4,,36,ostergard-1991,keri-ternary-covering-table
 ternary-covering-code-11-4,28,,,keri-ternary-covering-table
 ternary-covering-code-11-4,30,,haas-halupczok-schlage-puchta-2009,

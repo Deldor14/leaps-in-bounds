@@ -1,0 +1,13 @@
+constant: kissing-number-1
+bound: upper
+value: 2
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.KissingLine
+  theorem: LeapsInBounds.Proofs.KissingLine.upper
+submitted_by: Deldor14
+date: 2026-12-05
+notes: >-
+  The sole coordinate of a unit vector on the line is 1 or -1.
+  Separation makes the map from the configuration indices to these two
+  signs injective. Formalized with OpenAI Codex.

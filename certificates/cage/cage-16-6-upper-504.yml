@@ -1,0 +1,11 @@
+constant: cage-16-6
+bound: upper
+value: 504
+kind: witness
+witness:
+  format: sparse6
+  file: cage-16-6-upper-504.s6
+submitted_by: himin397
+date: 2026-12-05
+source: abreu-funk-labbate-napolitano-2006
+notes: 'Z_273 acts on the projective plane of order 16 through the perfect difference set D = [1, 2, 4, 8, 16, 32, 64, 91, 117, 128, 137, 182, 195, 205, 234, 239, 256]: point i is on line j when j - i is in D (mod 273). Five elements of D are multiples of 13, so the points and the lines that are multiples of 13 form a Baer subplane of order 4, and each residue class mod 13 is a translate of it. Deleting that subplane leaves 252 points and 252 lines, 16 points on each line: the points and lines i, j not divisible by 13, numbered in increasing order (points first, then lines). A 16-regular graph of girth 6 on 2(16^2 - 4) = 504 vertices, the order of the bound that this page credits to Abreu, Funk, Labbate and Napolitano (2006), whose source note describes constructions from disjoint Baer subplanes; the paper wasn''t read. D was found by a search over unions of orbits of the multiplier 2. Built and checked by Claude Fable 5.2, an AI agent.'
