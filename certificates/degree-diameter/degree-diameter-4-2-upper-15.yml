@@ -1,0 +1,16 @@
+constant: degree-diameter-4-2
+bound: upper
+value: 15
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.DegreeDiameterFourTwo
+  theorem: LeapsInBounds.Proofs.DegreeDiameterFourTwo.upper
+submitted_by: Deldor14
+date: 2026-12-06
+source: elspasgraphs
+notes: >-
+  Formalized with OpenAI Codex. At orders 16 and 17 the graph is regular
+  and the excess two-step walk counts form a matching or vanish. The
+  adjacency trace recurrence then gives 36n closed walks of length five,
+  contradicting reduction modulo five. Related nonexistence results are
+  due to Hoffman and Singleton (1960) and Erdős, Fajtlowicz and Hoffman (1980).
