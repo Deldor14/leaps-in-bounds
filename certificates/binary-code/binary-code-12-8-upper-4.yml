@@ -1,0 +1,14 @@
+constant: binary-code-12-8
+bound: upper
+value: 4
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCodePlotkinInstances
+  theorem: LeapsInBounds.Proofs.BinaryCodePlotkinInstances.upper_12_8
+submitted_by: Deldor14
+date: 2026-12-06
+source: best-et-al-1976
+notes: >-
+  Formalized with OpenAI Codex using the binary Plotkin bound. Among 5 words,
+  the minimum distance would require a total of at least 80 over unordered
+  pairs, while the 12 columns contribute at most 72 in total.

@@ -1,0 +1,14 @@
+constant: binary-code-21-12
+bound: upper
+value: 8
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCodePlotkinInstances
+  theorem: LeapsInBounds.Proofs.BinaryCodePlotkinInstances.upper_21_12
+submitted_by: Deldor14
+date: 2026-12-06
+source: brouwer-binary-codes-table
+notes: >-
+  Formalized with OpenAI Codex using the binary Plotkin bound. Among 9 words,
+  the minimum distance would require a total of at least 432 over unordered
+  pairs, while the 21 columns contribute at most 420 in total.
