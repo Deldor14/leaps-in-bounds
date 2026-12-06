@@ -38,9 +38,10 @@ private theorem cos_le_between {a x : ℝ} (ha : 0 ≤ a) (h₁ : a ≤ x) (h₂
   · rw [← Real.cos_two_pi_sub x]
     exact Real.cos_le_cos_of_nonneg_of_le_pi ha (by linarith) (by linarith)
 
-/-- Every covering of the unit disk by n disks, n ≥ 2, has radius at least sin(π/n). -/
-public theorem polygon_lower {n : ℕ} (hn : 2 ≤ n) : LowerBound n (sin (π / n)) := by
-  intro r c hc
+/-- Covering just the unit circle by n disks already requires radius sin(π/n). -/
+public theorem boundary_lower {n : ℕ} (hn : 2 ≤ n) {r : ℝ} (c : Fin n → Plane)
+    (hc : Metric.sphere (0 : Plane) 1 ⊆ ⋃ i, Metric.closedBall (c i) r) :
+    sin (π / n) ≤ r := by
   by_contra! small
   have hnR : (2:ℝ) ≤ n := by exact_mod_cast hn
   have hnpos : (0:ℝ) < n := by linarith
@@ -65,13 +66,13 @@ public theorem polygon_lower {n : ℕ} (hn : 2 ≤ n) : LowerBound n (sin (π / 
     apply PiLp.ext
     intro i
     fin_cases i <;> simp [polar]
-  have on_disk (i : Fin n) : v i ∈ Metric.closedBall (0 : Plane) 1 := by
-    rw [Metric.mem_closedBall, ← origin]
-    apply (sq_le_sq₀ dist_nonneg zero_le_one).mp
-    change dist (polar 1 (γ + angle i)) (polar 0 0) ^ 2 ≤ 1 ^ 2
+  have on_circle (i : Fin n) : v i ∈ Metric.sphere (0 : Plane) 1 := by
+    rw [Metric.mem_sphere, ← origin]
+    apply (sq_eq_sq₀ dist_nonneg zero_le_one).mp
+    change dist (polar 1 (γ + angle i)) (polar 0 0) ^ 2 = 1 ^ 2
     rw [sq_chord]
     norm_num
-  choose f covers using fun i => Set.mem_iUnion.mp (hc (on_disk i))
+  choose f covers using fun i => Set.mem_iUnion.mp (hc (on_circle i))
   have covered (i : Fin n) : dist (v i) (c (f i)) ≤ r := Metric.mem_closedBall.mp (covers i)
   have last (i : Fin n) : (i.val:ℝ)+1 ≤ n := by exact_mod_cast i.isLt
   have avoids (i : Fin n) : f i ≠ first := by
@@ -114,6 +115,10 @@ public theorem polygon_lower {n : ℕ} (hn : 2 ≤ n) : LowerBound n (sin (π / 
     · exact False.elim (different h e.symm)
   obtain ⟨i,hi⟩ := Finite.surjective_of_injective inj first
   exact avoids i hi
+
+/-- Every covering of the unit disk by n disks, n ≥ 2, has radius at least sin(π/n). -/
+public theorem polygon_lower {n : ℕ} (hn : 2 ≤ n) : LowerBound n (sin (π / n)) :=
+  fun _ c hc => boundary_lower hn c (Metric.sphere_subset_closedBall.trans hc)
 
 /-- The matching lower bound for three disks. -/
 public theorem lower_three : RadicalLowerBound 3 [(1,3)] 2 := by

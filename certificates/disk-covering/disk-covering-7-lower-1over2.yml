@@ -1,0 +1,15 @@
+constant: disk-covering-7
+bound: lower
+value: '\frac{1}{2}'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.DiskCoveringSeven
+  theorem: LeapsInBounds.Proofs.DiskCoveringSeven.lower_seven
+submitted_by: Deldor14
+date: 2026-12-06
+source: trivial
+notes: >-
+  Below radius one half, the disk containing the origin misses every point of
+  the unit circle. The other six disks must cover that circle and the rotated
+  regular hexagon bound requires radius at least sin(pi/6) = 1/2.
+  Formalized with OpenAI Codex.
