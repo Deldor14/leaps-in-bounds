@@ -8027,6 +8027,11 @@ kissing-number-2-lower-6:
   checker: 0c795a5fe43ff18c5c0e79e8fa9f596ff5a4b746
   verified_by: daniel-munro
   date: '2026-11-08'
+kissing-number-2-upper-6:
+  sha256: ebd620672ee2115d053b322c570a08c4d91df1e8e563668479bd862ab64f9164
+  checker: 75871f72851569f4ab1cbd74091c0a00d51236c7
+  verified_by: daniel-munro
+  date: '2026-12-06'
 kissing-number-20-lower-17400:
   sha256: 46a6453a77f3778c754a70beff82baf078c1dc4f1269dc6d0b4eca00bf2e658c
   checker: 0c795a5fe43ff18c5c0e79e8fa9f596ff5a4b746
