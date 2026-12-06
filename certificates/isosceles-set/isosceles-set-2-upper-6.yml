@@ -1,0 +1,16 @@
+constant: isosceles-set-2
+bound: upper
+value: 6
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.IsoscelesPlane
+  theorem: LeapsInBounds.Proofs.IsoscelesPlane.upper_two
+submitted_by: Deldor14
+date: 2026-12-06
+notes: >-
+  Adaptation of Eonwoo Yoo's Lean proof of Kelly's 1947 upper bound, specifically
+  OMA.E503R2.ncard_le_six in https://github.com/yooeonwoo/erdos-503-r2-lean
+  at commit 70dcfcc4632efbc693358fcd306496b7f9c4141f (Apache-2.0).
+  The underlying set definitions are by the Formal Conjectures Authors and Yoo.
+  The adapter handles the empty finset and otherwise applies Yoo's bound to its
+  underlying set. Ported to the project toolchain with OpenAI Codex.
