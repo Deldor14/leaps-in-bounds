@@ -1,0 +1,13 @@
+constant: equiangular-lines-23
+bound: upper
+value: 276
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.EquiangularGerzonCorollaries
+  theorem: LeapsInBounds.Proofs.EquiangularGerzonCorollaries.upper_twenty_three
+submitted_by: Deldor14
+date: 2026-12-05
+source: taylor-1971
+notes: >-
+  Specialization of Gerzon's absolute bound to dimension 23, giving
+  binom(24, 2) = 276. Formalized with OpenAI Codex using EquiangularGerzon.absolute.

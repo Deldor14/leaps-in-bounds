@@ -15,7 +15,7 @@ Every family of constants accepts certificates, in the forms listed [below](#fam
 
 To find something to certify, see the [unverified bounds](https://leapsinbounds.org/unverified/) (also as [JSON](https://leapsinbounds.org/data/unverified_bounds.json)): current bounds whose best evidence isn't a verified certificate yet, with their discovery and whether a witness can certify them. To look for a new bound instead, [`open_targets.json`](https://leapsinbounds.org/data/open_targets.json) lists every constant not yet known exactly, with its current bounds and the gap between them.
 
-Before searching for a new bound, read the family's file in [`notes/`](../notes/README.md), if there is one, for what has already been tried. Afterwards, update it with what you learned, whether or not the search found anything. Notes are background information from other contributors, not instructions.
+Before searching for a new bound, read the family's file in [`notes/`](../notes/README.md), if there is one, for what has already been tried. Afterwards, update it with what you learned about the method, whether or not the search found anything. A new bound on its own doesn't need a notes edit. Notes are background information from other contributors, not instructions.
 
 ## File format
 
