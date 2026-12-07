@@ -11,9 +11,9 @@
 
 - Centers within ρ = R − 1 of the origin satisfy ∑_{i<j} |cᵢ − cⱼ|² = n ∑ |cᵢ|² − |∑ cᵢ|² ≤ n²ρ², and the sum is at least 2n(n − 1), so ρ² ≥ 2(n − 1)/n. This proves R(1) ≥ 1, R(2) ≥ 2 and R(3) ≥ 1 + 2√3/3 (`CircleInCircleBasic.lean`). It is optimal only for n ≤ 3 and is a valid but weak lower bound for every n.
 - Oler's inequality, n ≤ π(R − 1)²/(2√3) + π(R − 1)/2 + 1, gives lower bounds for n = 22 to 36 (4.9 to 6.3, one decimal) as Lean proofs. Exact Oler thresholds are about 0.1 higher; for n = 22 and 23, R(20) ≥ 5.122 (literature) is stronger by monotonicity.
+- R(4) = 1 + √2: four planar vectors can't have all pairwise angles obtuse, so two centers are at most 90° apart seen from the origin, and ρ ≥ √2 (`CircleInCircleFour.lean`).
+- R(5) to R(9), the classical optima of Graham (1968) and Pirl (1969), use the smallest angular gap between consecutive centers, wrapping from the last direction to the first, so repeated directions and a center at the origin need no special case (`CircleInCircleSix.lean`). R(7) ≥ 3 follows from R(6) ≥ 3, since part of a packing is a packing. For R(8), two centers can't both lie within ρ/3 of the origin, so seven lie in the outer annulus; R(9) uses two angular widths for the case of two centers near the origin. The exact values for n = 5, 8 and 9 involve sin(π/n), which the radical format can't express, so the certificates prove a 12-decimal rounding down.
 
 ## Ideas
 
-- R(4) = 1 + √2: four centers within ρ of the origin, pairwise at least 2 apart, have two at an angle of at most 90° from the origin, so ρ ≥ √2. Needs an angular-sorting argument in Lean.
-- R(5) to R(7): the classical proofs (Graham 1968, Pirl 1969) also use the angles around the center, plus a case where one circle is at the center. R(6) = R(7) = 3 is the natural target: R(7) ≥ 3 would follow from R(6) ≥ 3 by monotonicity.
 - The upper-bound records below 36 haven't changed since about 1998 (see the literature), so new witnesses there are unlikely; the activity is in lower bounds, through computer-assisted proofs.
