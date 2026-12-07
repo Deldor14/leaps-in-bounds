@@ -1,0 +1,15 @@
+constant: tammes-5
+bound: upper
+value: 90
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.TammesOrthoplex
+  theorem: LeapsInBounds.Proofs.TammesOrthoplex.upper
+submitted_by: Deldor14
+date: 2026-12-05
+source: tammes-1930
+notes: >-
+  Any five vectors in real dimension three are affinely dependent. If all
+  pairwise angles exceeded a right angle, Radon's theorem would give a
+  point in the intersection of two convex hulls with negative inner
+  product with itself. Formalized with OpenAI Codex using Mathlib.

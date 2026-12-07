@@ -1,0 +1,11 @@
+constant: cage-17-7
+bound: upper
+value: 8480
+kind: witness
+witness:
+  format: sparse6
+  file: cage-17-7-upper-8480.s6.xz
+submitted_by: himin397
+date: 2026-12-05
+source: abreu-et-al-2012
+notes: 'A graph of the form of Construction 1 of Abreu, Araujo-Pardo, Balbuena, Labbate and Salas (Electron. J. Combin. 22(3) #P3.5, Theorem 7) for q = 16: from the incidence graph of W(3,16), delete a vertex x, its 17 neighbours and the neighbours of 15 of them, 258 vertices in all, and add perfect matchings among the neighbours of the deleted vertices. W(3,16) is the generalized quadrangle of the points of PG(3,16) and the lines totally isotropic for x0 y1 - x1 y0 + x2 y3 - x3 y2, over GF(16) = GF(2)[t]/(t^4 + t^3 + 1) with elements written as the integers 0..15 by their binary digits; its incidence graph is 17-regular of girth 8 on 8738 vertices. Points are numbered in lexicographic order of their normalized coordinates (first nonzero coordinate 1), and lines in lexicographic order of their sorted lists of point numbers. Here x = (1,0,0,0); the lines on x are deleted, and so are the 240 points (a, 0, 1, m) with a in GF(16) and m nonzero, which are the other points of 15 of those lines. The 16 remaining lines on a deleted point (a, 0, 1, m) are joined in pairs by the involution (v0, v1, v2, v3) -> (v0 + m v1, v1, v2, v3), which preserves the form, fixes every point of x^perp and moves each of those lines. The 16 other points (a, 0, 1, 0) of one remaining line on x, and (a, 0, 0, 1) of the other, are joined in pairs a, a + 1. The remaining points come first, then the remaining lines. A 17-regular graph of girth 7 on 2 * 16^3 + 16^2 + 2 * 16 = 8480 vertices. The matchings aren''t arbitrary: the paper''s Lemma 6 leaves the labels of each set and the 1-factorization of K_16 free, and a first attempt with labels in increasing order and the factorization {infinity, c}, a + b = 2c (mod 15) gave girth 6. In these coordinates the lines on a deleted point correspond to GF(16), the lines on two deleted points that meet correspond by a translation, and the matching for m is x ~ x + m, so two matchings with different m never give a 6-cycle. Both versions of the paper (arXiv:1211.2672v1 and the journal''s) were read. Built and checked by Claude Fable 5.2, an AI agent.'

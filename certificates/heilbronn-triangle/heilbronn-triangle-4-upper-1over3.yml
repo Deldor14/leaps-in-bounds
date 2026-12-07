@@ -1,0 +1,17 @@
+constant: heilbronn-triangle-4
+bound: upper
+value: '\frac{1}{3}'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.HeilbronnTriangleFour
+  theorem: LeapsInBounds.Proofs.HeilbronnTriangleFour.upper
+submitted_by: Deldor14
+date: 2026-12-06
+source: trivial
+notes: >-
+  The sharp one-third upper bound is recorded in T. Stead's table.
+  The three-vertex hull case uses yuiseki's triangulation bound already on
+  main. For a convex quadrilateral we prove the stronger one-quarter bound
+  by pushing each vertex along the ray from its opposite vertex to the
+  boundary and comparing triangle areas on the sides of the containing
+  triangle. Formalized with OpenAI Codex.
