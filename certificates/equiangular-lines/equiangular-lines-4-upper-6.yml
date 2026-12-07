@@ -1,0 +1,15 @@
+constant: equiangular-lines-4
+bound: upper
+value: 6
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.EquiangularFour
+  theorem: LeapsInBounds.Proofs.EquiangularFour.upper
+submitted_by: Deldor14
+date: 2026-12-05
+notes: >-
+  The registry credits Haantjes (1948) with the value. Following the sign
+  normalization in Sam Winnick, Real equiangular lines and related codes
+  (2019), Theorem 3.3.3, OpenAI Codex derived a principal-minor proof and
+  formalized it in Lean. The kernel checks the determinant identities and
+  all choices of the fifteen signs on the remaining six vectors.
