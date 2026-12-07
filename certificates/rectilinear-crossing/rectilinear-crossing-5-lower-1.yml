@@ -1,0 +1,15 @@
+constant: rectilinear-crossing-5
+bound: lower
+value: 1
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.RectilinearCrossingFive
+  theorem: LeapsInBounds.Proofs.RectilinearCrossingFive.lower
+submitted_by: Deldor14
+date: 2026-12-05
+source: trivial
+notes: >-
+  The elementary bound is listed via Brodsky, Durocher and Gethner. Each
+  triple occurs twice among the five quadruples, so the product of their
+  determinant products is a nonzero square. A positive quadruple product
+  gives intersecting segments. Formalized with OpenAI Codex using Mathlib.

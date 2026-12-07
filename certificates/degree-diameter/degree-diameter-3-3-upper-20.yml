@@ -1,0 +1,15 @@
+constant: degree-diameter-3-3
+bound: upper
+value: 20
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.DegreeDiameterCubicThree
+  theorem: LeapsInBounds.Proofs.DegreeDiameterCubicThree.upper
+submitted_by: Deldor14
+date: 2026-12-06
+source: hoffman-singleton-1960
+notes: >-
+  Formalized with OpenAI Codex. The radius-three ball at a vertex of degree r
+  has at most 1 + 7r vertices. Above 20 vertices the graph must therefore
+  be cubic and have even order. The ordinary Moore bound leaves only order
+  22, excluded by the shared diameter-three adjacency and trace argument.

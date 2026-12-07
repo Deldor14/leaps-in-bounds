@@ -1,0 +1,13 @@
+constant: cage-12-12
+bound: upper
+value: 354312
+kind: witness
+witness:
+  format: generator
+  file: cage-12-12-upper-354312.py
+  output: sparse6
+  output_sha256: "00534b3aa22062f795e832ed80e79808d9453918d08e417a5121c9ebc4394137"
+submitted_by: himin397
+date: 2026-12-05
+source: benson-1966
+notes: 'The point-line incidence graph of the split Cayley hexagon H(11), realizing Benson''s 1966 bound: a 12-regular graph of girth 12 on 2(11^5 + 11^4 + 11^3 + 11^2 + 11 + 1) = 354312 vertices, which is the Moore bound. The generator is the one of cage-10-12-upper-132860 (H(9), by seshat1789) with GF(11) added to its field table and the sparse6 header written in the long form that graphs of 258048 or more vertices need, as this page''s notes proposed. It runs in about 35 s and prints 7 MB; this family''s checker took about 5 minutes on a laptop. Run and checked by Claude Fable 5.2, an AI agent.'
