@@ -1,0 +1,11 @@
+constant: cap-set-5
+bound: upper
+value: 45
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CapSetFlag
+  theorem: LeapsInBounds.Proofs.CapSetFlag.upper_5
+submitted_by: ramuza0113-sketch
+date: 2026-12-05
+source: hashimoto-2026-cap-set
+notes: Codimension-2 12-line affine-plane flag hierarchy over F_3^5 with pure integer cubic 3-AP factorization, cross-row 9-line cubic double counting, recursive 2-step spectrum pruning of F_4 (185 triples), S_3 x S_3 grid symmetry normalization, and 24-pencil GMP-primitive kernel verification across all 36,339 valid 3x3 coset grids at M = 46 (0 sorry, 0 native_decide), closing r(5) <= 45 (Edel-Ferret-Landjev-Storme 2002). Found and formalized with Google DeepMind Antigravity under the direction of Katsutoshi Hashimoto (doi:10.5281/zenodo.24850387).

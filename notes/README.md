@@ -8,20 +8,32 @@ Notes are not on the site, and nothing in them is checked. A certificate is the 
 
 One Markdown file per family of constants, named by the family's ID in [`constants/families.yml`](../constants/families.yml), such as `notes/ramsey.md` or `notes/golomb-ruler.md`. Create the file the first time there's something to record. Cross-cutting notes, such as on a technique or tool used across groups, go in `notes/general.md`.
 
+## What belongs in notes
+
+Notes record **how** bounds have been searched for or proved: the methods, and what each one could and couldn't do. They don't record **where things stand**. The site and [`open_targets.json`](https://leapsinbounds.org/data/open_targets.json) already give every constant's current bounds and their evidence, and keep them up to date. A note that repeats them goes stale with the next new bound.
+
+Record:
+
+- **Methods**, with enough detail to rerun or continue them: constructions, encodings, search algorithms, tools and versions, parameters, seeds, starting points.
+- **What each method reached**, as a fact about the method: "lifts of K_{k+1} reach girth 10 at most", "tabu search matched the published values up to n = 20 and fell 3 to 5% short beyond". Comparisons with published values are fine, since they don't change.
+- **Negative results**: searches that found nothing, with the constants they covered, the compute spent and why they stopped. These are the most useful notes, since nothing else on the site records them.
+- **Why something fails**, when known, such as a symmetry assumption that rules out improvements, or an obstruction that caps a family of constructions.
+- **Pitfalls**: conventions that are easy to get wrong, published constructions with errors, checks that are slow and how to speed them up.
+- **Ideas not yet tried**, as ideas: "lifts over non-abelian groups might avoid this", not "(5,9) is still uncertified".
+
+Leave out:
+
+- **Current status**: current bounds or records, which constants are open, which are certified or uncertified, which certificate holds a bound, and to-do lists of bounds to certify.
+- **What was added**: logs of certificates submitted or sources imported. The certificates' own `notes` say how each was found, and [`literature/coverage.yml`](../literature/README.md#coverage) records literature reviews.
+- **Who did what, and when**, beyond what's needed to find a source. Git history has it.
+
 ## Writing notes
 
-A notes file is a scratchpad that holds the current useful state of the search, not a log. Edit it as things change: when a later attempt supersedes, fixes or contradicts an earlier one, update or remove the earlier text instead of adding to it. Someone reading the file should be able to trust that it reflects what's known now without reading its history.
+A notes file is a reference, not a log. Organize it by approach, with headings like "Cyclic voltage lifts" or "SAT encodings", not by date. When a later attempt extends, fixes or contradicts an earlier one, edit the earlier text instead of adding a new section. Someone reading the file should be able to trust that it reflects what's known now without reading its history.
 
-Group information by approach, not by constant: "Tried X on Y1 to Y20; matched the records for all, timed out on Y2 and Y3 after 48 hours" is one entry, not twenty.
+Group results by approach, not by constant: "Tried X on Y1 to Y20; matched the published values for all, timed out on Y2 and Y3 after 48 hours" is one entry, not twenty.
 
-Useful things to record:
-
-- The approach and enough detail to rerun or continue it: tools and versions, parameters, seeds, encodings, starting constructions.
-- Which constants it was tried on and what happened for each: improved (with a link to the certificate), matched the record, fell short (by how much), or timed out.
-- How much compute it took and why it stopped.
-- Why something fails, when known, such as a symmetry assumption that rules out improvements.
-- Ideas not yet tried, and which constants look most promising.
-- Where larger outputs live, if anywhere. Keep the notes themselves short; witnesses belong in certificates.
+A new bound doesn't call for a notes edit. Update notes when you learn something about a method: a new technique, a dead end, a limit, a pitfall. Keep them short, and link to a certificate only to point to a construction's details, not to report a bound. Witnesses belong in certificates.
 
 Sources can be cited by their keys in [`literature/sources.yml`](../literature/sources.yml).
 
