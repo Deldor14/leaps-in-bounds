@@ -1,0 +1,13 @@
+constant: equiangular-lines-7
+bound: upper
+value: 28
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.EquiangularGerzonCorollaries
+  theorem: LeapsInBounds.Proofs.EquiangularGerzonCorollaries.upper_seven
+submitted_by: Deldor14
+date: 2026-12-05
+source: taylor-1971
+notes: >-
+  Specialization of Gerzon's absolute bound to dimension 7, giving
+  binom(8, 2) = 28. Formalized with OpenAI Codex using EquiangularGerzon.absolute.

@@ -1,0 +1,13 @@
+constant: equiangular-lines-3
+bound: lower
+value: 6
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.EquiangularIcosahedron
+  theorem: LeapsInBounds.Proofs.EquiangularIcosahedron.lower
+submitted_by: Deldor14
+date: 2026-12-05
+notes: >-
+  The six lines through opposite icosahedron vertices (Haantjes, 1948).
+  Lean verifies exact golden-ratio coordinates, normalizes the representatives
+  and checks their common absolute inner product. Formalized with OpenAI Codex.

@@ -1,0 +1,14 @@
+constant: binary-code-8-4
+bound: upper
+value: 16
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCodePuncturedPacking
+  theorem: LeapsInBounds.Proofs.BinaryCodePuncturedPacking.upper_8_4
+submitted_by: Deldor14
+date: 2026-12-05
+source: best-et-al-1976
+notes: >-
+  Formalized with Codex using the classical sphere-packing argument. Deleting
+  one coordinate leaves pairwise distance at least three. The radius-one
+  balls have eight words each and fit disjointly in the 128 remaining words.
