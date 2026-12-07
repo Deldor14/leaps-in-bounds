@@ -1,0 +1,16 @@
+constant: spherical-covering-4
+bound: lower
+value: '70.5287793655'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.SphericalCoveringTetrahedron
+  theorem: LeapsInBounds.Proofs.SphericalCoveringTetrahedron.lower
+submitted_by: Deldor14
+date: 2026-12-05
+source: fejes-toth-1943-covering
+notes: >-
+  For four unit centers there is a unit direction making inner product
+  at most 1/3 with all four. An affine coordinate of the origin of weight
+  at most 1/4 determines an opposite face with the required unit normal.
+  The degree enclosure is checked by the alternating sine series.
+  Formalized with OpenAI Codex using Mathlib.

@@ -1,0 +1,15 @@
+constant: cage-3-7
+bound: lower
+value: 24
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CageCubicSeven
+  theorem: LeapsInBounds.Proofs.CageCubicSeven.lower
+submitted_by: Deldor14
+date: 2026-12-06
+source: hoffman-singleton-1960
+notes: >-
+  Formalized with OpenAI Codex. At order 22 the Moore ball fills the graph.
+  The diameter-three adjacency identity forces 528 closed walks of length
+  seven, contradicting the trace identity over the field of seven elements.
+  The degree-sum formula excludes order 23.

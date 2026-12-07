@@ -1,0 +1,14 @@
+constant: snake-in-the-box-3
+bound: upper
+value: 4
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.SnakeCubeThree
+  theorem: LeapsInBounds.Proofs.SnakeCubeThree.upper
+submitted_by: Deldor14
+date: 2026-12-05
+source: davies-1965
+notes: >-
+  Any six vertices of the cube induce at least six edges, since each of the
+  two omitted vertices meets only three edges. The first six vertices of an
+  induced path would have just five edges. Formalized with OpenAI Codex.
