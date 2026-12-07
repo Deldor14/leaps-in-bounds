@@ -1,0 +1,14 @@
+constant: unit-distance-5
+bound: upper
+value: 7
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.UnitDistanceFive
+  theorem: LeapsInBounds.Proofs.UnitDistanceFive.upper
+submitted_by: Deldor14
+date: 2026-12-05
+notes: >-
+  Any five-vertex graph with eight edges contains a complete bipartite graph
+  with parts of sizes two and three. The two-circle intersection theorem in
+  Mathlib rules this out for planar unit distances. Formalized with OpenAI
+  Codex for the classical bound recorded by Schade (1993).

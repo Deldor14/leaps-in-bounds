@@ -1,0 +1,15 @@
+constant: spherical-covering-2
+bound: lower
+value: 90
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.SphericalCoveringTwo
+  theorem: LeapsInBounds.Proofs.SphericalCoveringTwo.lower
+submitted_by: Deldor14
+date: 2026-12-05
+source: trivial
+notes: >-
+  The elementary bound is listed via G. Fejes Tóth, Packing and covering
+  (2017). The hemisphere obstruction provides a unit direction at least
+  90 degrees from both cap centers. Formalized with OpenAI
+  Codex using Mathlib.

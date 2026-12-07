@@ -122,20 +122,6 @@
     far from formalized in Lean. Even Pál's cover, of area 2 - 2/√3, would
     need Vrečica's extension of sets of diameter 1 to sets of constant width.
 
-- constants: [equiangular-lines-3]
-  bound: lower
-  reason: needs-format
-  checked: 2026-12-01
-  detail: >-
-    The 6 lines are the diagonals of the icosahedron, at angle arccos(1/√5),
-    and witnesses need an integer lambda. No integer lambda certifies more
-    than 4 lines in R^3: if lambda I + S is positive semidefinite of rank at
-    most 3 on n vertices, then (n lambda)^2 <= 3 n (lambda^2 + n - 1), which
-    for n = 5 gives lambda^2 <= 6, so lambda = 2, and none of the 1024 graphs
-    on 5 vertices works with lambda = 2 (exhaustive search). Certifying 6
-    needs a checker that accepts lambda^2 = 5, such as exact arithmetic in
-    Q(√5).
-
 - constants: [cage-16-9, cage-17-9, cage-18-9, cage-19-9, cage-20-9]
   bound: upper
   reason: too-slow

@@ -1,0 +1,15 @@
+constant: heilbronn-triangle-3
+bound: upper
+value: '1'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.HeilbronnTriangleArea
+  theorem: LeapsInBounds.Proofs.HeilbronnTriangleArea.upper
+submitted_by: Deldor14
+date: 2026-12-06
+source: trivial
+notes: >-
+  The three points span at most the area of the containing triangle. This
+  specializes yuiseki's existing HeilbronnHull.triangle_upper_of_check
+  to n = 3 and p = q = 1. Prepared with OpenAI Codex for the elementary
+  bound recorded in T. Stead's table.
