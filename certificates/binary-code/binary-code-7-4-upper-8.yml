@@ -1,0 +1,14 @@
+constant: binary-code-7-4
+bound: upper
+value: 8
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCodePlotkin
+  theorem: LeapsInBounds.Proofs.BinaryCodePlotkin.upper_7_4
+submitted_by: Deldor14
+date: 2026-12-05
+source: best-et-al-1976
+notes: >-
+  The Plotkin bound for a binary alphabet with n=7 and d=4 gives 8/(8-7)=8.
+  Adapted with Codex from the Apache-2.0 Tau Ceti formalization and its
+  double-counting lemmas, credited in the proof module.
