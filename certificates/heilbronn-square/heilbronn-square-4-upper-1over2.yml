@@ -1,0 +1,14 @@
+constant: heilbronn-square-4
+bound: upper
+value: '\frac{1}{2}'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.HeilbronnSquareFour
+  theorem: LeapsInBounds.Proofs.HeilbronnSquareFour.upper
+submitted_by: Deldor14
+date: 2026-12-05
+source: trivial
+notes: >-
+  The elementary upper bound is listed via M. Goldberg (1972). Ordering
+  the vertices by their horizontal coordinates bounds twice the triangle
+  area by the horizontal span. Formalized with OpenAI Codex using Mathlib.

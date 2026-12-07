@@ -1,0 +1,14 @@
+constant: rectilinear-crossing-6
+bound: lower
+value: 3
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.RectilinearCrossingDeletion
+  theorem: LeapsInBounds.Proofs.RectilinearCrossingDeletion.lower
+submitted_by: Deldor14
+date: 2026-12-05
+source: harary-hill-1963
+notes: >-
+  Each of the six five-vertex subdrawings has a crossing. Each crossing
+  survives in exactly two of them. A general vertex-deletion inequality
+  formalizes this double count. Formalized with OpenAI Codex using Mathlib.
