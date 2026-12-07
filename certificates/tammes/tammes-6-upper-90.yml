@@ -1,0 +1,14 @@
+constant: tammes-6
+bound: upper
+value: 90
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.TammesSix
+  theorem: LeapsInBounds.Proofs.TammesSix.upper
+submitted_by: Deldor14
+date: 2026-12-05
+source: tammes-1930
+notes: >-
+  Restricting to any five points yields a pair whose angle is at most
+  90 degrees, by the right-angle bound proved using Radon's theorem.
+  Formalized with OpenAI Codex.

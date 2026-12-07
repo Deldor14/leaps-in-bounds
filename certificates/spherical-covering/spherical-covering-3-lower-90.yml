@@ -1,0 +1,15 @@
+constant: spherical-covering-3
+bound: lower
+value: 90
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.SphericalCoveringHemisphere
+  theorem: LeapsInBounds.Proofs.SphericalCoveringHemisphere.lower
+submitted_by: Deldor14
+date: 2026-12-05
+source: trivial
+notes: >-
+  The elementary bound is listed via G. Fejes Tóth, Packing and covering
+  (2017). A unit normal to the first two cap centers can be oriented so
+  its angle with the third is at least 90 degrees. Formalized with OpenAI
+  Codex using Mathlib.
