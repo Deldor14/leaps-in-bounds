@@ -1,0 +1,14 @@
+constant: equiangular-lines-2
+bound: upper
+value: 3
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.EquiangularGerzon
+  theorem: LeapsInBounds.Proofs.EquiangularGerzon.upper
+submitted_by: Deldor14
+date: 2026-12-05
+notes: >-
+  The plane case of Gerzon's general bound, proved by the linear independence
+  of the symmetric outer products of equiangular unit representatives. The Lean
+  proof was written with OpenAI Codex following Theorem 10.6.1 in Brouwer and
+  Haemers, Spectra of Graphs.

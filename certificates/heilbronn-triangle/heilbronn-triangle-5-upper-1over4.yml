@@ -1,0 +1,16 @@
+constant: heilbronn-triangle-5
+bound: upper
+value: '\frac{1}{4}'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.HeilbronnTriangleFive
+  theorem: LeapsInBounds.Proofs.HeilbronnTriangleFive.upper
+submitted_by: Deldor14
+date: 2026-12-06
+source: soifer-1988
+notes: >-
+  Certifies the historical one-quarter upper bound of A. Soifer, 1988.
+  The proof uses the hull triangulation estimate for at most four extreme
+  points and the convex quadrilateral estimate for a pentagonal hull.
+  The sharper optimum of Peng is recorded separately in the literature.
+  Formalized with OpenAI Codex.

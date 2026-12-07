@@ -1,0 +1,14 @@
+constant: isosceles-set-1
+bound: upper
+value: 3
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.IsoscelesLine
+  theorem: LeapsInBounds.Proofs.IsoscelesLine.upper
+submitted_by: Deldor14
+date: 2026-12-05
+notes: >-
+  In a finite isosceles set on the line, every point strictly between the
+  extremes must be their midpoint. There are at most three possibilities.
+  Formalized with OpenAI Codex. The registry records the elementary bound
+  via Y. J. Ionin, Isosceles sets (2009).

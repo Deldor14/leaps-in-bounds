@@ -1,0 +1,15 @@
+constant: tammes-3
+bound: upper
+value: 120
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.TammesThree
+  theorem: LeapsInBounds.Proofs.TammesThree.upper
+submitted_by: Deldor14
+date: 2026-12-05
+source: fejes-toth-1943
+notes: >-
+  The angular triangle inequality through the antipode of one vector bounds
+  the sum of the three pairwise angles by 360 degrees, so one is at most
+  120 degrees. Formalized with OpenAI Codex using Mathlib's triangle
+  inequality for angles in a real inner product space.
