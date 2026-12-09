@@ -1,0 +1,14 @@
+constant: square-packing-in-square-23
+bound: lower
+value: 5
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.SquarePackingTwentyThree
+  theorem: LeapsInBounds.Proofs.SquarePackingTwentyThree.lower_twentythree
+submitted_by: Deldor14
+date: 2026-12-09
+source: nagamochi-2005
+notes: >-
+  Transfer the explicit staggered lattice in chelokot/square-packing-archive
+  to the affine-isometry model. The archive credits GPT 6 Astra with the Lean
+  formalization. The adaptation used OpenAI Codex.
