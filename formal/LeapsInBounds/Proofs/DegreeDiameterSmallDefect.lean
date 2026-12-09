@@ -216,4 +216,35 @@ public theorem upper_of_residues (r p q : ℕ) (hr : 2 ≤ r) (hp : Nat.Prime p)
 public theorem upper_eight : DegreeDiameter.UpperBound 8 2 63 :=
   upper_of_residues 7 11 5 (by decide) (by decide) (by decide) (by decide) (by decide)
 
+/-- Further degrees in the catalog for which both small-defect obstructions apply. -/
+public theorem upper_6_two : DegreeDiameter.UpperBound 6 2 35 :=
+  upper_of_residues 5 7 5 (by decide) (by decide) (by decide) (by decide) (by decide)
+
+public theorem upper_10_two : DegreeDiameter.UpperBound 10 2 99 :=
+  upper_of_residues 9 13 7 (by decide) (by decide) (by decide) (by decide) (by decide)
+
+public theorem upper_11_two : DegreeDiameter.UpperBound 11 2 120 :=
+  upper_of_residues 10 7 5 (by decide) (by decide) (by decide) (by decide) (by decide)
+
+public theorem upper_12_two : DegreeDiameter.UpperBound 12 2 143 :=
+  upper_of_residues 11 7 7 (by decide) (by decide) (by decide) (by decide) (by decide)
+
+public theorem upper_13_two : DegreeDiameter.UpperBound 13 2 168 :=
+  upper_of_residues 12 7 5 (by decide) (by decide) (by decide) (by decide) (by decide)
+
+public theorem upper_15_two : DegreeDiameter.UpperBound 15 2 224 :=
+  upper_of_residues 14 11 7 (by decide) (by decide) (by decide) (by decide) (by decide)
+
+public theorem upper_16_two : DegreeDiameter.UpperBound 16 2 255 :=
+  upper_of_residues 15 11 5 (by decide) (by decide) (by decide) (by decide) (by decide)
+
+public theorem upper_17_two : DegreeDiameter.UpperBound 17 2 288 :=
+  upper_of_residues 16 11 7 (by decide) (by decide) (by decide) (by decide) (by decide)
+
+public theorem upper_18_two : DegreeDiameter.UpperBound 18 2 323 :=
+  upper_of_residues 17 7 5 (by decide) (by decide) (by decide) (by decide) (by decide)
+
+public theorem upper_20_two : DegreeDiameter.UpperBound 20 2 399 :=
+  upper_of_residues 19 7 7 (by decide) (by decide) (by decide) (by decide) (by decide)
+
 end LeapsInBounds.Proofs.DegreeDiameterSmallDefect

@@ -1,0 +1,13 @@
+constant: degree-diameter-12-2
+bound: upper
+value: 143
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.DegreeDiameterSmallDefect
+  theorem: LeapsInBounds.Proofs.DegreeDiameterSmallDefect.upper_12_two
+submitted_by: Deldor14
+date: 2026-12-09
+source: erdos-fajtlowicz-hoffman-1980
+notes: >-
+  The coupled walk-trace recurrence excludes Moore defect zero at prime
+  7 and defect one at prime 7. Formalized with OpenAI Codex.
