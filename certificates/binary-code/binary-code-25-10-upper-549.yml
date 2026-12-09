@@ -1,0 +1,14 @@
+constant: binary-code-25-10
+bound: upper
+value: 549
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCodeDelsarteTable
+  theorem: LeapsInBounds.Proofs.BinaryCodeDelsarteTable.upper_25_10
+submitted_by: Deldor14
+date: 2026-12-09
+source: agrell-vardy-zeger-2001
+notes: >-
+  OpenAI Codex used rational Krawtchouk multipliers and the existing
+  checked upper bound of 551 to test 551 and 550 words.
+  The odd and modulo-four Walsh inequalities exclude both cardinalities. This recovers the published upper bound of 549.

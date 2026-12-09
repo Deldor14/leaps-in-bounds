@@ -1,0 +1,22 @@
+constant: degree-diameter-9-8
+bound: upper
+value: 21570704
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.DegreeDiameterDamerell
+  theorem: LeapsInBounds.Proofs.DegreeDiameterDamerell.upper_9_8
+submitted_by: nagayamath
+date: 2026-12-09
+source: damerell-1973
+notes: >-
+  Damerell's proof that no graph of maximum degree d >= 3 and diameter
+  k >= 3 has M(d,k) vertices (the Moore bound), formalized in Lean following
+  chapter 5 of Steller's MSc thesis (University of Delaware, 2020). A graph
+  with M(d,k) - 1 vertices would be d-regular on an odd number of vertices,
+  which is impossible as d is odd. For this (d,k), Lean checks a polynomial
+  identity that gives Damerell's multiplicity formula, and sign changes of
+  the polynomial F, which has every eigenvalue other than d as a root; they
+  locate an irrational root of F for which the formula leads to a
+  contradiction. A Python script computed the identity's quotient and the
+  sign-change points. The proof was written by an AI agent (Claude Opus 5.5,
+  in Claude Code).

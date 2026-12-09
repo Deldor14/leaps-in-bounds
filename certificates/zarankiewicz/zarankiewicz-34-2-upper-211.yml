@@ -1,0 +1,10 @@
+constant: zarankiewicz-34-2
+bound: upper
+value: 211
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.ZarankiewiczUpperDGH
+  theorem: LeapsInBounds.Proofs.ZarankiewiczUpperDGH.upper_34_2_211
+submitted_by: pinetail-a
+date: 2026-12-09
+notes: "Davies-Gill-Horsley (2026, Discrete Mathematics 349:114924, Theorem 1.2) double-counting LP Farkas certificate on 34 x 34 matrices combining base(2) and DGH(v=1, t=2, k=6). Pure-kernel Lean 4 formalization (no native_decide), built with AI agent Antigravity."

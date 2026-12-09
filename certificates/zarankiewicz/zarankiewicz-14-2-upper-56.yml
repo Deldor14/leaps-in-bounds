@@ -1,0 +1,17 @@
+constant: zarankiewicz-14-2
+bound: upper
+value: 56
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.ZarankiewiczFourteen
+  theorem: LeapsInBounds.Proofs.ZarankiewiczFourteen.upper
+submitted_by:
+  github: Deldor14
+date: 2026-12-09
+source: guy-1967
+notes: >-
+  Fourteen blocks on thirteen points with no repeated pair have at most 53
+  incidences. At 54 the two triples would each meet a point that must lie on
+  a multiple of three triples. Deleting a column then bounds the minimum
+  degree, and counting the columns in a heavy row proves the square bound.
+  Formalized with OpenAI Codex.

@@ -1,0 +1,13 @@
+constant: binary-nonoverlapping-code-3
+bound: upper
+value: 1
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.NonOverlappingSmall
+  theorem: LeapsInBounds.Proofs.NonOverlappingSmall.upper_3
+submitted_by: Deldor14
+date: 2026-12-09
+source: levenshtein-1964
+notes: >-
+  Formalized with OpenAI Codex by coloring the compatibility graph.
+  The Lean kernel checks that each admissible code has at most one word per color.

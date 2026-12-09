@@ -1,0 +1,15 @@
+constant: binary-code-21-6
+bound: upper
+value: 4096
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCodeDelsarteMixedShell
+  theorem: LeapsInBounds.Proofs.BinaryCodeDelsarteMixedShell.upper_21_6
+submitted_by: Deldor14
+date: 2026-12-09
+source: best-et-al-1976
+notes: >-
+  Certifies the upper bound of Best, Brouwer, MacWilliams, Odlyzko and Sloane.
+  There are at most seven distance-18 neighbors of a word. A distance-20
+  neighbor excludes them all. A degree-six Delsarte polynomial with this
+  shell allowance excludes a subcode of 4,097 words.
