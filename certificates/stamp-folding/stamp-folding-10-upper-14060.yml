@@ -1,0 +1,15 @@
+constant: stamp-folding-10
+bound: upper
+value: 14060
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.StampFoldingTen
+  theorem: LeapsInBounds.Proofs.StampFoldingTen.upper_ten
+submitted_by:
+  github: Deldor14
+date: 2026-12-09
+notes: >-
+  Formalized with OpenAI Codex using the gap-insertion count by gimdusun384-ops
+  and the cyclic normalization used in Ada Folio's nine-stamp certificate.
+  The Lean kernel counts 1,406 normalized stack orders. Each has ten cuts,
+  recovering the count attributed to A. Sade (1949).
