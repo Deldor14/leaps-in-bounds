@@ -1,0 +1,15 @@
+constant: stamp-folding-12
+bound: upper
+value: 146376
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.StampFoldingTwelve
+  theorem: LeapsInBounds.Proofs.StampFoldingTwelve.upper_twelve
+submitted_by:
+  github: Deldor14
+date: 2026-12-09
+notes: >-
+  Formalized with OpenAI Codex using the gap-insertion count by gimdusun384-ops
+  and the cyclic normalization used in Ada Folio's nine-stamp certificate.
+  The Lean kernel checks 12,198 normalized stack orders, each with twelve cuts.
+  The catalogue attributes the count to W. F. Lunnon (1968).
