@@ -1,0 +1,20 @@
+constant: ramsey-6-11
+bound: lower
+value: 269
+kind: witness
+witness:
+  format: graph6
+  file: ramsey-6-11-lower-269.g6
+submitted_by: AlexxRussell
+date: 2026-12-09
+notes: >-
+  A 2-block Z_134-invariant asymmetric graph on 268 vertices (13,802 edges, degrees 102 in block 0 and 104 in block 1;
+  21,976 non-edges, complement degrees 165 and 163) with no 6-clique and no independent set of size 11, improving
+  M. Tatarevic's 2020 bound R(6,11) >= 262 (DS1 revision 18, Table Ia) by 7 vertices. Found on 8 December 2026 (UTC)
+  via computational search over 2-block Z_134-invariant asymmetric colourings. Research direction, target selection,
+  and verification standards were led by Alexander Russell, with implementation, computational search, and verification
+  assisted by AI agents (Google Gemini, OpenAI Codex, and Anthropic Claude). Independently verified with zero symmetry
+  assumptions (FULL_EXACT) by two separately written checkers (C++20 Tomita/BBMC branch and bound on the .g6 file,
+  86,785 and 13,511,829 nodes; pure C99 bitset backtracking on the matching adjacency matrix, 253,200 and 103,872,754
+  nodes), plus tightness controls confirming concrete 5-clique and independent 10-set witnesses. Data and checkers:
+  github.com/AlexxRussell/ramsey-lower-bounds.
