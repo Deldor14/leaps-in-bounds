@@ -11,6 +11,20 @@ namespace LeapsInBounds.Proofs.BinaryCodeConstantWeightPlotkin
 
 open Finset BinaryCode BinaryCodeDelsarteOdd BinaryCodeDelsarteMixedShell BinaryCodeRestrictedShell
 
+private theorem sum_column_ones {n w : ℕ} (C : Finset (Fin n → Fin 2))
+    (hw : ∀ x ∈ C, bitWeight x = w) :
+    ∑ i : Fin n, (C.filter (fun x => x i = 1)).card = C.card*w := by
+  calc
+    _ = ∑ i : Fin n, ∑ x ∈ C, (x i).val := by
+      apply sum_congr rfl
+      intro i _
+      rw [card_eq_sum_ones, sum_filter]
+      apply sum_congr rfl
+      intro x _
+      rcases fin2_eq_zero_or_one (x i) with hx | hx <;> simp [hx]
+    _ = ∑ x ∈ C, bitWeight x := sum_comm
+    _ = _ := by simp [sum_congr rfl hw]
+
 /-- To rule out k+1 words, enumerate only the possible column counts.
 The intercept and slope are integers, so decreasing affine bounds also apply. -/
 public theorem cw_of_column_line {n d w k : ℕ} (bias slope : ℤ)
@@ -32,19 +46,7 @@ public theorem cw_of_column_line {n d w k : ℕ} (bias slope : ℤ)
     have eq := card_filter_add_card_filter_not (s := C) (fun x => x i = 0)
     rwa [complement, card] at eq
   have ones : ∑ i, one i = (k+1)*w := by
-    calc
-      _ = ∑ i : Fin n, ∑ x ∈ C, (x i).val := by
-        apply sum_congr rfl
-        intro i _
-        dsimp only [one]
-        rw [card_eq_sum_ones, sum_filter]
-        apply sum_congr rfl
-        intro x _
-        rcases fin2_eq_zero_or_one (x i) with hx | hx <;> simp [hx]
-      _ = ∑ x ∈ C, bitWeight x := sum_comm
-      _ = _ := by
-        rw [sum_congr rfl (fun x hx => hE.1 x (hsub hx)), sum_const, nsmul_eq_mul, card]
-        simp
+    simpa only [one, card] using sum_column_ones C (fun x hx => hE.1 x (hsub hx))
   have low := sum_hammingDist_ge_of_isCode hc
   have swap : (∑ x ∈ C, ∑ y ∈ C, hammingDist x y) =
       ∑ i : Fin n, 2 * zero i * one i := by
@@ -294,5 +296,67 @@ public theorem upper_25_12 : UpperBound 25 12 61 := by
   simp only [sum_const, nsmul_eq_mul, card] at total
   norm_num only [Nat.cast_ofNat] at high total
   linarith only [high,total,low,cut w]
+
+/-- The one-coordinate Johnson recurrence with an arbitrary certified
+bound for the smaller constant-weight code. The coordinate deletion lemmas
+come from the registry's proof of `cwUpperBound_cwRJ`. -/
+public theorem cw_one_shortening {n w d b : ℕ} (small : CWUpperBound n w d b) :
+    CWUpperBound (n+1) (w+1) d ((n+1)*b/(w+1)) := by
+  classical
+  intro C ⟨hw,hC⟩
+  apply (Nat.le_div_iff_mul_le (by omega)).mpr
+  rw [← sum_column_ones C hw]
+  have fiber (i : Fin (n+1)) : (C.filter (fun x => x i = 1)).card ≤ b := by
+    let F := C.filter (fun x => x i = 1)
+    have inj : Set.InjOn (removeCoord i) ↑F := by
+      intro x hx y hy heq
+      exact removeCoord_injOn_fiber i 1 x y (mem_filter.mp hx).2 (mem_filter.mp hy).2 heq
+    change F.card ≤ b
+    rw [← card_image_of_injOn inj]
+    apply small
+    constructor
+    · intro u hu
+      obtain ⟨x,hx,rfl⟩ := mem_image.mp hu
+      obtain ⟨hxC,hxi⟩ := mem_filter.mp hx
+      have h := bitWeight_eq_removeCoord_add i x
+      rw [hw x hxC,hxi] at h
+      simp at h
+      omega
+    · intro u hu v hv huv
+      obtain ⟨x,hx,rfl⟩ := mem_image.mp hu
+      obtain ⟨y,hy,rfl⟩ := mem_image.mp hv
+      obtain ⟨hxC,hxi⟩ := mem_filter.mp hx
+      obtain ⟨hyC,hyi⟩ := mem_filter.mp hy
+      rw [← hammingDist_eq_removeCoord_of_eq i (hxi.trans hyi.symm)]
+      exact hC x hxC y hyC (fun eq => huv (congrArg (removeCoord i) eq))
+  simpa using sum_le_sum (s := (univ : Finset (Fin (n+1)))) (fun i _ => fiber i)
+
+/-- Best et al.'s bound uses at most 142 words in the distance-eight shell.
+Starting from seven words of weight five in length 17, three Johnson steps
+give the shell cap. A degree-four Delsarte polynomial then excludes 280. -/
+public theorem upper_20_8 : UpperBound 20 8 279 := by
+  classical
+  intro D hD
+  by_contra! h
+  obtain ⟨E,hsize,hE,evenE⟩ := exists_evenDist_code_eq_card (n := 19) (e := 4) (by decide) hD
+  obtain ⟨C,hsub,card⟩ := exists_subset_card_eq (show 280 ≤ E.card by omega)
+  have hc : IsCode 8 C := fun x hx y hy => hE x (hsub hx) y (hsub hy)
+  have evenC := fun x (hx : x ∈ C) y (hy : y ∈ C) => evenE x (hsub hx) y (hsub hy)
+  have base : CWUpperBound 17 5 8 7 := cw_of_column_line 12 6 (by decide) (by decide)
+  have next : CWUpperBound 18 6 8 21 := cw_one_shortening base
+  have third : CWUpperBound 19 7 8 57 := cw_one_shortening next
+  have cap : CWUpperBound 20 8 8 142 := cw_one_shortening third
+  let p : List ℕ := [0,104,32,8,1]
+  let P := fastEvalKrawPoly 20 p
+  have upper := BinaryCodeDelsarteModFour.radial_pair_upper_with_cap (n := 19) (e := 4)
+    275 384 142 (fun w => decide (w = 8)) P C hc evenC
+    (fun x _ => by simpa using card_shell_of_cw hc x cap) (by decide)
+  have lower := polynomial_nonneg C p
+  simp_rw [← fastEvalKrawPoly_eq] at lower
+  change 0 ≤ ∑ x ∈ C, ∑ y ∈ C, P (hammingDist x y) at lower
+  have diag : P 0 = 22125 := by decide
+  rw [card,diag] at upper
+  norm_num at upper
+  linarith only [upper,lower]
 
 end LeapsInBounds.Proofs.BinaryCodeConstantWeightPlotkin
