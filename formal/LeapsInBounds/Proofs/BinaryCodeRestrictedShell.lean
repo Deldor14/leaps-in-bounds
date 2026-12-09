@@ -97,66 +97,111 @@ public theorem card_shell_le_restricted {m d u v : ℕ} {C : Finset (Fin m → F
     exact hC y (mem_filter.mp hy).1 z (mem_filter.mp hz).1 (fun eq => hwt (congrArg f eq))
 
 
-/-- The distance-16, 18 and 20 shells around a center compete for a total
-allowance of 21. A distance-18 word restricts the distance-16 shell to 18
-coordinates, where its constant-weight bound is 14. -/
+/-- If the middle shell is nonempty, its unique word restricts the inner
+shell. A word in the outer shell excludes the other two shells entirely. -/
+public theorem three_shell_allowance {m d u v t cap loss : ℕ} {C : Finset (Fin m → Fin 2)}
+    (hC : IsCode d C) (x : Fin m → Fin 2) (huv : u ≠ v) (hut : u ≠ t) (hvt : v ≠ t)
+    (restrict : (m-u)+(m-v) ≤ d) (ut : (m-u)+(m-t) < d)
+    (vt : (m-v)+(m-t) < d) (single : 2*(m-t) < d)
+    (base : cwRJ m d u ≤ cap) (mid : cwRJ m d v ≤ 1) (reduced : cwRJ v d (m-u) + loss ≤ cap) :
+    (C.filter (fun y => hammingDist x y = u)).card +
+      loss * (C.filter (fun y => hammingDist x y = v)).card +
+      cap * (C.filter (fun y => hammingDist x y = t)).card ≤ cap := by
+  have capU := (card_shell_le_cwRJ hC x u).trans base
+  have capV := (card_shell_le_cwRJ hC x v).trans mid
+  have outer := mixed_shell_le hC x hut ut single capU
+  have tails := mixed_shell_le hC x hvt vt single capV
+  by_cases hn : (C.filter (fun y => hammingDist x y = v)).Nonempty
+  · have pos := card_pos.mpr hn
+    obtain ⟨z,hz⟩ := hn
+    obtain ⟨hzC,hzv⟩ := mem_filter.mp hz
+    have r := card_shell_le_restricted hC x z hzC hzv huv restrict
+    have one : (C.filter (fun y => hammingDist x y = v)).card = 1 := by omega
+    have zero : (C.filter (fun y => hammingDist x y = t)).card = 0 := by omega
+    rw [one, zero, mul_one, mul_zero, add_zero]
+    omega
+  · simpa [not_nonempty_iff_eq_empty.mp hn] using outer
+
+/-- At length 21 the distance-18 shell restricts distance-16 neighbors to
+18 coordinates, where their constant-weight bound is 14. -/
 public theorem shell_allowance_21 {C : Finset (Fin 21 → Fin 2)}
     (hC : IsCode 8 C) (x : Fin 21 → Fin 2) :
     (C.filter (fun y => hammingDist x y = 16)).card +
       7 * (C.filter (fun y => hammingDist x y = 18)).card +
       21 * (C.filter (fun y => hammingDist x y = 20)).card ≤ 21 := by
-  have cap16 := card_shell_le_cwRJ hC x 16
-  have cap18 := card_shell_le_cwRJ hC x 18
-  have a : cwRJ 21 8 16 = 21 := by rw [← fastCW28_eq]; decide
-  have b : cwRJ 21 8 18 = 1 := by rw [← fastCW28_eq]; decide
-  rw [a] at cap16
-  rw [b] at cap18
-  have outer := mixed_shell_le (u := 16) (v := 20) hC x (by decide) (by decide) (by decide) cap16
-  have tails := mixed_shell_le (u := 18) (v := 20) hC x (by decide) (by decide) (by decide) cap18
-  by_cases hn : (C.filter (fun y => hammingDist x y = 18)).Nonempty
-  · obtain ⟨z,hz⟩ := hn
-    obtain ⟨hzC,hz18⟩ := mem_filter.mp hz
-    have r := card_shell_le_restricted (u := 16) hC x z hzC hz18 (by decide) (by decide)
-    have rc : cwRJ 18 8 (21-16) = 14 := by rw [← fastCW28_eq]; decide
-    rw [rc] at r
-    have pos := card_pos.mpr (show (C.filter (fun y => hammingDist x y = 18)).Nonempty from
-      ⟨z,mem_filter.mpr ⟨hzC,hz18⟩⟩)
-    omega
-  · simpa [not_nonempty_iff_eq_empty.mp hn] using outer
+  apply three_shell_allowance hC x
+  all_goals first | (rw [← fastCW28_eq]; decide) | decide
 
-/-- Best et al.'s upper bound, matching the registered 512-word construction. -/
-public theorem upper_21_8 : UpperBound 21 8 512 := by
+/-- Apply an integer Delsarte polynomial to a code with a weighted
+three-shell allowance. The final strict inequality can use the odd Walsh
+bound or the shared Walsh weight for a size congruent to two modulo four. -/
+public theorem upper_of_three_shells {n e k a b u v t cap loss : ℕ} (p : List ℕ)
+    (he : 1 ≤ e) (hu : 0 < u) (hv : 0 < v) (ht : 0 < t)
+    (allowance : ∀ (C : Finset (Fin (n+1) → Fin 2)), IsCode (2*e) C → ∀ x,
+      (C.filter (fun y => hammingDist x y = u)).card +
+      loss*(C.filter (fun y => hammingDist x y = v)).card +
+      cap*(C.filter (fun y => hammingDist x y = t)).card ≤ cap)
+    (away : ∀ i : Fin (n+2), 2*e ≤ i.val → i.val % 2 = 0 →
+      (a:ℤ) + fastEvalKrawPoly (n+1) p i.val ≤
+        (if i.val = u then (b:ℤ) else 0) + (if i.val = v then (loss:ℤ)*b else 0) +
+        (if i.val = t then (cap:ℤ)*b else 0))
+    (cut :
+      ((k+1)%2=1 ∧ ((k:ℤ)+1)*((a:ℤ) + fastEvalKrawPoly (n+1) p 0 + cap*b) <
+        ((k:ℤ)+1)*(((k:ℤ)+1)*a) + fastEvalKrawPoly (n+1) p 0) ∨
+      ((k+1)%4=2 ∧ ∀ w : Fin (n+2), ((k:ℤ)+1)*((a:ℤ) + fastEvalKrawPoly (n+1) p 0 + cap*b) <
+        ((k:ℤ)+1)*(((k:ℤ)+1)*a) + 2*(fastEvalKrawPoly (n+1) p 0 + fastEvalKrawPoly (n+1) p w.val))) :
+    UpperBound (n+1) (2*e) k := by
   classical
   intro D hD
   by_contra! h
-  obtain ⟨E,hsize,hE,evenE⟩ := exists_evenDist_code_eq_card (n := 20) (e := 4) (by decide) hD
-  obtain ⟨C,hsub,card⟩ := exists_subset_card_eq (show 513 ≤ E.card by omega)
-  have hC : IsCode 8 C := fun x hx y hy => hE x (hsub hx) y (hsub hy)
+  obtain ⟨E,hsize,hE,evenE⟩ := exists_evenDist_code_eq_card he hD
+  obtain ⟨C,hsub,card⟩ := exists_subset_card_eq (show k+1 ≤ E.card by omega)
+  have hC : IsCode (2*e) C := fun x hx y hy => hE x (hsub hx) y (hsub hy)
   have evenC := fun x (hx : x ∈ C) y (hy : y ∈ C) => evenE x (hsub hx) y (hsub hy)
-  let p : List ℕ := [0,80,53,11,8]
-  let P := fastEvalKrawPoly 21 p
-  let gain (w : ℕ) : ℤ := (if w = 16 then 1280 else 0) +
-    (if w = 18 then 8960 else 0) + (if w = 20 then 26880 else 0)
-  have row (x : Fin 21 → Fin 2) : ∑ y ∈ C, gain (hammingDist x y) ≤ 26880 := by
-    have lifted : ((C.filter (fun y => hammingDist x y = 16)).card : ℤ) +
-        7*((C.filter (fun y => hammingDist x y = 18)).card : ℤ) +
-        21*((C.filter (fun y => hammingDist x y = 20)).card : ℤ) ≤ 21 := by
-      exact_mod_cast shell_allowance_21 hC x
+  let P := fastEvalKrawPoly (n+1) p
+  let gain (w : ℕ) : ℤ := (if w = u then (b:ℤ) else 0) +
+    (if w = v then (loss:ℤ)*b else 0) + (if w = t then (cap:ℤ)*b else 0)
+  have row (x : Fin (n+1) → Fin 2) : ∑ y ∈ C, gain (hammingDist x y) ≤ (cap:ℤ)*b := by
+    have lifted : ((C.filter (fun y => hammingDist x y = u)).card : ℤ) +
+        loss*((C.filter (fun y => hammingDist x y = v)).card : ℤ) +
+        cap*((C.filter (fun y => hammingDist x y = t)).card : ℤ) ≤ cap := by
+      exact_mod_cast allowance C hC x
     simp only [gain, sum_add_distrib, ← sum_filter, sum_const, nsmul_eq_mul]
-    linarith
+    linarith only [mul_le_mul_of_nonneg_right lifted (show 0 ≤ (b:ℤ) by positivity)]
   have total := sum_le_sum (s := C) (fun x _ => row x)
-  have away : ∀ i : Fin 22, 8 ≤ i.val → i.val % 2 = 0 →
-      200 + (P i.val - gain i.val) ≤ 0 := by decide
-  have upper := radial_pair_upper (n := 20) (e := 4) 200 (fun w => P w - gain w) C hC evenC away
-  have lower := odd_polynomial_lower C (show C.card % 2 = 1 by simp [card]) p
-  simp_rw [← fastEvalKrawPoly_eq] at lower
-  change P 0 ≤ ∑ x ∈ C, ∑ y ∈ C, P (hammingDist x y) at lower
-  have diag : P 0 = 75320 := by decide
-  have noGain : gain 0 = 0 := by decide
-  simp only [sum_sub_distrib, card, diag, noGain] at upper
-  simp only [sum_const, nsmul_eq_mul, card] at total
-  rw [diag] at lower
-  norm_num at upper total
-  linarith only [upper,total,lower]
+  have upper := radial_pair_upper (n := n) (e := e) a (fun w => P w - gain w) C hC evenC
+    (by
+      intro i hi heven
+      have off := away i hi heven
+      change (a:ℤ) + P i.val ≤ gain i.val at off
+      linarith only [off])
+  have noGain : gain 0 = 0 := by simp [gain, Nat.ne_of_lt hu, Nat.ne_of_lt hv, Nat.ne_of_lt ht]
+  simp only [sum_sub_distrib, card, Nat.cast_add, Nat.cast_one, noGain, sub_zero] at upper
+  simp only [sum_const, nsmul_eq_mul, card, Nat.cast_add, Nat.cast_one] at total
+  dsimp only [P] at upper
+  rcases cut with ⟨size,test⟩ | ⟨size,test⟩
+  · have lower := odd_polynomial_lower C (card ▸ size) p
+    simp_rw [← fastEvalKrawPoly_eq] at lower
+    linarith only [upper,total,lower,test]
+  · obtain ⟨w,lower⟩ := BinaryCodeDelsarteModFour.polynomial_lower C (card ▸ size) p
+    simp_rw [← fastEvalKrawPoly_eq] at lower
+    linarith only [upper,total,lower,test w]
+
+/-- Best et al.'s upper bound, matching the registered 512-word construction. -/
+public theorem upper_21_8 : UpperBound 21 8 512 := by
+  apply upper_of_three_shells (n := 20) (e := 4) (a := 200) (b := 1280)
+    (u := 16) (v := 18) (t := 20) (cap := 21) (loss := 7) [0,80,53,11,8]
+  all_goals first | exact fun _ hC x => shell_allowance_21 hC x | decide
+
+/-- A distance-22 word reduces the distance-20 shell cap from 30 to 22.
+The modulo-four test excludes 5,558, recovering the 2001 bound. -/
+public theorem upper_25_8 : UpperBound 25 8 5557 := by
+  apply upper_of_three_shells (n := 24) (e := 4) (a := 2520) (b := 122880)
+    (u := 20) (v := 22) (t := 24) (cap := 30) (loss := 8)
+    [0,420,420,105,105,15,15,0,0,0,0,0,0,0,0,0,0,0,0,15,15,105,105,420,420,0]
+  all_goals try decide
+  intro C hC x
+  apply three_shell_allowance hC x
+  all_goals first | (rw [← fastCW28_eq]; decide) | decide
 
 end LeapsInBounds.Proofs.BinaryCodeRestrictedShell
