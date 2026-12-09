@@ -9,7 +9,7 @@ because the total number of ones is fixed by the common word weight. -/
 
 namespace LeapsInBounds.Proofs.BinaryCodeConstantWeightPlotkin
 
-open Finset BinaryCode BinaryCodeDelsarteMixedShell BinaryCodeRestrictedShell
+open Finset BinaryCode BinaryCodeDelsarteOdd BinaryCodeDelsarteMixedShell BinaryCodeRestrictedShell
 
 /-- To rule out k+1 words, enumerate only the possible column counts.
 The intercept and slope are integers, so decreasing affine bounds also apply. -/
@@ -100,5 +100,72 @@ public theorem upper_17_8 : UpperBound 17 8 37 := by
     have small : CWUpperBound 14 5 8 4 := cw_of_column_line 4 4 (by decide) (by decide)
     have h := card_shell_le_restricted_of_cw (u := 12) hC x z hz hzv (by decide) (by decide) small
     omega
+
+private theorem polynomial_nonneg {n : ℕ} (C : Finset (Fin n → Fin 2)) (p : List ℕ) :
+    0 ≤ ∑ x ∈ C, ∑ y ∈ C, evalKrawPoly n p (hammingDist x y) := by
+  unfold evalKrawPoly
+  calc
+    0 ≤ ∑ t ∈ range p.length, (p.getD t 0 : ℤ) *
+        (∑ x ∈ C, ∑ y ∈ C, krawtchouk n t (hammingDist x y)) :=
+      sum_nonneg fun t _ => mul_nonneg (by positivity) (sum_krawtchouk_pairs_nonneg C t)
+    _ = _ := by
+      simp only [mul_sum]
+      rw [sum_comm (s := range p.length) (t := C)]
+      exact sum_congr rfl fun x _ => sum_comm
+
+/-- For length 21 and distance 10, the constant-weight Plotkin bound
+permits at most fifteen distance-14 neighbors. The shells at distances
+16, 18 and 20 give the remaining terms of the Delsarte allowance. -/
+public theorem upper_21_10 : UpperBound 21 10 55 := by
+  classical
+  intro D hD
+  by_contra! h
+  obtain ⟨E,hsize,hE,evenE⟩ := exists_evenDist_code_eq_card (n := 20) (e := 5) (by decide) hD
+  obtain ⟨C,hsub,card⟩ := exists_subset_card_eq (show 56 ≤ E.card by omega)
+  have hC : IsCode 10 C := fun x hx y hy => hE x (hsub hx) y (hsub hy)
+  have evenC := fun x (hx : x ∈ C) y (hy : y ∈ C) => evenE x (hsub hx) y (hsub hy)
+  let p : List ℕ := [0,105,37]
+  let P := fastEvalKrawPoly 21 p
+  let gain (w : ℕ) : ℤ := (if w = 14 then 48 else 0) + (if w = 16 then 960 else 0) +
+    (if w = 18 then 3840 else 0) + (if w = 20 then 4560 else 0)
+  have row (x : Fin 21 → Fin 2) : ∑ y ∈ C, gain (hammingDist x y) ≤ 4560 := by
+    have cap14 : CWUpperBound 21 14 10 15 := cw_of_column_line 220 (-10) (by decide) (by decide)
+    have b14 := card_shell_of_cw hC x cap14
+    have b16 := card_shell_le_cwRJ hC x 16
+    have b18 := card_shell_le_cwRJ hC x 18
+    have val16 : cwRJ 21 10 16 = 4 := by rw [← fastCW28_eq]; decide
+    have val18 : cwRJ 21 10 18 = 1 := by rw [← fastCW28_eq]; decide
+    rw [val16] at b16
+    rw [val18] at b18
+    have a := mixed_shell_le (u := 14) (v := 20) hC x (by decide) (by decide) (by decide) b14
+    have b := mixed_shell_le (u := 16) (v := 18) hC x (by decide) (by decide) (by decide) b16
+    have c := mixed_shell_le (u := 16) (v := 20) hC x (by decide) (by decide) (by decide) b16
+    have e := mixed_shell_le (u := 18) (v := 20) hC x (by decide) (by decide) (by decide) b18
+    have budget : (C.filter (fun y => hammingDist x y = 14)).card * 48 +
+        (C.filter (fun y => hammingDist x y = 16)).card * 960 +
+        (C.filter (fun y => hammingDist x y = 18)).card * 3840 +
+        (C.filter (fun y => hammingDist x y = 20)).card * 4560 ≤ 4560 := by
+      let N (w : ℕ) := (C.filter (fun y => hammingDist x y = w)).card
+      change N 14 + 15*N 20 ≤ 15 at a
+      change N 16 + 4*N 18 ≤ 4 at b
+      change N 16 + 4*N 20 ≤ 4 at c
+      change N 18 + 1*N 20 ≤ 1 at e
+      change N 14 * 48 + N 16 * 960 + N 18 * 3840 + N 20 * 4560 ≤ 4560
+      by_cases last : N 20 = 0 <;> omega
+    simp only [gain, sum_add_distrib, ← sum_filter, sum_const, nsmul_eq_mul]
+    exact_mod_cast budget
+  have total := sum_le_sum (s := C) (fun x _ => row x)
+  have away : ∀ i : Fin 22, 10 ≤ i.val → i.val % 2 = 0 →
+      265 + (P i.val - gain i.val) ≤ 0 := by decide
+  have upper := radial_pair_upper (n := 20) (e := 5) 265 (fun w => P w - gain w) C hC evenC away
+  have lower := polynomial_nonneg C p
+  simp_rw [← fastEvalKrawPoly_eq] at lower
+  change 0 ≤ ∑ x ∈ C, ∑ y ∈ C, P (hammingDist x y) at lower
+  have diag : P 0 = 9975 := by decide
+  have noGain : gain 0 = 0 := by decide
+  simp only [sum_sub_distrib, card, diag, noGain] at upper
+  simp only [sum_const, nsmul_eq_mul, card] at total
+  norm_num at upper total
+  linarith only [upper,total,lower]
 
 end LeapsInBounds.Proofs.BinaryCodeConstantWeightPlotkin
