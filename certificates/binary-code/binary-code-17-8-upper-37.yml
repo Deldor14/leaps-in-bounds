@@ -1,0 +1,15 @@
+constant: binary-code-17-8
+bound: upper
+value: 37
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCodeConstantWeightPlotkin
+  theorem: LeapsInBounds.Proofs.BinaryCodeConstantWeightPlotkin.upper_17_8
+submitted_by: Deldor14
+date: 2026-12-09
+source: best-et-al-1976
+notes: >-
+  Certifies the historical bound 37 of Best et al. Counting column ones
+  in constant-weight codes gives a distance-12 shell cap of seven, reduced to four by
+  a distance-14 neighbor. The common Walsh weight excludes 38 words.
+  The subsequent exact literature value is 36.

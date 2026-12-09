@@ -1,0 +1,15 @@
+constant: binary-code-21-10
+bound: upper
+value: 55
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCodeConstantWeightPlotkin
+  theorem: LeapsInBounds.Proofs.BinaryCodeConstantWeightPlotkin.upper_21_10
+submitted_by: Deldor14
+date: 2026-12-09
+source: best-et-al-1976
+notes: >-
+  Certifies the historical bound of Best et al. A constant-weight
+  column bound caps the distance-14 shell at 15. The shells at distances
+  16, 18 and 20 give the remaining terms of a degree-two Delsarte
+  inequality excluding 56 words.

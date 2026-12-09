@@ -1,0 +1,14 @@
+constant: binary-code-27-10
+bound: upper
+value: 1764
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCodeDelsarteTable
+  theorem: LeapsInBounds.Proofs.BinaryCodeDelsarteTable.upper_27_10
+submitted_by: Deldor14
+date: 2026-12-09
+source: agrell-vardy-zeger-2001
+notes: >-
+  OpenAI Codex used rational Krawtchouk multipliers and the existing
+  checked upper bound of 1765 to test 1765 words.
+  Odd Walsh sums exclude that cardinality. This recovers the published upper bound of 1764.

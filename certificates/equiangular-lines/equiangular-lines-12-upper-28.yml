@@ -1,0 +1,15 @@
+constant: equiangular-lines-12
+bound: upper
+value: 28
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.EquiangularThirdAngle
+  theorem: LeapsInBounds.Proofs.EquiangularLines.upper_twelve
+submitted_by: Deldor14
+date: 2026-12-09
+source: lemmens-seidel-1973
+notes: >-
+  Formalized with OpenAI Codex using the existing Glazyrin–Yu pivot projection
+  and Neumann's odd-integer theorem. In projected dimension 14 the normalized
+  cubic takes the value -1/26 at both 1/4 and -1/2. For odd reciprocal angles
+  at least 5, the classical relative bound suffices.

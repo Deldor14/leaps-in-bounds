@@ -1,0 +1,17 @@
+constant: zarankiewicz-15-2
+bound: upper
+value: 61
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.ZarankiewiczFifteen
+  theorem: LeapsInBounds.Proofs.ZarankiewiczFifteen.upper
+submitted_by:
+  github: Deldor14
+date: 2026-12-09
+source: nowakowski-1978
+notes: >-
+  Fifteen blocks on thirteen points with no repeated pair have at most 55
+  incidences. At 62 entries, deleting a column of degree at most three
+  would leave fourteen columns of degree at least four. A column meeting
+  five of the remaining rows contradicts their incidence count.
+  Formalized with OpenAI Codex.

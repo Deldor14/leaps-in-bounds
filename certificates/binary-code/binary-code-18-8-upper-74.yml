@@ -1,0 +1,14 @@
+constant: binary-code-18-8
+bound: upper
+value: 74
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCodeConstantWeightPlotkin
+  theorem: LeapsInBounds.Proofs.BinaryCodeConstantWeightPlotkin.upper_18_8
+submitted_by: Deldor14
+date: 2026-12-09
+source: best-et-al-1976
+notes: >-
+  Apply the standard one-coordinate shortening bound to the certified
+  upper bound 37 for length 17 and distance 8. This recovers the historical
+  upper bound 74 of Best et al.; the registry lists a later upper bound of 64.

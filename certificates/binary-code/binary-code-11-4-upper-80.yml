@@ -1,0 +1,14 @@
+constant: binary-code-11-4
+bound: upper
+value: 80
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCodeDelsarteMixedShell
+  theorem: LeapsInBounds.Proofs.BinaryCodeDelsarteMixedShell.upper_11_4
+submitted_by: Deldor14
+date: 2026-12-09
+source: best-et-al-1976
+notes: >-
+  The two first-bit fibers each have at most 40 words by the registered
+  length-10 theorem. This certifies the historical upper bound 80 of Best
+  et al. The subsequently established exact value is 72.

@@ -1,0 +1,14 @@
+constant: equiangular-lines-13
+bound: upper
+value: 28
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.EquiangularThirdAngle
+  theorem: LeapsInBounds.Proofs.EquiangularLines.upper_thirteen
+submitted_by: Deldor14
+date: 2026-12-09
+source: lemmens-seidel-1973
+notes: >-
+  Formalized with OpenAI Codex. Apply the cubic Glazyrin–Yu projection at
+  reciprocal angle 3 and the classical relative bound for odd reciprocal
+  angles at least 5, using Neumann's theorem to exhaust the large systems.

@@ -1,0 +1,15 @@
+constant: affine-line-arrangements-general-position-2
+bound: upper
+value: 1
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.AffineLinePair
+  theorem: LeapsInBounds.Proofs.AffineLinePair.upper
+submitted_by: Deldor14
+date: 2026-12-09
+notes: >-
+  The two-line case of the counts attributed in the registry to R. Klee
+  (1938). Starting from the intersection, moving in the direction of each
+  line adjusts the signed affine value of the other line independently.
+  Thus every intersecting pair realizes all nine sign vectors. Formalized
+  with OpenAI Codex.

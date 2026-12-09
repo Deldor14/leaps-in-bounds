@@ -1,0 +1,13 @@
+constant: affine-line-arrangements-1
+bound: upper
+value: 1
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.AffineLineOne
+  theorem: LeapsInBounds.Proofs.AffineLineOne.upper
+submitted_by: Deldor14
+date: 2026-12-09
+notes: >-
+  The one-line case of the counts attributed in the registry to L. Finschi
+  (2001). Each nondegenerate affine line realizes all three signs, so any
+  two one-line arrangements have identical covectors. Formalized with OpenAI Codex.

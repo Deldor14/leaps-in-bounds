@@ -1,0 +1,14 @@
+constant: binary-code-18-6
+bound: upper
+value: 680
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCodeDelsarteMixedShell
+  theorem: LeapsInBounds.Proofs.BinaryCodeDelsarteMixedShell.upper_18_6
+submitted_by: Deldor14
+date: 2026-12-09
+source: best-et-al-1976
+notes: >-
+  Certifies the historical bound of Best, Brouwer, MacWilliams, Odlyzko
+  and Sloane by partitioning on the first bit. Each fiber gives a code
+  of length 17 and minimum distance 6, with at most 340 words.

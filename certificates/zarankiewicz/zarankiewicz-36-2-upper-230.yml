@@ -1,0 +1,10 @@
+constant: zarankiewicz-36-2
+bound: upper
+value: 230
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.ZarankiewiczUpperDGH
+  theorem: LeapsInBounds.Proofs.ZarankiewiczUpperDGH.upper_36_2_230
+submitted_by: pinetail-a
+date: 2026-12-09
+notes: "Davies-Gill-Horsley (2026, Discrete Mathematics 349:114924, Theorem 1.2) LP Farkas certificate on 35 x 36 matrices (giving 224 via base(2) and DGH(v=1, t=2, k=6)) followed by 1 row-deletion averaging step. Pure-kernel Lean 4 formalization (no native_decide), built with AI agent Antigravity."
