@@ -168,6 +168,37 @@ public theorem upper_21_10 : UpperBound 21 10 55 := by
   norm_num at upper total
   linarith only [upper,total,lower]
 
+/-- Two mutually exclusive outer shells share the same allowance. A word
+at the middle distance reduces the inner shell by restriction of coordinates. -/
+public theorem two_outer_shell_allowance {m d u v s t cap loss small : ℕ}
+    {C : Finset (Fin m → Fin 2)} (hC : IsCode d C) (x : Fin m → Fin 2)
+    (huv : u < v) (hvs : v < s) (hst : s < t)
+    (restrict : (m-u)+(m-v) ≤ d) (separate : (m-u)+(m-s) < d)
+    (base : CWUpperBound m u d cap) (short : CWUpperBound v (m-u) d small)
+    (reduction : small+loss ≤ cap) (mid : cwRJ m d v ≤ 1) (outer : cwRJ m d s ≤ 1) :
+    (C.filter (fun y => hammingDist x y = u)).card +
+      loss*(C.filter (fun y => hammingDist x y = v)).card +
+      cap*(C.filter (fun y => hammingDist x y = s ∨ hammingDist x y = t)).card ≤ cap := by
+  have bound (w : ℕ) (hw : w = s ∨ w = t) :
+      (C.filter (fun y => hammingDist x y = u)).card +
+      loss*(C.filter (fun y => hammingDist x y = v)).card +
+      cap*(C.filter (fun y => hammingDist x y = w)).card ≤ cap := by
+    apply three_shell_allowance_of_bounds hC x (by omega) (by omega) (by omega)
+      (by omega) (by omega) (card_shell_of_cw hC x base) ((card_shell_le_cwRJ hC x v).trans mid)
+    intro z hz hzv
+    have h := card_shell_le_restricted_of_cw hC x z hz hzv (by omega) restrict short
+    omega
+  have exclusive := mixed_shell_le (u := s) (v := t) hC x (by omega) (by omega)
+    (by omega) ((card_shell_le_cwRJ hC x s).trans outer)
+  rw [filter_or]
+  by_cases h : C.filter (fun y => hammingDist x y = t) = ∅
+  · simpa [h] using bound s (Or.inl rfl)
+  · have pos := card_pos.mpr (nonempty_iff_ne_empty.mpr h)
+    have empty : C.filter (fun y => hammingDist x y = s) = ∅ := by
+      apply card_eq_zero.mp
+      omega
+    simpa [empty] using bound t (Or.inr rfl)
+
 /-- A distance-22 neighbor reduces the distance-20 shell from thirteen to
 seven. Neighbors at distances 24 and 26 share a single place and exclude
 both inner shells. The modulo-four Walsh bound then rules out 990 words,
@@ -178,36 +209,28 @@ public theorem upper_26_10 : UpperBound 26 10 989 := by
     [0,18890,9278,3014,878,95,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,95,878,3014,9278,18890,0]
   all_goals try decide
   intro C hC x
-  have base : CWUpperBound 26 20 10 13 := cw_of_column_line 220 (-14) (by decide) (by decide)
-  have short : CWUpperBound 22 6 10 7 := cw_of_column_line 12 6 (by decide) (by decide)
-  have one (w : ℕ) (hw : w = 22 ∨ w = 24) :
-      (C.filter (fun y => hammingDist x y = w)).card ≤ 1 := by
-    have cap : cwRJ 26 10 w = 1 := by
-      rcases hw with rfl | rfl <;> rw [← fastCW28_eq] <;> decide
-    simpa [cap] using card_shell_le_cwRJ hC x w
-  have bound (t : ℕ) (ht : t = 24 ∨ t = 26) :
-      (C.filter (fun y => hammingDist x y = 20)).card +
-      6 * (C.filter (fun y => hammingDist x y = 22)).card +
-      13 * (C.filter (fun y => hammingDist x y = t)).card ≤ 13 := by
-    apply three_shell_allowance_of_bounds hC x (by omega) (by omega) (by omega)
-      (by omega) (by omega) (card_shell_of_cw hC x base) (one 22 (Or.inl rfl))
-    intro z hz hzv
-    have h := card_shell_le_restricted_of_cw (u := 20) hC x z hz hzv (by decide) (by decide) short
-    omega
-  have exclusive := mixed_shell_le (u := 24) (v := 26) hC x (by decide) (by decide)
-    (by decide) (one 24 (Or.inr rfl))
-  rw [filter_or]
-  by_cases h : C.filter (fun y => hammingDist x y = 26) = ∅
-  · simpa [h] using bound 24 (Or.inl rfl)
-  · have pos := card_pos.mpr (nonempty_iff_ne_empty.mpr h)
-    have empty : C.filter (fun y => hammingDist x y = 24) = ∅ := by
-      apply card_eq_zero.mp
-      omega
-    simpa [empty] using bound 26 (Or.inr rfl)
+  apply two_outer_shell_allowance (small := 7) hC x (by decide) (by decide) (by decide)
+    (by decide) (by decide) (cw_of_column_line 220 (-14) (by decide) (by decide))
+    (cw_of_column_line 12 6 (by decide) (by decide)) (by decide)
+  all_goals rw [← fastCW28_eq]; decide
 
 /-- Partitioning a length-18 code on one coordinate gives two length-17
 codes of size at most 37. This gives the bound tabulated by Best et al. -/
 public theorem upper_18_8 : UpperBound 18 8 74 :=
   BinaryCodeShortening.upper_of_shortening upper_17_8
+
+/-- Distances 20 and 22 share the outer place. A distance-18 neighbor
+reduces the distance-16 shell from seven to four. The modulo-four Walsh
+inequality rules out a 90-word code. -/
+public theorem upper_22_10 : UpperBound 22 10 89 := by
+  apply upper_of_weighted_shells (n := 21) (e := 5) (a := 1148) (b := 4608)
+    (u := 16) (v := 18) (cap := 7) (loss := 3) (fun w => w = 20 ∨ w = 22)
+    [0,238,110,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,110,238,0]
+  all_goals try decide
+  intro C hC x
+  apply two_outer_shell_allowance (small := 4) hC x (by decide) (by decide) (by decide)
+    (by decide) (by decide) (cw_of_column_line 60 (-6) (by decide) (by decide))
+    (cw_of_column_line 4 4 (by decide) (by decide)) (by decide)
+  all_goals rw [← fastCW28_eq]; decide
 
 end LeapsInBounds.Proofs.BinaryCodeConstantWeightPlotkin
