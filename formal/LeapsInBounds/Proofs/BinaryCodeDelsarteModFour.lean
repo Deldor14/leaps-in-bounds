@@ -140,4 +140,12 @@ public theorem upper_28_6 : UpperBound 28 6 291269 :=
       (by decide) (by decide) (by decide) (by decide) (by decide))
     (by decide) (by decide) (by decide) (by decide)
 
+/-- Symmetrize the nonconstant coefficients at degrees t and 24−t.
+The off-diagonal constraints only involve even distances. For the new
+polynomial the modulo-four inequality excludes 24,106 at every weight. -/
+public theorem upper_24_6_improved : UpperBound 24 6 24105 :=
+  @upper_of_mod_four 23 3 24105 1120
+    [0,420,252,180,90,60,20,12,0,0,0,0,2,0,0,0,0,12,20,60,90,180,252,420,0]
+    BinaryCodeDelsarteOdd.upper_24_6 (by decide) (by decide) (by decide) (by decide)
+
 end LeapsInBounds.Proofs.BinaryCodeDelsarteModFour
