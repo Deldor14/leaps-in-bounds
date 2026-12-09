@@ -102,4 +102,11 @@ public theorem upper_13_6 : UpperBound 13 6 32 := by
     (u := 10) (v := 12) [0,1,1]
   all_goals first | (rw [← fastCW28_eq]; decide) | decide
 
+/-- At length 21, a word in the distance-20 shell rules out all seven
+possible distance-18 neighbors. The resulting bound is the one in Best et al. -/
+public theorem upper_21_6 : UpperBound 21 6 4096 := by
+  apply upper_of_mixed_shell (n := 20) (e := 3) (a := 35) (b := 4096) (cap := 7)
+    (u := 18) (v := 20) [0,15,15,5,5,1,1]
+  all_goals first | (rw [← fastCW28_eq]; decide) | decide
+
 end LeapsInBounds.Proofs.BinaryCodeDelsarteMixedShell
