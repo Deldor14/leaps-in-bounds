@@ -1,0 +1,16 @@
+constant: binary-code-21-8
+bound: upper
+value: 512
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCodeRestrictedShell
+  theorem: LeapsInBounds.Proofs.BinaryCodeRestrictedShell.upper_21_8
+submitted_by: Deldor14
+date: 2026-12-09
+source: best-et-al-1976
+notes: >-
+  Certifies the classical upper bound matching the registered 512-word
+  construction. If a center has a distance-18 neighbor, its distance-16
+  neighbors restrict to a length-18 constant-weight code of size at most
+  14. The resulting three-shell inequality and a degree-four Delsarte
+  polynomial exclude a subcode of 513 words.
