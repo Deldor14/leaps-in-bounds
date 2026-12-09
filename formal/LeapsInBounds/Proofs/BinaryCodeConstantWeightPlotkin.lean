@@ -244,4 +244,55 @@ public theorem upper_26_12 : UpperBound 26 12 109 := by
   have cap : CWUpperBound 26 18 12 13 := cw_of_column_line 180 (-10) (by decide) (by decide)
   simpa using card_shell_of_cw hC x cap
 
+/-- The farthest shell is incompatible with distance 16. The two outer
+shells also share the allowance of the distance-18 shell. Adding those two
+inequalities and the high-distance cap rules out a 62-word code. -/
+public theorem upper_25_12 : UpperBound 25 12 61 := by
+  classical
+  intro D hD
+  by_contra! h
+  obtain ⟨E,hsize,hE,evenE⟩ := exists_evenDist_code_eq_card (n := 24) (e := 6) (by decide) hD
+  obtain ⟨C,hsub,card⟩ := exists_subset_card_eq (show 62 ≤ E.card by omega)
+  have hC : IsCode 12 C := fun x hx y hy => hE x (hsub hx) y (hsub hy)
+  have evenC := fun x (hx : x ∈ C) y (hy : y ∈ C) => evenE x (hsub hx) y (hsub hy)
+  let p : List ℕ := [0,157,57,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,57,157,0]
+  let P := fastEvalKrawPoly 25 p
+  let gain (w : ℕ) : ℤ := (if 2*(25-w) < 12 then 1600 else 0) +
+    (if w = 16 then 224 else 0) + (if w = 24 then 5600 else 0) +
+    (if w = 18 then 3072 else 0) + (if w = 20 then 6144 else 0) +
+    (if w = 22 ∨ w = 24 then 15360 else 0)
+  have row (x : Fin 25 → Fin 2) : ∑ y ∈ C, gain (hammingDist x y) ≤ 22560 := by
+    have single := card_high_dist_le_one hC x
+    have cap16 : CWUpperBound 25 16 12 25 := cw_of_column_line 544 (-14) (by decide) (by decide)
+    have pair := mixed_shell_le (u := 16) (v := 24) hC x (by decide) (by decide) (by decide)
+      (card_shell_of_cw hC x cap16)
+    have band := two_outer_shell_allowance (u := 18) (v := 20) (s := 22) (t := 24)
+      (cap := 5) (loss := 2) (small := 3) hC x (by decide) (by decide) (by decide)
+      (by decide) (by decide) (cw_of_column_line 40 (-6) (by decide) (by decide))
+      (cw_of_column_line 4 2 (by decide) (by decide)) (by decide)
+      (by rw [← fastCW28_eq]; decide) (by rw [← fastCW28_eq]; decide)
+    let N (w : ℕ) := (C.filter (fun y => hammingDist x y = w)).card
+    let far := (C.filter (fun y => 2*(25-hammingDist x y) < 12)).card
+    let outer := (C.filter (fun y => hammingDist x y = 22 ∨ hammingDist x y = 24)).card
+    change far ≤ 1 at single
+    change N 16 + 25*N 24 ≤ 25 at pair
+    change N 18 + 2*N 20 + 5*outer ≤ 5 at band
+    simp only [gain, sum_add_distrib, ← sum_filter, sum_const, nsmul_eq_mul]
+    exact_mod_cast (show far*1600 + N 16*224 + N 24*5600 + N 18*3072 +
+      N 20*6144 + outer*15360 ≤ 22560 by omega)
+  have total := sum_le_sum (s := C) (fun x _ => row x)
+  have away : ∀ i : Fin 26, 12 ≤ i.val → i.val % 2 = 0 →
+      1054 + (P i.val - gain i.val) ≤ 0 := by decide
+  have high := radial_pair_upper (n := 24) (e := 6) 1054 (fun w => P w - gain w) C hC evenC away
+  obtain ⟨w,low⟩ := BinaryCodeDelsarteModFour.polynomial_lower C (show C.card % 4 = 2 by omega) p
+  simp_rw [← fastEvalKrawPoly_eq] at low
+  change 2*(P 0 + P w.val) ≤ ∑ x ∈ C, ∑ y ∈ C, P (hammingDist x y) at low
+  have cut : ∀ w : Fin 26, (62:ℤ)*(1054 + P 0 + 22560) <
+      62*(62*1054) + 2*(P 0 + P w.val) := by decide
+  have noGain : gain 0 = 0 := by decide
+  simp only [sum_sub_distrib, card, noGain, sub_zero] at high
+  simp only [sum_const, nsmul_eq_mul, card] at total
+  norm_num only [Nat.cast_ofNat] at high total
+  linarith only [high,total,low,cut w]
+
 end LeapsInBounds.Proofs.BinaryCodeConstantWeightPlotkin
