@@ -1,0 +1,13 @@
+constant: degree-diameter-12-5
+bound: lower
+value: 43740
+kind: witness
+witness:
+  format: generator
+  file: degree-diameter-12-5-lower-43740.py
+  output: sparse6
+  output_sha256: "abe66136a74a695c34b88aa2a8c6595088ed25821096e75432ba86afefc369f4"
+submitted_by: himin397
+date: 2026-12-08
+source: yugeswardeenoo-2026-12-06
+notes: 'Dharunish Yugeswardeenoo''s 12-regular graph of diameter 5 on 43740 vertices, from the Zenodo record https://doi.org/10.5281/zenodo.24894895 (6 December 2026, CC BY 4.0), file deg12_diam5_n43740.txt (SHA-256 692ea7efaa94009a28196ed84f10b8695bb7e099383809eac9bd5c5cd8cc6a41; size and MD5 as in the record''s listing). As xz of sparse6 it is about 520 kB even after renumbering, over the size limit, but it has an automorphism group of order 72, so the generator stores its quotient: the group as three permutations of 72 points, and for each of the 610 orbits on the vertices (605 of size 72 and 5 of size 36) the neighbours of one vertex as (orbit, group element). The record gives the adjacency list only; the group was found from it. Fixing one vertex of the smallest class of an invariant (the numbers of vertices and edges at each distance up to 5), colour refinement splits all the vertices, so at most one automorphism takes it to each vertex of its class of 108, and 72 of those maps are automorphisms. The generator uses only the standard library and runs in about 5 s. Its output, decoded with NetworkX, has the deposited graph''s edge set under the vertex map given by the orbits, edge for edge. Generator written and checked by Claude Opus 5.5, an AI agent.'
