@@ -1,0 +1,15 @@
+constant: binary-code-26-8
+bound: upper
+value: 10336
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCodeDelsarteModFour
+  theorem: LeapsInBounds.Proofs.BinaryCodeDelsarteModFour.upper_26_8
+submitted_by: Deldor14
+date: 2026-12-09
+source: agrell-vardy-zeger-2001
+notes: >-
+  OpenAI Codex used a rational Delsarte polynomial and the registry's
+  constant-weight Johnson bound of six codewords on the distance-22
+  shell of each center. The dual first gives 10337. The odd Walsh sums
+  exclude that size, recovering the Table I bound of Agrell, Vardy and Zeger.
