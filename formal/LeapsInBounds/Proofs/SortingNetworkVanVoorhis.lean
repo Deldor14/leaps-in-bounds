@@ -42,4 +42,26 @@ public theorem lift_bound (n s k : ℕ) (h : SizeLowerBound n (s+1)) :
 public theorem lower_32 : SizeLowerBound 32 131 :=
   lift_bound 8 18 24 SortingNetworkSearch.size_8
 
+/-- Historical one-value bounds for the intermediate widths. -/
+public theorem lower_10 : SizeLowerBound 10 27 :=
+  lift_bound 8 18 2 SortingNetworkSearch.size_8
+
+public theorem lower_11 : SizeLowerBound 11 31 :=
+  lift_bound 8 18 3 SortingNetworkSearch.size_8
+
+public theorem lower_12 : SizeLowerBound 12 35 :=
+  lift_bound 8 18 4 SortingNetworkSearch.size_8
+
+public theorem lower_13 : SizeLowerBound 13 39 :=
+  lift_bound 8 18 5 SortingNetworkSearch.size_8
+
+public theorem lower_14 : SizeLowerBound 14 43 :=
+  lift_bound 8 18 6 SortingNetworkSearch.size_8
+
+public theorem lower_15 : SizeLowerBound 15 47 :=
+  lift_bound 8 18 7 SortingNetworkSearch.size_8
+
+public theorem lower_16 : SizeLowerBound 16 51 :=
+  lift_bound 8 18 8 SortingNetworkSearch.size_8
+
 end LeapsInBounds.Proofs.SortingNetworkVanVoorhis
