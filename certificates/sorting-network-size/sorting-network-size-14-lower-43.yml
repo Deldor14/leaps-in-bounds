@@ -1,0 +1,14 @@
+constant: sorting-network-size-14
+bound: lower
+value: 43
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.SortingNetworkVanVoorhis
+  theorem: LeapsInBounds.Proofs.SortingNetworkVanVoorhis.lower_14
+submitted_by: Deldor14
+date: 2026-12-09
+source: van-voorhis-1972
+notes: >-
+  Apply Van Voorhis's one-value bound 6 times to the integrated
+  eight-wire lower bound of 19. Each extra wire adds four comparators.
+  Formalized with OpenAI Codex.

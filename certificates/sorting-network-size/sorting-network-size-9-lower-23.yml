@@ -1,0 +1,13 @@
+constant: sorting-network-size-9
+bound: lower
+value: 23
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.SortingNetworkVanVoorhis
+  theorem: LeapsInBounds.Proofs.SortingNetworkVanVoorhis.lower_9
+submitted_by: Deldor14
+date: 2026-12-09
+source: van-voorhis-1972
+notes: >-
+  The checked lower bound of 19 on eight wires and the four additional
+  comparators in the one-value bound give 23. Formalized with OpenAI Codex.
