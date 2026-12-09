@@ -1,0 +1,14 @@
+constant: square-packing-in-square-35
+bound: lower
+value: 6
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.SquarePackingThirtyFour
+  theorem: LeapsInBounds.Proofs.SquarePackingThirtyFour.lower_thirtyfive
+submitted_by: Deldor14
+date: 2026-12-09
+source: ejc-ds7-1998
+notes: >-
+  Restrict the packing to 34 squares and use the explicit staggered lattice
+  from chelokot/square-packing-archive, credited there to GPT 6 Astra.
+  The adaptation used OpenAI Codex.

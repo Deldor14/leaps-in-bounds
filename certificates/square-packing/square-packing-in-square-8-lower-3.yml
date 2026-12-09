@@ -1,0 +1,15 @@
+constant: square-packing-in-square-8
+bound: lower
+value: 3
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.SquarePackingEight
+  theorem: LeapsInBounds.Proofs.SquarePackingEight.lower_eight
+submitted_by: Deldor14
+date: 2026-12-09
+source: ejc-ds7-1998
+notes: >-
+  Friedman's seven unavoidable points in a square of side three. The
+  coordinate proof is adapted from chelokot/square-packing-archive, which
+  credits GPT 6 Astra with the Lean formalization. OpenAI Codex ported the
+  required lemmas and transferred the result to the Leaps affine-isometry model.

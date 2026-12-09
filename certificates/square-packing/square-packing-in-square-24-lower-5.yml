@@ -1,0 +1,15 @@
+constant: square-packing-in-square-24
+bound: lower
+value: 5
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.SquarePackingTwentyFour
+  theorem: LeapsInBounds.Proofs.SquarePackingTwentyFour.lower_twentyfour
+submitted_by: Deldor14
+date: 2026-12-09
+source: ejc-ds7-1998
+notes: >-
+  Friedman's 23 unavoidable points in a square of side 5. The coordinate
+  proof is adapted from chelokot/square-packing-archive, which credits GPT 6
+  Astra with the Lean formalization. OpenAI Codex transferred the proof to
+  the Leaps affine-isometry model.

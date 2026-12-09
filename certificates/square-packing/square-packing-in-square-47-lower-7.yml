@@ -1,0 +1,14 @@
+constant: square-packing-in-square-47
+bound: lower
+value: 7
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.SquarePackingFortySix
+  theorem: LeapsInBounds.Proofs.SquarePackingFortySix.lower_fortyseven
+submitted_by: Deldor14
+date: 2026-12-09
+source: bentz-2010
+notes: >-
+  Restrict the packing to 46 squares and apply Bentz's staggered-lattice
+  bound. This uses the formalization from chelokot/square-packing-archive,
+  credited there to GPT 6 Astra, transferred to Leaps with OpenAI Codex.

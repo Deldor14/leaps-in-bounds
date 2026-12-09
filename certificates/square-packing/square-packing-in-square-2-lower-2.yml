@@ -1,0 +1,15 @@
+constant: square-packing-in-square-2
+bound: lower
+value: 2
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.SquarePackingCenter
+  theorem: LeapsInBounds.Proofs.SquarePackingCenter.lower_two
+submitted_by: Deldor14
+date: 2026-12-09
+source: ejc-ds7-packing-unit-squares
+notes: >-
+  Adapts the center obstruction from chelokot/square-packing-archive, which
+  credits GPT 6 Astra with the Lean formalization. OpenAI Codex supplied the
+  transfer from arbitrary affine isometries to center-and-frame placements,
+  including reflected squares. The value is recorded in Friedman's survey.
