@@ -1,0 +1,16 @@
+constant: square-packing-in-square-7
+bound: lower
+value: 3
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.SquarePackingSeven
+  theorem: LeapsInBounds.Proofs.SquarePackingSeven.lower_seven
+submitted_by: Deldor14
+date: 2026-12-09
+source: el-moumni-1999
+notes: >-
+  The lower bound is credited in the registry to El Moumni. The Lean proof
+  is adapted from chelokot/square-packing-archive, which credits GPT 6 Astra
+  with its formalization. It uses two transposed seven-point sets and
+  uniqueness of the owner of each interior point. OpenAI Codex transferred
+  it to the Leaps affine-isometry model.
