@@ -1,11 +1,12 @@
 module
 
 public import LeapsInBounds.Proofs.ZarankiewiczFifteen
+public import LeapsInBounds.Proofs.ZarankiewiczDeletion
 import Mathlib.Tactic
 
 namespace LeapsInBounds.Proofs.ZarankiewiczSixteen
 
-open Finset Zarankiewicz ZarankiewiczPairs
+open Finset Zarankiewicz ZarankiewiczPairs ZarankiewiczDeletion
 open scoped BigOperators
 
 private abbrev I := Fin 16
@@ -39,42 +40,12 @@ private theorem flip_ones (M : Mat) : ones (flip M) = ones M := by
       simp
     _ = _ := sum_rows M
 
-private def remainingDegree (M : Mat) (r₀ c : I) :=
-  (univ.filter fun i : Fin 15 => c ∈ row M (r₀.succAbove i)).card
-
-private def remaining (M : Mat) (r₀ : I) := ∑ i : Fin 15, (row M (r₀.succAbove i)).card
-
-private theorem remaining_columns (M : Mat) (r₀ : I) :
-    remaining M r₀ = ∑ c, remainingDegree M r₀ c := by
-  simp only [remaining, remainingDegree, row, mem_filter, mem_univ, true_and, card_filter]
-  rw [sum_comm]
-
-private theorem delete_column (M : Mat) (h : ¬ HasAllOnes 2 M) (r₀ j : I) :
-    remaining M r₀ ≤ remainingDegree M r₀ j + 61 := by
-  let T (i k : Fin 15) := M (r₀.succAbove i) (j.succAbove k)
-  have ht : ¬ HasAllOnes 2 T := by
-    rintro ⟨R,C,hR,hC,ha⟩
-    refine h ⟨R.image r₀.succAbove, C.image j.succAbove, ?_, ?_, ?_⟩
-    · simpa only [card_image_of_injective _ (@Fin.succAbove_right_injective _ r₀)] using hR
-    · simpa only [card_image_of_injective _ (@Fin.succAbove_right_injective _ j)] using hC
-    · intro r hr c hc
-      obtain ⟨i,hi,rfl⟩ := mem_image.mp hr
-      obtain ⟨k,hk,rfl⟩ := mem_image.mp hc
-      exact ha i hi k hk
-  have cap := ZarankiewiczFifteen.upper T ht
-  have sub : ∑ k : Fin 15, remainingDegree M r₀ (j.succAbove k) = ones T := by
-    rw [← sum_rows T]
-    simp only [remainingDegree, row, card_filter, mem_filter, mem_univ, true_and, T]
-    rw [sum_comm]
-  rw [remaining_columns, Fin.sum_univ_succAbove _ j, sub]
-  omega
-
 /-- Deleting a row leaves at most 64 entries: otherwise every residual column
 has degree four or more, and five columns of a heavy row would need twenty entries. -/
 private theorem delete_row (M : Mat) (h : ¬ HasAllOnes 2 M) (r₀ : I) :
     remaining M r₀ ≤ 64 := by
   by_contra! hmany
-  have columns (c : I) : 4 ≤ remainingDegree M r₀ c := by have := delete_column M h r₀ c; omega
+  have columns (c : I) : 4 ≤ remainingDegree M r₀ c := by have := delete_column ZarankiewiczFifteen.upper M h r₀ c; omega
   have heavy : ∃ i : Fin 15, 5 ≤ (row M (r₀.succAbove i)).card := by
     by_contra! hsmall
     have cap : remaining M r₀ ≤ ∑ _ : Fin 15, 4 :=
