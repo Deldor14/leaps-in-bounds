@@ -62,7 +62,19 @@ rowley-2020:
 
 Check whether a source is already there before adding it, by its arXiv number or DOI.
 
-A bound found by computer and posted only in a repository or on Zenodo, rather than in a paper, is still a source if it's public and dated. If it comes with a witness that can be checked here, also consider submitting it as a [certificate](../certificates/README.md), which the site then shows as its verified evidence.
+### Which sources count
+
+A bound that isn't verified by a certificate is shown as tentative, but it's still shown, so a source needs someone other than its author to have stood behind it, or a way for anyone to check it:
+
+- **Published papers**, in a journal or refereed proceedings, count.
+- **arXiv preprints** count, except those listed only under General Mathematics (math.GM), which are treated as self-archived.
+- **Self-archived sources**, posted only on Zenodo, GitHub, a personal page or similar, count if the bound comes from an explicit construction that the source gives in full, such as a graph, packing or network that anyone could check. A bound that rests on a proof of impossibility or optimality, whether by hand or by computer search, counts only with one of:
+  - a [certificate](../certificates/README.md) for it that passes here, verified or attested, submitted in the same pull request, or
+  - evidence that others have checked or accepted it: confirmation by other researchers, a citation that relies on it in a published paper, or its inclusion in a curated survey or database such as OEIS. Link the evidence in the pull request.
+
+Whatever the source, a maintainer may hold a bound back until it has a certificate or independent confirmation if it settles a well-known problem or improves on the previous bound by an unusual amount, contradicts other results, doesn't actually give its proof or construction, or is submitted by its own author soon after it was posted. Maintainers can also make exceptions to these rules, in either direction, for results whose standing is clear in other ways.
+
+A self-archived bound that comes with a witness that can be checked here is best submitted as a [certificate](../certificates/README.md) too, which the site then shows as its verified evidence.
 
 ## Coverage
 

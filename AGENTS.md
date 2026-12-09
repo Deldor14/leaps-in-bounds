@@ -44,7 +44,7 @@ claude mcp add leaps-in-bounds -- "$PWD/.venv/bin/python" "$PWD/scripts/mcp_serv
 ## Rules
 
 - **Don't change what a bound means.** The formal statements in `formal/LeapsInBounds/Statements/` and the checkers in `scripts/certificates/` are trusted. Add proofs only under `formal/LeapsInBounds/Proofs/`.
-- **Only claim what's checked or cited.** A bound here comes from a certificate whose evidence passes its checker, or from a source you actually read. Don't add a literature bound from memory, or a source you couldn't find.
+- **Only claim what's checked or cited.** A bound here comes from a certificate whose evidence passes its checker, or from a source you actually read that meets [which sources count](literature/README.md#which-sources-count). Don't add a literature bound from memory, or a source you couldn't find.
 - **Say how it was found.** In a certificate's `notes`, say how the construction or proof was found, including that an AI agent found it, and which one if you can.
 - **Credit the account that submits it.** `submitted_by` is the GitHub username of the account opening the pull request, which is who the site credits. It can also give a name to show for that account (see [certificates/README.md](certificates/README.md#file-format)). The only exception is a certificate a maintainer adds for someone without a GitHub account, which credits them by name (see [certificates/README.md](certificates/README.md#file-format)).
 - **Date certificates in UTC.** A certificate's `date` is the day it's submitted, in UTC (`date -u +%F`), not your local date.
