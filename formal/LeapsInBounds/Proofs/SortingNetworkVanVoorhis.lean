@@ -42,6 +42,10 @@ public theorem lift_bound (n s k : ℕ) (h : SizeLowerBound n (s+1)) :
 public theorem lower_32 : SizeLowerBound 32 131 :=
   lift_bound 8 18 24 SortingNetworkSearch.size_8
 
+/-- The historical one-value lower bound on nine wires. -/
+public theorem lower_9 : SizeLowerBound 9 23 :=
+  step 8 18 SortingNetworkSearch.size_8
+
 /-- Historical one-value bounds for the intermediate widths. -/
 public theorem lower_10 : SizeLowerBound 10 27 :=
   lift_bound 8 18 2 SortingNetworkSearch.size_8
