@@ -233,4 +233,15 @@ public theorem upper_22_10 : UpperBound 22 10 89 := by
     (cw_of_column_line 4 4 (by decide) (by decide)) (by decide)
   all_goals rw [← fastCW28_eq]; decide
 
+/-- Each distance-18 shell has at most thirteen words by counting column
+weights. The shared Walsh weight of a 110-word subcode excludes that size. -/
+public theorem upper_26_12 : UpperBound 26 12 109 := by
+  apply upper_of_weighted_shells (n := 25) (e := 6) (a := 100) (b := 64)
+    (u := 18) (v := 1) (cap := 13) (loss := 0) (fun _ => False)
+    [0,20,6,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,6,20,0]
+  all_goals try decide
+  intro C hC x
+  have cap : CWUpperBound 26 18 12 13 := cw_of_column_line 180 (-10) (by decide) (by decide)
+  simpa using card_shell_of_cw hC x cap
+
 end LeapsInBounds.Proofs.BinaryCodeConstantWeightPlotkin
