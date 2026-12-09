@@ -1,0 +1,17 @@
+constant: zarankiewicz-16-2
+bound: upper
+value: 67
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.ZarankiewiczSixteen
+  theorem: LeapsInBounds.Proofs.ZarankiewiczSixteen.upper
+submitted_by:
+  github: Deldor14
+date: 2026-12-09
+source: nowakowski-1978
+notes: >-
+  Use the 15 by 15 bound to control row deletion. At 68 entries all degrees
+  would be four or five, and the five-entry rows avoid the five-entry columns.
+  Four such rows need at least fourteen columns because they share at most
+  one column per pair, but at most twelve columns are available.
+  Formalized with OpenAI Codex.
