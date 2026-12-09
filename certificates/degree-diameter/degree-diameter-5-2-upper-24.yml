@@ -1,0 +1,15 @@
+constant: degree-diameter-5-2
+bound: upper
+value: 24
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.DegreeDiameterFiveTwo
+  theorem: LeapsInBounds.Proofs.DegreeDiameterFiveTwo.upper
+submitted_by: Deldor14
+date: 2026-12-09
+source: elspasgraphs
+notes: >-
+  Completes the checked 24-vertex construction. The radius-two ball forces
+  regularity at orders 25 and 26. The handshake lemma excludes 25; at
+  the Moore bound the seventh adjacency trace is 70,720, incompatible
+  with the trace identity in characteristic seven. Formalized with OpenAI Codex.

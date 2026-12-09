@@ -1,0 +1,14 @@
+constant: degree-diameter-8-2
+bound: upper
+value: 63
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.DegreeDiameterSmallDefect
+  theorem: LeapsInBounds.Proofs.DegreeDiameterSmallDefect.upper_eight
+submitted_by: Deldor14
+date: 2026-12-09
+source: erdos-fajtlowicz-hoffman-1980
+notes: >-
+  The radius-two ball forces regularity at orders 64 and 65. Paired
+  walk traces for defects zero and one contradict the finite-field trace
+  identity at primes 11 and 5 respectively. Formalized with OpenAI Codex.
