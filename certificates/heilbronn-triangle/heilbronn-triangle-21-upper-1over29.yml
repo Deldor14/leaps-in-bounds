@@ -1,0 +1,10 @@
+constant: heilbronn-triangle-21
+bound: upper
+value: '\frac{1}{29}'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.HeilbronnTriangleCubic
+  theorem: LeapsInBounds.Proofs.HeilbronnTriangleCubic.triangle_upper_21
+submitted_by: pinetail-a
+date: 2026-12-09
+notes: "New bound. Combines the 2n - h - 2 hull triangulation bound (b <= 1/(2n - h - 2)) from LeapsInBounds.Proofs.HeilbronnHull with the hexagonal-norm cubic ear bound (54/h^3 of the triangle's area, from hexagonal perimeter <= 3 and direction-determinant sum <= 6 via 3-variable AM-GM), giving max over h = 3..n of min(1/(2n - h - 2), 54/h^3), checked by decide. Formalized in Lean 4 by an AI agent (Google Gemini) in a session directed by pinetail-a."
