@@ -1,6 +1,7 @@
 module
 
 public import LeapsInBounds.Proofs.BinaryCodeDelsarteModFour
+public import LeapsInBounds.Proofs.BinaryCodeNineFour
 public import LeapsInBounds.Proofs.BinaryCodeShortening
 import Mathlib.Tactic
 
@@ -174,5 +175,10 @@ public theorem upper_26_8 : UpperBound 26 8 9673 := by
   apply upper_of_mixed_shell_mod_four (n := 25) (e := 4) (a := 15120) (b := 1703936) (cap := 6)
     (u := 22) (v := 24) [0,3888,2520,1050,630,168,90,0,0,0,0,3,0,0,0,3,0,0,0,0,90,168,630,1050,2520,3888,0]
   all_goals first | (rw [← fastCW28_eq]; decide) | decide
+
+/-- The two first-bit fibers each have at most 40 words by the checked
+length-10 bound. This recovers the historical bound 80 of Best et al. -/
+public theorem upper_11_4 : UpperBound 11 4 80 :=
+  BinaryCodeShortening.upper_of_shortening BinaryCodeNineFour.upper_10
 
 end LeapsInBounds.Proofs.BinaryCodeDelsarteMixedShell
