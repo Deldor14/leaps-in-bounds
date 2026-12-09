@@ -1,0 +1,27 @@
+constant: zarankiewicz-17-5
+bound: lower
+value: 209
+kind: witness
+witness:
+  format: matrix
+  data: |
+    00101111110111111
+    11111110110110010
+    01111101011111100
+    10010101111111011
+    10101100111101111
+    11111111001101011
+    01011010101111111
+    11110110111011101
+    01110111111000111
+    01101011111111001
+    10111011111001110
+    11011111110101100
+    10111111001110101
+    11110010010111111
+    11011001111110111
+    11100111101111110
+    11111101100011011
+submitted_by: pinetail-a
+date: "2026-12-09"
+notes: "Found by AI agent Antigravity using dynlift initialization and bit-parallel Kicked Tabu Search (Climb & Repair, 12-thread Island Model)."
