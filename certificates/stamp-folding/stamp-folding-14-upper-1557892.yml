@@ -1,0 +1,16 @@
+constant: stamp-folding-14
+bound: upper
+value: 1557892
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.StampFoldingFourteen
+  theorem: LeapsInBounds.Proofs.StampFoldingFourteen.upper_fourteen
+submitted_by:
+  github: Deldor14
+date: 2026-12-09
+notes: >-
+  Based on the interval gap-insertion count by gimdusun384-ops and the cyclic
+  normalization used in Ada Folio's nine-stamp certificate. The kernel checks
+  the 24 six-stamp prefixes separately. They have 111,278 completions in all,
+  each giving fourteen linear orders. W. F. Lunnon (1968) reported the count.
+  Formalized with OpenAI Codex.

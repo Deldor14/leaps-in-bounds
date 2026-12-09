@@ -1,0 +1,15 @@
+constant: binary-code-23-6
+bound: upper
+value: 13774
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCodeDelsarteOdd
+  theorem: LeapsInBounds.Proofs.BinaryCodeDelsarteOdd.upper_23_6
+submitted_by: Deldor14
+date: 2026-12-09
+source: best-et-al-1976
+notes: >-
+  OpenAI Codex found rational Krawtchouk multipliers using the registry's
+  Delsarte verifier. The initial bound is 13775. The odd-cardinality
+  Walsh inequality excludes that size and certifies the published upper
+  bound of 13774.

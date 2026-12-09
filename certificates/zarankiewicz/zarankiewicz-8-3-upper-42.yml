@@ -1,0 +1,10 @@
+constant: zarankiewicz-8-3
+bound: upper
+value: 42
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.ZarankiewiczUpperDGH
+  theorem: LeapsInBounds.Proofs.ZarankiewiczUpperDGH.upper_8_3_42
+submitted_by: pinetail-a
+date: 2026-12-09
+notes: "Davies-Gill-Horsley (2026, Discrete Mathematics 349:114924, Theorem 1.2) LP Farkas certificate on 7 x 8 matrices (giving 37 via base(3) and DGH(v=2, t=3, k=5)) followed by 1 row-deletion averaging step to match the exact value 42. Pure-kernel Lean 4 formalization (no native_decide), built with AI agent Antigravity."

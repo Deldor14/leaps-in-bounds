@@ -1,0 +1,15 @@
+constant: binary-code-17-6
+bound: upper
+value: 340
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCodeDelsarteMixedShell
+  theorem: LeapsInBounds.Proofs.BinaryCodeDelsarteMixedShell.upper_17_6
+submitted_by: Deldor14
+date: 2026-12-09
+source: best-et-al-1976
+notes: >-
+  Formalizes the upper bound of Best, Brouwer, MacWilliams, Odlyzko
+  and Sloane. A distance-16 neighbor excludes all distance-14 neighbors.
+  Combining this constraint with a Delsarte polynomial and the odd-cardinality
+  Walsh inequalities rules out a subcode of 341 words.

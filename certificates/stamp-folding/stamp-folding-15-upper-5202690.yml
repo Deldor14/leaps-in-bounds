@@ -1,0 +1,17 @@
+constant: stamp-folding-15
+bound: upper
+value: 5202690
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.StampFoldingFifteen
+  theorem: LeapsInBounds.Proofs.StampFoldingFifteen.upper_fifteen
+submitted_by: Deldor14
+date: 2026-12-09
+source: lunnon-1968
+notes: >-
+  Extends the gap-insertion proof of gimdusun384-ops and the cyclic
+  normalization used by Ada Folio. Reflection fixes the first level and
+  pairs the 66 seven-stamp prefixes. A common proof of this symmetry gives
+  equal completion counts for each pair. The kernel checks 33 representative
+  subtrees and 346,846 normalized piles in total. Restoring the fifteen cuts
+  gives the count reported by W. F. Lunnon in 1968. Formalized with OpenAI Codex.
