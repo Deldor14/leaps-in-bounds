@@ -162,4 +162,11 @@ public theorem upper_27_6 : UpperBound 27 6 157285 := by
     (u := 24) (v := 26) [0,2520,2520,1134,1134,405,405,90,90,0,0,0,0,9,9,0,0,0,0,90,90,405,405,1134,1134,2520,2520,0]
   all_goals first | (rw [← fastCW28_eq]; decide) | decide
 
+/-- The distance-22 and distance-24 shells are incompatible. Their mixed
+allowance and the common Walsh weight exclude 9,674 words. -/
+public theorem upper_26_8 : UpperBound 26 8 9673 := by
+  apply upper_of_mixed_shell_mod_four (n := 25) (e := 4) (a := 15120) (b := 1703936) (cap := 6)
+    (u := 22) (v := 24) [0,3888,2520,1050,630,168,90,0,0,0,0,3,0,0,0,3,0,0,0,0,90,168,630,1050,2520,3888,0]
+  all_goals first | (rw [← fastCW28_eq]; decide) | decide
+
 end LeapsInBounds.Proofs.BinaryCodeDelsarteMixedShell
