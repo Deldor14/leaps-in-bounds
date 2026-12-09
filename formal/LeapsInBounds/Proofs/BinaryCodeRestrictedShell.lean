@@ -26,10 +26,11 @@ private theorem agree_sum {m : ℕ} (x y : Fin m → Fin 2) :
 distance, a word in shell u agrees with the center only among the v
 positions where the distinguished word z differs from it. Projecting
 there preserves distances and leaves weight m-u. -/
-public theorem card_shell_le_restricted {m d u v : ℕ} {C : Finset (Fin m → Fin 2)}
+public theorem card_shell_le_restricted_of_cw {m d u v b : ℕ} {C : Finset (Fin m → Fin 2)}
     (hC : IsCode d C) (x z : Fin m → Fin 2) (hz : z ∈ C)
-    (hzv : hammingDist x z = v) (huv : u ≠ v) (tight : (m-u)+(m-v) ≤ d) :
-    (C.filter (fun y => hammingDist x y = u)).card ≤ cwRJ v d (m-u) := by
+    (hzv : hammingDist x z = v) (huv : u ≠ v) (tight : (m-u)+(m-v) ≤ d)
+    (bound : CWUpperBound v (m-u) d b) :
+    (C.filter (fun y => hammingDist x y = u)).card ≤ b := by
   classical
   let V := univ.filter (fun i => x i ≠ z i)
   have sizeV : V.card = v := hzv
@@ -81,7 +82,7 @@ public theorem card_shell_le_restricted {m d u v : ℕ} {C : Finset (Fin m → F
     exact hammingDist_eq_zero.mp (by rw [← iso y hy t ht, eq, hammingDist_self])
   change S.card ≤ _
   rw [← card_image_of_injOn inject]
-  apply cwUpperBound_cwRJ
+  apply bound
   constructor
   · intro w hw
     obtain ⟨y,hy,rfl⟩ := mem_image.mp hw
@@ -97,8 +98,40 @@ public theorem card_shell_le_restricted {m d u v : ℕ} {C : Finset (Fin m → F
     exact hC y (mem_filter.mp hy).1 z (mem_filter.mp hz).1 (fun eq => hwt (congrArg f eq))
 
 
+/-- Use the registry's recursive Johnson bound on the restricted coordinates. -/
+public theorem card_shell_le_restricted {m d u v : ℕ} {C : Finset (Fin m → Fin 2)}
+    (hC : IsCode d C) (x z : Fin m → Fin 2) (hz : z ∈ C)
+    (hzv : hammingDist x z = v) (huv : u ≠ v) (tight : (m-u)+(m-v) ≤ d) :
+    (C.filter (fun y => hammingDist x y = u)).card ≤ cwRJ v d (m-u) := by
+  exact card_shell_le_restricted_of_cw hC x z hz hzv huv tight (cwUpperBound_cwRJ _ _ _)
+
 /-- If the middle shell is nonempty, its unique word restricts the inner
 shell. A word in the outer shell excludes the other two shells entirely. -/
+public theorem three_shell_allowance_of_bounds {m d u v t cap loss : ℕ} {C : Finset (Fin m → Fin 2)}
+    (hC : IsCode d C) (x : Fin m → Fin 2) (hut : u ≠ t) (hvt : v ≠ t)
+    (ut : (m-u)+(m-t) < d)
+    (vt : (m-v)+(m-t) < d) (single : 2*(m-t) < d)
+    (capU : (C.filter (fun y => hammingDist x y = u)).card ≤ cap)
+    (capV : (C.filter (fun y => hammingDist x y = v)).card ≤ 1)
+    (reduced : ∀ z ∈ C, hammingDist x z = v →
+      (C.filter (fun y => hammingDist x y = u)).card + loss ≤ cap) :
+    (C.filter (fun y => hammingDist x y = u)).card +
+      loss * (C.filter (fun y => hammingDist x y = v)).card +
+      cap * (C.filter (fun y => hammingDist x y = t)).card ≤ cap := by
+  have outer := mixed_shell_le hC x hut ut single capU
+  have tails := mixed_shell_le hC x hvt vt single capV
+  by_cases hn : (C.filter (fun y => hammingDist x y = v)).Nonempty
+  · have pos := card_pos.mpr hn
+    obtain ⟨z,hz⟩ := hn
+    obtain ⟨hzC,hzv⟩ := mem_filter.mp hz
+    have r := reduced z hzC hzv
+    have one : (C.filter (fun y => hammingDist x y = v)).card = 1 := by omega
+    have zero : (C.filter (fun y => hammingDist x y = t)).card = 0 := by omega
+    rw [one, zero, mul_one, mul_zero, add_zero]
+    omega
+  · simpa [not_nonempty_iff_eq_empty.mp hn] using outer
+
+/-- Use recursive Johnson bounds for both the original and restricted shells. -/
 public theorem three_shell_allowance {m d u v t cap loss : ℕ} {C : Finset (Fin m → Fin 2)}
     (hC : IsCode d C) (x : Fin m → Fin 2) (huv : u ≠ v) (hut : u ≠ t) (hvt : v ≠ t)
     (restrict : (m-u)+(m-v) ≤ d) (ut : (m-u)+(m-t) < d)
@@ -107,20 +140,10 @@ public theorem three_shell_allowance {m d u v t cap loss : ℕ} {C : Finset (Fin
     (C.filter (fun y => hammingDist x y = u)).card +
       loss * (C.filter (fun y => hammingDist x y = v)).card +
       cap * (C.filter (fun y => hammingDist x y = t)).card ≤ cap := by
-  have capU := (card_shell_le_cwRJ hC x u).trans base
-  have capV := (card_shell_le_cwRJ hC x v).trans mid
-  have outer := mixed_shell_le hC x hut ut single capU
-  have tails := mixed_shell_le hC x hvt vt single capV
-  by_cases hn : (C.filter (fun y => hammingDist x y = v)).Nonempty
-  · have pos := card_pos.mpr hn
-    obtain ⟨z,hz⟩ := hn
-    obtain ⟨hzC,hzv⟩ := mem_filter.mp hz
-    have r := card_shell_le_restricted hC x z hzC hzv huv restrict
-    have one : (C.filter (fun y => hammingDist x y = v)).card = 1 := by omega
-    have zero : (C.filter (fun y => hammingDist x y = t)).card = 0 := by omega
-    rw [one, zero, mul_one, mul_zero, add_zero]
-    omega
-  · simpa [not_nonempty_iff_eq_empty.mp hn] using outer
+  apply three_shell_allowance_of_bounds hC x hut hvt ut vt single
+    ((card_shell_le_cwRJ hC x u).trans base) ((card_shell_le_cwRJ hC x v).trans mid)
+  intro z hz hzv
+  exact (Nat.add_le_add_right (card_shell_le_restricted hC x z hz hzv huv restrict) loss).trans reduced
 
 /-- At length 21 the distance-18 shell restricts distance-16 neighbors to
 18 coordinates, where their constant-weight bound is 14. -/
