@@ -1,6 +1,7 @@
 module
 
 public import LeapsInBounds.Proofs.BinaryCodeDelsarteModFour
+public import LeapsInBounds.Proofs.BinaryCodeShortening
 import Mathlib.Tactic
 
 /-! A local compatibility inequality for two distance shells of a binary code.
@@ -139,6 +140,11 @@ public theorem upper_17_6 : UpperBound 17 6 340 := by
   apply upper_of_mixed_shell (n := 16) (e := 3) (a := 15) (b := 256) (cap := 5)
     (u := 14) (v := 16) [0,5,5,1,1]
   all_goals first | (rw [← fastCW28_eq]; decide) | decide
+
+/-- Splitting by the first bit bounds each length-17 fiber by 340.
+This recovers the historical bound 680 tabulated by Best et al. -/
+public theorem upper_18_6 : UpperBound 18 6 680 :=
+  BinaryCodeShortening.upper_of_shortening upper_17_6
 
 /-- The four-word distance-10 shell and the singleton distance-12 shell
 give the classical upper bound matching the size of the Nadler code. -/
