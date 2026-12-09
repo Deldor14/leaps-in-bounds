@@ -299,4 +299,20 @@ public theorem upper_26_8 : UpperBound 26 8 10336 := by
   · decide
   · decide
 
+/-- The distance-24 shell of a length-27 code has at most nine neighbors
+per center. The odd Walsh sums exclude the last size in the shell bound. -/
+public theorem upper_27_6 : UpperBound 27 6 162400 := by
+  apply upper_of_parity_with_cap (n := 26) (e := 3) (a := 820) (b := 524288) (cap := 9)
+    (p := [0,560,420,266,186,105,65,30,14,4,0,0,0,1]) (fun w => w == 24)
+  · exact @upperBound_of_fastDelsarteCWCert 26 3 162401
+      [820,560,420,266,186,105,65,30,14,4,0,0,0,1]
+      [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,524288] 0 (by decide)
+  · decide
+  · intro C hC x _
+    have bound := card_shell_le_cwRJ hC x 24
+    have value : cwRJ 27 6 24 = 9 := by rw [← fastCW28_eq]; decide
+    simpa only [beq_iff_eq, value] using bound
+  · decide
+  · decide
+
 end LeapsInBounds.Proofs.BinaryCodeDelsarteModFour
