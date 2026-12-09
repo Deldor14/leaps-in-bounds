@@ -5,7 +5,9 @@ kind: witness
 witness:
   format: coloring
   file: van-der-waerden-10-4-lower-48903.txt
-submitted_by: l4rp7
+submitted_by:
+  github: l4rp7
+  name: Shlok Bendkule
 date: 2026-12-04
 notes: >-
   Width-5 palette product (kim-2026, Theorem 2.1; 10 three-element subsets of Z_5) over the 6-coloring

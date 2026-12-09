@@ -5,7 +5,9 @@ kind: witness
 witness:
   format: graph6
   file: ramsey-7-15-lower-589.g6
-submitted_by: l4rp7
+submitted_by:
+  github: l4rp7
+  name: Shlok Bendkule
 date: 2026-12-04
 source: xu-xie-e-r-2004
 notes: >-

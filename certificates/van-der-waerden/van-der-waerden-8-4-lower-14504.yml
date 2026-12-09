@@ -5,7 +5,9 @@ kind: witness
 witness:
   format: coloring
   file: van-der-waerden-8-4-lower-14504.txt
-submitted_by: l4rp7
+submitted_by:
+  github: l4rp7
+  name: Shlok Bendkule
 date: 2026-12-04
 notes: >-
   Zipped Rabung coloring with prime p = 2417 (p = 1 mod 8), primitive root g = 3, zip factor m = 2,

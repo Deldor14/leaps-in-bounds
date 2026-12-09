@@ -5,7 +5,9 @@ kind: witness
 witness:
   format: coloring
   file: van-der-waerden-3-7-lower-70361.txt.xz
-submitted_by: l4rp7
+submitted_by:
+  github: l4rp7
+  name: Shlok Bendkule
 date: 2026-12-06
 notes: >-
   Non-algebraic polychromatic block product (kim-2026, Theorem 2.1): a 3-color polychromatic block of prime modulus
