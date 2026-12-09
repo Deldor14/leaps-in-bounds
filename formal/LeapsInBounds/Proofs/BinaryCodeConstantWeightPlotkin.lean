@@ -168,4 +168,41 @@ public theorem upper_21_10 : UpperBound 21 10 55 := by
   norm_num at upper total
   linarith only [upper,total,lower]
 
+/-- A distance-22 neighbor reduces the distance-20 shell from thirteen to
+seven. Neighbors at distances 24 and 26 share a single place and exclude
+both inner shells. The modulo-four Walsh bound then rules out 990 words,
+recovering the upper bound of Mounits, Etzion and Litsyn (2002). -/
+public theorem upper_26_10 : UpperBound 26 10 989 := by
+  apply upper_of_weighted_shells (n := 25) (e := 5) (a := 65260) (b := 245760)
+    (u := 20) (v := 22) (cap := 13) (loss := 6) (fun w => w = 24 ∨ w = 26)
+    [0,18890,9278,3014,878,95,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,95,878,3014,9278,18890,0]
+  all_goals try decide
+  intro C hC x
+  have base : CWUpperBound 26 20 10 13 := cw_of_column_line 220 (-14) (by decide) (by decide)
+  have short : CWUpperBound 22 6 10 7 := cw_of_column_line 12 6 (by decide) (by decide)
+  have one (w : ℕ) (hw : w = 22 ∨ w = 24) :
+      (C.filter (fun y => hammingDist x y = w)).card ≤ 1 := by
+    have cap : cwRJ 26 10 w = 1 := by
+      rcases hw with rfl | rfl <;> rw [← fastCW28_eq] <;> decide
+    simpa [cap] using card_shell_le_cwRJ hC x w
+  have bound (t : ℕ) (ht : t = 24 ∨ t = 26) :
+      (C.filter (fun y => hammingDist x y = 20)).card +
+      6 * (C.filter (fun y => hammingDist x y = 22)).card +
+      13 * (C.filter (fun y => hammingDist x y = t)).card ≤ 13 := by
+    apply three_shell_allowance_of_bounds hC x (by omega) (by omega) (by omega)
+      (by omega) (by omega) (card_shell_of_cw hC x base) (one 22 (Or.inl rfl))
+    intro z hz hzv
+    have h := card_shell_le_restricted_of_cw (u := 20) hC x z hz hzv (by decide) (by decide) short
+    omega
+  have exclusive := mixed_shell_le (u := 24) (v := 26) hC x (by decide) (by decide)
+    (by decide) (one 24 (Or.inr rfl))
+  rw [filter_or]
+  by_cases h : C.filter (fun y => hammingDist x y = 26) = ∅
+  · simpa [h] using bound 24 (Or.inl rfl)
+  · have pos := card_pos.mpr (nonempty_iff_ne_empty.mpr h)
+    have empty : C.filter (fun y => hammingDist x y = 24) = ∅ := by
+      apply card_eq_zero.mp
+      omega
+    simpa [empty] using bound 26 (Or.inr rfl)
+
 end LeapsInBounds.Proofs.BinaryCodeConstantWeightPlotkin

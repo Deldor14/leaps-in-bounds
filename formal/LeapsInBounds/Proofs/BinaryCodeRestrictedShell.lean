@@ -156,6 +156,62 @@ public theorem shell_allowance_21 {C : Finset (Fin 21 → Fin 2)}
   all_goals first | (rw [← fastCW28_eq]; decide) | decide
 
 /-- Apply an integer Delsarte polynomial to a code with a weighted
+allowance for two shells and a set of outer distances. The final strict inequality can use the odd Walsh
+bound or the shared Walsh weight for a size congruent to two modulo four. -/
+public theorem upper_of_weighted_shells {n e k a b u v cap loss : ℕ}
+    (tail : ℕ → Prop) [DecidablePred tail] (p : List ℕ)
+    (he : 1 ≤ e) (hu : 0 < u) (hv : 0 < v) (ht : ¬ tail 0)
+    (allowance : ∀ (C : Finset (Fin (n+1) → Fin 2)), IsCode (2*e) C → ∀ x,
+      (C.filter (fun y => hammingDist x y = u)).card +
+      loss*(C.filter (fun y => hammingDist x y = v)).card +
+      cap*(C.filter (fun y => tail (hammingDist x y))).card ≤ cap)
+    (away : ∀ i : Fin (n+2), 2*e ≤ i.val → i.val % 2 = 0 →
+      (a:ℤ) + fastEvalKrawPoly (n+1) p i.val ≤
+        (if i.val = u then (b:ℤ) else 0) + (if i.val = v then (loss:ℤ)*b else 0) +
+        (if tail i.val then (cap:ℤ)*b else 0))
+    (cut :
+      ((k+1)%2=1 ∧ ((k:ℤ)+1)*((a:ℤ) + fastEvalKrawPoly (n+1) p 0 + cap*b) <
+        ((k:ℤ)+1)*(((k:ℤ)+1)*a) + fastEvalKrawPoly (n+1) p 0) ∨
+      ((k+1)%4=2 ∧ ∀ w : Fin (n+2), ((k:ℤ)+1)*((a:ℤ) + fastEvalKrawPoly (n+1) p 0 + cap*b) <
+        ((k:ℤ)+1)*(((k:ℤ)+1)*a) + 2*(fastEvalKrawPoly (n+1) p 0 + fastEvalKrawPoly (n+1) p w.val))) :
+    UpperBound (n+1) (2*e) k := by
+  classical
+  intro D hD
+  by_contra! h
+  obtain ⟨E,hsize,hE,evenE⟩ := exists_evenDist_code_eq_card he hD
+  obtain ⟨C,hsub,card⟩ := exists_subset_card_eq (show k+1 ≤ E.card by omega)
+  have hC : IsCode (2*e) C := fun x hx y hy => hE x (hsub hx) y (hsub hy)
+  have evenC := fun x (hx : x ∈ C) y (hy : y ∈ C) => evenE x (hsub hx) y (hsub hy)
+  let P := fastEvalKrawPoly (n+1) p
+  let gain (w : ℕ) : ℤ := (if w = u then (b:ℤ) else 0) +
+    (if w = v then (loss:ℤ)*b else 0) + (if tail w then (cap:ℤ)*b else 0)
+  have row (x : Fin (n+1) → Fin 2) : ∑ y ∈ C, gain (hammingDist x y) ≤ (cap:ℤ)*b := by
+    have lifted : ((C.filter (fun y => hammingDist x y = u)).card : ℤ) +
+        loss*((C.filter (fun y => hammingDist x y = v)).card : ℤ) +
+        cap*((C.filter (fun y => tail (hammingDist x y))).card : ℤ) ≤ cap := by
+      exact_mod_cast allowance C hC x
+    simp only [gain, sum_add_distrib, ← sum_filter, sum_const, nsmul_eq_mul]
+    linarith only [mul_le_mul_of_nonneg_right lifted (show 0 ≤ (b:ℤ) by positivity)]
+  have total := sum_le_sum (s := C) (fun x _ => row x)
+  have upper := radial_pair_upper (n := n) (e := e) a (fun w => P w - gain w) C hC evenC
+    (by
+      intro i hi heven
+      have off := away i hi heven
+      change (a:ℤ) + P i.val ≤ gain i.val at off
+      linarith only [off])
+  have noGain : gain 0 = 0 := by simp [gain, Nat.ne_of_lt hu, Nat.ne_of_lt hv, ht]
+  simp only [sum_sub_distrib, card, Nat.cast_add, Nat.cast_one, noGain, sub_zero] at upper
+  simp only [sum_const, nsmul_eq_mul, card, Nat.cast_add, Nat.cast_one] at total
+  dsimp only [P] at upper
+  rcases cut with ⟨size,test⟩ | ⟨size,test⟩
+  · have lower := odd_polynomial_lower C (card ▸ size) p
+    simp_rw [← fastEvalKrawPoly_eq] at lower
+    linarith only [upper,total,lower,test]
+  · obtain ⟨w,lower⟩ := BinaryCodeDelsarteModFour.polynomial_lower C (card ▸ size) p
+    simp_rw [← fastEvalKrawPoly_eq] at lower
+    linarith only [upper,total,lower,test w]
+
+/-- Apply an integer Delsarte polynomial to a code with a weighted
 three-shell allowance. The final strict inequality can use the odd Walsh
 bound or the shared Walsh weight for a size congruent to two modulo four. -/
 public theorem upper_of_three_shells {n e k a b u v t cap loss : ℕ} (p : List ℕ)
@@ -173,42 +229,8 @@ public theorem upper_of_three_shells {n e k a b u v t cap loss : ℕ} (p : List 
         ((k:ℤ)+1)*(((k:ℤ)+1)*a) + fastEvalKrawPoly (n+1) p 0) ∨
       ((k+1)%4=2 ∧ ∀ w : Fin (n+2), ((k:ℤ)+1)*((a:ℤ) + fastEvalKrawPoly (n+1) p 0 + cap*b) <
         ((k:ℤ)+1)*(((k:ℤ)+1)*a) + 2*(fastEvalKrawPoly (n+1) p 0 + fastEvalKrawPoly (n+1) p w.val))) :
-    UpperBound (n+1) (2*e) k := by
-  classical
-  intro D hD
-  by_contra! h
-  obtain ⟨E,hsize,hE,evenE⟩ := exists_evenDist_code_eq_card he hD
-  obtain ⟨C,hsub,card⟩ := exists_subset_card_eq (show k+1 ≤ E.card by omega)
-  have hC : IsCode (2*e) C := fun x hx y hy => hE x (hsub hx) y (hsub hy)
-  have evenC := fun x (hx : x ∈ C) y (hy : y ∈ C) => evenE x (hsub hx) y (hsub hy)
-  let P := fastEvalKrawPoly (n+1) p
-  let gain (w : ℕ) : ℤ := (if w = u then (b:ℤ) else 0) +
-    (if w = v then (loss:ℤ)*b else 0) + (if w = t then (cap:ℤ)*b else 0)
-  have row (x : Fin (n+1) → Fin 2) : ∑ y ∈ C, gain (hammingDist x y) ≤ (cap:ℤ)*b := by
-    have lifted : ((C.filter (fun y => hammingDist x y = u)).card : ℤ) +
-        loss*((C.filter (fun y => hammingDist x y = v)).card : ℤ) +
-        cap*((C.filter (fun y => hammingDist x y = t)).card : ℤ) ≤ cap := by
-      exact_mod_cast allowance C hC x
-    simp only [gain, sum_add_distrib, ← sum_filter, sum_const, nsmul_eq_mul]
-    linarith only [mul_le_mul_of_nonneg_right lifted (show 0 ≤ (b:ℤ) by positivity)]
-  have total := sum_le_sum (s := C) (fun x _ => row x)
-  have upper := radial_pair_upper (n := n) (e := e) a (fun w => P w - gain w) C hC evenC
-    (by
-      intro i hi heven
-      have off := away i hi heven
-      change (a:ℤ) + P i.val ≤ gain i.val at off
-      linarith only [off])
-  have noGain : gain 0 = 0 := by simp [gain, Nat.ne_of_lt hu, Nat.ne_of_lt hv, Nat.ne_of_lt ht]
-  simp only [sum_sub_distrib, card, Nat.cast_add, Nat.cast_one, noGain, sub_zero] at upper
-  simp only [sum_const, nsmul_eq_mul, card, Nat.cast_add, Nat.cast_one] at total
-  dsimp only [P] at upper
-  rcases cut with ⟨size,test⟩ | ⟨size,test⟩
-  · have lower := odd_polynomial_lower C (card ▸ size) p
-    simp_rw [← fastEvalKrawPoly_eq] at lower
-    linarith only [upper,total,lower,test]
-  · obtain ⟨w,lower⟩ := BinaryCodeDelsarteModFour.polynomial_lower C (card ▸ size) p
-    simp_rw [← fastEvalKrawPoly_eq] at lower
-    linarith only [upper,total,lower,test w]
+    UpperBound (n+1) (2*e) k :=
+  upper_of_weighted_shells (fun w => w = t) p he hu hv (Nat.ne_of_lt ht) allowance away cut
 
 /-- Best et al.'s upper bound, matching the registered 512-word construction. -/
 public theorem upper_21_8 : UpperBound 21 8 512 := by
