@@ -45,4 +45,7 @@ theorem upper_of_third_and_relative {d b : ℕ} (hd : 1 ≤ d) (h15 : d ≤ 15)
 theorem upper_twelve : LeapsInBounds.EquiangularLines.UpperBound 12 28 :=
   upper_of_third_and_relative (by decide) (by decide) (by decide) (by decide) (by decide)
 
+theorem upper_thirteen : LeapsInBounds.EquiangularLines.UpperBound 13 28 :=
+  upper_of_third_and_relative (by decide) (by decide) (by decide) (by decide) (by decide)
+
 end LeapsInBounds.Proofs.EquiangularLines
