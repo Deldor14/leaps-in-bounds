@@ -48,4 +48,7 @@ theorem upper_twelve : LeapsInBounds.EquiangularLines.UpperBound 12 28 :=
 theorem upper_thirteen : LeapsInBounds.EquiangularLines.UpperBound 13 28 :=
   upper_of_third_and_relative (by decide) (by decide) (by decide) (by decide) (by decide)
 
+theorem upper_fifteen : LeapsInBounds.EquiangularLines.UpperBound 15 36 :=
+  upper_of_third_and_relative (by decide) (by decide) (by decide) (by decide) (by decide)
+
 end LeapsInBounds.Proofs.EquiangularLines
