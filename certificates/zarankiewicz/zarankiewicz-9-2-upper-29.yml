@@ -1,0 +1,10 @@
+constant: zarankiewicz-9-2
+bound: upper
+value: 29
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.ZarankiewiczUpperDGH
+  theorem: LeapsInBounds.Proofs.ZarankiewiczUpperDGH.upper_9_2_29
+submitted_by: pinetail-a
+date: 2026-12-09
+notes: "Davies-Gill-Horsley (2026, Discrete Mathematics 349:114924, Theorem 1.2) LP Farkas certificate on 8 x 9 matrices (giving 26 via base(2) and DGH(v=1, t=2, k=3)) followed by 1 row-deletion averaging step to match the exact value 29. Pure-kernel Lean 4 formalization (no native_decide), built with AI agent Antigravity."

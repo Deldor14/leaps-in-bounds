@@ -1,0 +1,14 @@
+constant: binary-code-25-6
+bound: upper
+value: 48148
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCodeDelsarteLong
+  theorem: LeapsInBounds.Proofs.BinaryCodeDelsarteLong.upper_25_6
+submitted_by: Deldor14
+date: 2026-12-09
+source: agrell-vardy-zeger-2001
+notes: >-
+  OpenAI Codex found rational multipliers using the Delsarte and Johnson
+  verifier contributed by ramuza0113-sketch. The kernel checks the integer
+  certificate with dual objective 2359296/49. This recovers the 2001 table entry.

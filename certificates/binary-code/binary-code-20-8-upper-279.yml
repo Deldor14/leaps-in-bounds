@@ -1,0 +1,15 @@
+constant: binary-code-20-8
+bound: upper
+value: 279
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCodeConstantWeightPlotkin
+  theorem: LeapsInBounds.Proofs.BinaryCodeConstantWeightPlotkin.upper_20_8
+submitted_by: Deldor14
+date: 2026-12-09
+source: best-et-al-1976
+notes: >-
+  The one-coordinate Johnson recurrence propagates a constant-weight
+  Plotkin bound of seven to a distance-eight shell cap of 142. A degree-four
+  Delsarte polynomial then excludes 280 words, recovering the upper bound
+  of Best et al. The registry records a later upper bound of 256.

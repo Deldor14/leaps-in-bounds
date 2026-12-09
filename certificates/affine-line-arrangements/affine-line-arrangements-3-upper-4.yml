@@ -1,0 +1,16 @@
+constant: affine-line-arrangements-3
+bound: upper
+value: 4
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.AffineLineTriple
+  theorem: LeapsInBounds.Proofs.AffineLineTriple.upper
+submitted_by: Deldor14
+date: 2026-12-09
+notes: >-
+  The three-line case of the counts attributed in the registry to L. Finschi
+  (2001). Classify triples as parallel, a parallel pair with a transversal,
+  concurrent, or triangular. In the parallel case the signs depend only on
+  the order of three real thresholds. The other cases use two affine
+  coordinates or the barycentric description of a triangle. Formalized
+  with OpenAI Codex.

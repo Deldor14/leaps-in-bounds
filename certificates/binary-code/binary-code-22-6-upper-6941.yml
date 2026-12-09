@@ -1,0 +1,16 @@
+constant: binary-code-22-6
+bound: upper
+value: 6941
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCodeDelsarteModFour
+  theorem: LeapsInBounds.Proofs.BinaryCodeDelsarteModFour.upper_22_6
+submitted_by: Deldor14
+date: 2026-12-09
+source: agrell-vardy-zeger-2001
+notes: >-
+  OpenAI Codex found a Delsarte polynomial with a positive allowance near
+  the antipode. Each center has at most one codeword in that region.
+  The odd-cardinality inequality rules out 6943 words. The modulo-four
+  inequality with symmetrized coefficients rules out 6942 and recovers
+  the upper bound in Table I of Agrell, Vardy and Zeger.

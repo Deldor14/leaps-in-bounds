@@ -1,0 +1,15 @@
+constant: binary-code-13-6
+bound: upper
+value: 32
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCodeDelsarteMixedShell
+  theorem: LeapsInBounds.Proofs.BinaryCodeDelsarteMixedShell.upper_13_6
+submitted_by: Deldor14
+date: 2026-12-09
+source: best-et-al-1976
+notes: >-
+  Certifies the classical upper bound matching the 32-word Nadler code.
+  A center has at most four neighbors at distance 10. A neighbor at
+  distance 12 excludes all four. This weighted constraint and the
+  degree-two Delsarte polynomial rule out a subcode of 33 words.

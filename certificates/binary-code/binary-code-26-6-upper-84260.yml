@@ -1,0 +1,14 @@
+constant: binary-code-26-6
+bound: upper
+value: 84260
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCodeDelsarteLong
+  theorem: LeapsInBounds.Proofs.BinaryCodeDelsarteLong.upper_26_6
+submitted_by: Deldor14
+date: 2026-12-09
+source: mounits-etzion-litsyn-2001
+notes: >-
+  OpenAI Codex found rational multipliers using the Delsarte and Johnson
+  verifier contributed by ramuza0113-sketch. The kernel checks the integer
+  certificate with dual objective 589824/7. This reaches the upper bound attributed to Mounits, Etzion and Litsyn.

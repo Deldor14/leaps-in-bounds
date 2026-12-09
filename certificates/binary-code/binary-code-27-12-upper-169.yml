@@ -1,0 +1,15 @@
+constant: binary-code-27-12
+bound: upper
+value: 169
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCodeDelsarteModFour
+  theorem: LeapsInBounds.Proofs.BinaryCodeDelsarteModFour.upper_27_12
+submitted_by: Deldor14
+date: 2026-12-09
+source: agrell-vardy-zeger-2001
+notes: >-
+  OpenAI Codex found rational Krawtchouk multipliers using the registry's
+  Delsarte verifier. The initial bound is 170. The modulo-four
+  Walsh inequality excludes that size and certifies the published upper
+  bound of 169.

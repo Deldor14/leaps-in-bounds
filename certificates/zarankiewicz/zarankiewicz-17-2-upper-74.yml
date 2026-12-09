@@ -1,0 +1,17 @@
+constant: zarankiewicz-17-2
+bound: upper
+value: 74
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.ZarankiewiczSeventeen
+  theorem: LeapsInBounds.Proofs.ZarankiewiczSeventeen.upper
+submitted_by:
+  github: Deldor14
+date: 2026-12-09
+source: nowakowski-1978
+notes: >-
+  Use the 16 by 16 bound to show that a 71-entry 16 by 17 rectangle would
+  have at least seven rows of degree five. Columns of degree above four
+  avoid all these rows. Counting their neighbors and pairwise overlaps
+  rules out 71 entries. Averaging over row deletions proves the square bound.
+  Formalized with OpenAI Codex.

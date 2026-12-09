@@ -1,0 +1,15 @@
+constant: binary-code-27-8
+bound: upper
+value: 17804
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCodeDelsarteLong
+  theorem: LeapsInBounds.Proofs.BinaryCodeDelsarteLong.upper_27_8
+submitted_by: Deldor14
+date: 2026-12-09
+source: agrell-vardy-zeger-2001
+notes: >-
+  OpenAI Codex found rational multipliers using the Delsarte inequalities
+  and the constant-weight Johnson bounds implemented by ramuza0113-sketch.
+  After clearing denominators the Lean kernel checks a dual objective of
+  35520512 / 1995. This certifies the historical upper bound 17804.

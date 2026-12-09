@@ -1,0 +1,17 @@
+constant: affine-line-arrangements-general-position-4
+bound: upper
+value: 1
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.AffineLineFour
+  theorem: LeapsInBounds.Proofs.AffineLineFour.upper
+submitted_by: Deldor14
+date: 2026-12-09
+notes: >-
+  The four-line case of the counts attributed in the registry to R. Klee
+  (1938). Evaluate the fourth equation at the three vertices of a reference
+  triangle. General position gives four distinct thresholds: zero and the
+  reciprocals of those values. After reorientation, a sign pattern occurs
+  exactly when a positive coordinate has a higher threshold than a negative
+  coordinate. Sorting the four thresholds therefore identifies all types.
+  Formalized with OpenAI Codex.

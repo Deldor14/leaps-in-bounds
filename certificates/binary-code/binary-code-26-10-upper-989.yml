@@ -1,0 +1,15 @@
+constant: binary-code-26-10
+bound: upper
+value: 989
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCodeConstantWeightPlotkin
+  theorem: LeapsInBounds.Proofs.BinaryCodeConstantWeightPlotkin.upper_26_10
+submitted_by: Deldor14
+date: 2026-12-09
+source: mounits-etzion-litsyn-2002
+notes: >-
+  The distance-22 shell restricts the distance-20 shell to seven words.
+  The two outer shells have a shared capacity of one. These bounds and
+  the modulo-four Walsh inequality exclude 990 words, certifying the
+  historical bound of Mounits, Etzion and Litsyn.

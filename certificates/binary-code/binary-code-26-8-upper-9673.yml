@@ -1,0 +1,15 @@
+constant: binary-code-26-8
+bound: upper
+value: 9673
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCodeDelsarteMixedShell
+  theorem: LeapsInBounds.Proofs.BinaryCodeDelsarteMixedShell.upper_26_8
+submitted_by: Deldor14
+date: 2026-12-09
+source: mounits-etzion-litsyn-2001
+notes: >-
+  A distance-24 neighbor excludes all six possible distance-22 neighbors.
+  This mixed-shell constraint and the shared Walsh weight for a subcode
+  of size two modulo four rule out 9,674 words, certifying the
+  2001 bound credited to Mounits, Etzion and Litsyn.
