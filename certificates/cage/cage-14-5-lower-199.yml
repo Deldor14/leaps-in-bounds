@@ -1,0 +1,14 @@
+constant: cage-14-5
+bound: lower
+value: 199
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CageRobertson
+  theorem: LeapsInBounds.Proofs.CageRobertson.lower_14_5
+submitted_by: Deldor14
+date: 2026-12-09
+source: brown-1967
+notes: >-
+  The radius-two ball covers 197 vertices. At orders 197 and 198
+  the fifth adjacency trace violates the pentagon congruence modulo five.
+  Formalized with OpenAI Codex.

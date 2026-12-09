@@ -6,12 +6,13 @@ import Mathlib.LinearAlgebra.Matrix.Charpoly.FiniteField
 import Mathlib.Tactic
 
 /-!
-# The Robertson cage has at least 19 vertices
+# Counting pentagons in regular graphs of girth five
 
-In a 4-regular graph of girth five and order 17 or 18, the radius-two
-ball at each vertex misses at most one vertex. Robertson counts
-pentagons to exclude both orders (Bull. Amer. Math. Soc. 70, p. 824).
-Here the fifth adjacency trace counts their oriented, rooted walks.
+In Robertson's proof for degree four, the radius-two ball misses at most
+one vertex at orders 17 and 18 (Bull. Amer. Math. Soc. 70, p. 824).
+The same fifth-trace calculation works in arbitrary regular degree. Its
+reduction modulo five excludes both orders at every degree congruent
+to four modulo five. It recovers the historical bound 199 in degree 14.
 -/
 
 namespace LeapsInBounds.Proofs.CageRobertson
@@ -25,8 +26,8 @@ variable {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]
 private abbrev A := G.adjMatrix ℕ
 
 /-- Count a missing short path, with the backtracks on the diagonal removed. -/
-private def Q : Mat n := .of fun i j =>
-  3 * (1 : Mat n) i j + 1 - ((A G ^ 2) i j + A G i j)
+private def Q (a : ℕ) : Mat n := .of fun i j =>
+  a * (1 : Mat n) i j + 1 - ((A G ^ 2) i j + A G i j)
 
 omit [DecidableRel G.Adj] in
 private lemma two_path {i j k : Fin n} (hi : G.Adj i k) (hj : G.Adj k j) (hne : i ≠ j) :
@@ -63,24 +64,24 @@ private lemma offdiag (hg : G.egirth = 5) {i j : Fin n} (hne : i ≠ j) :
       exact congrArg (fun w => w.getVert 1) eq
     simpa [A, adjMatrix_apply, edge] using small
 
-private lemma identity (hd : ∀ i, G.degree i = 4) (hg : G.egirth = 5) :
-    A G ^ 2 + A G + Q G = 3 • (1 : Mat n) + J := by
+private lemma identity {a : ℕ} (hd : ∀ i, G.degree i = a + 1) (hg : G.egirth = 5) :
+    A G ^ 2 + A G + Q G a = a • (1 : Mat n) + J := by
   ext i j
   change (A G ^ 2) i j + A G i j +
-    (3 * (1 : Mat n) i j + 1 - ((A G ^ 2) i j + A G i j)) = 3 * (1 : Mat n) i j + 1
+    (a * (1 : Mat n) i j + 1 - ((A G ^ 2) i j + A G i j)) = a * (1 : Mat n) i j + 1
   apply Nat.add_sub_of_le
   by_cases h : i = j
   · subst j; simp [A, pow_two, G.adjMatrix_mul_self_apply_self, hd]
   · simpa [Matrix.one_apply, h] using offdiag G hg h
 
-private lemma ones (hd : ∀ i, G.degree i = 4) (k : ℕ) :
-    A G ^ k * J = (4 ^ k : ℕ) • J := by
-  have step : A G * J = 4 • J := by ext i j; simp [A, J, hd]
+private lemma ones {a : ℕ} (hd : ∀ i, G.degree i = a + 1) (k : ℕ) :
+    A G ^ k * J = ((a + 1) ^ k : ℕ) • J := by
+  have step : A G * J = (a + 1) • J := by ext i j; simp [A, J, hd]
   induction k with
   | zero => simp
   | succ k ih => rw [pow_succ', Matrix.mul_assoc, ih, Matrix.mul_smul, step, smul_smul, pow_succ]
 
-private lemma symmetric (i j : Fin n) : Q G i j = Q G j i := by
+private lemma symmetric (a : ℕ) (i j : Fin n) : Q G a i j = Q G a j i := by
   have ha := G.isSymm_adjMatrix (α := ℕ)
   simp only [Q, Matrix.of_apply, A]
   rw [ha.apply i j, (ha.pow 2).apply i j]
@@ -88,12 +89,12 @@ private lemma symmetric (i j : Fin n) : Q G i j = Q G j i := by
   · subst j; rfl
   · simp [h, Ne.symm h]
 
-private lemma rows (hd : ∀ i, G.degree i = 4) (hg : G.egirth = 5) (i : Fin n) :
-    ∑ j, Q G i j = n - 17 := by
-  have row (k : ℕ) : ∑ j, (A G ^ k) i j = 4 ^ k := by
+private lemma rows {a : ℕ} (hd : ∀ i, G.degree i = a + 1) (hg : G.egirth = 5) (i : Fin n) :
+    ∑ j, Q G a i j = n - ((a + 1)^2 + 1) := by
+  have row (k : ℕ) : ∑ j, (A G ^ k) i j = (a + 1) ^ k := by
     have := congrFun (congrFun (ones G hd k) i) i
     simpa [Matrix.mul_apply, J] using this
-  have r1 : ∑ j, A G i j = 4 := by simpa using row 1
+  have r1 : ∑ j, A G i j = a + 1 := by simpa using row 1
   have h := congrArg (fun M : Mat n => ∑ j, M i j) (identity G hd hg)
   simp only [Matrix.add_apply, Finset.sum_add_distrib] at h
   rw [row 2, r1] at h
@@ -125,49 +126,50 @@ private lemma matching (M : Mat n) (sym : ∀ i j, M i j = M j i)
     simp [same, row] at h
     rcases (by omega : M k i = 0 ∨ M k j = 0) with z | z <;> simp [z]
 
-private lemma residues : (612 : ZMod 5) ≠ 0 ∧ (576 : ZMod 5) ≠ 0 := by decide
-
-private lemma impossible (hd : ∀ i, G.degree i = 4) (hg : G.egirth = 5)
-    (ord : n = 17 ∨ n = 18) : False := by
-  let e := n - 17
-  have he : e ≤ 1 := by dsimp [e]; omega
+/-- The order, degree, and number of vertices outside a radius-two ball
+satisfy this congruence whenever that number is zero or one. -/
+public theorem pentagon_congruence {a e : ℕ} (hd : ∀ i, G.degree i = a + 1)
+    (hg : G.egirth = 5) (ord : n = (a + 1)^2 + 1 + e) (he : e ≤ 1) :
+    (n : ZMod 5) * (a + 1) * a^2 = n * (a + 1) * e := by
+  have row (i : Fin n) : ∑ j, Q G a i j = e := by
+    rw [rows G hd hg, ord]; omega
   have hi := identity G hd hg
-  have hQQ := matching (Q G) (symmetric G) he (rows G hd hg)
-  have hJQ : J * Q G = e • J := by
+  have hQQ := matching (Q G a) (symmetric G a) he row
+  have hJQ : J * Q G a = e • J := by
     ext i j
     simp only [J, Matrix.mul_apply, Matrix.of_apply, one_mul, Matrix.smul_apply, nsmul_eq_mul, mul_one]
-    calc ∑ k, Q G k j = ∑ k, Q G j k := sum_congr rfl fun k _ => symmetric G k j
-         _ = e := rows G hd hg j
-  have tq : (Q G).trace = 0 := by
+    calc ∑ k, Q G a k j = ∑ k, Q G a j k := sum_congr rfl fun k _ => symmetric G a k j
+         _ = e := row j
+  have tq : (Q G a).trace = 0 := by
     apply Finset.sum_eq_zero
     intro i _
-    have square : (A G ^ 2) i i = 4 := by rw [pow_two, G.adjMatrix_mul_self_apply_self, hd]; rfl
+    have square : (A G ^ 2) i i = a + 1 := by rw [pow_two, G.adjMatrix_mul_self_apply_self, hd]; rfl
     simp [Matrix.diag, Q, square, A]
-  have taq : (A G * Q G).trace = 0 := by
+  have taq : (A G * Q G a).trace = 0 := by
     apply Finset.sum_eq_zero
     intro i _
-    change (A G * Q G) i i = 0
+    change (A G * Q G a) i i = 0
     rw [G.adjMatrix_mul_apply]
     apply Finset.sum_eq_zero
     intro j hj
     have adj := ((G.mem_neighborFinset i j).mp hj).symm
     simp [Q, Matrix.one_apply, adj.ne, A, adjMatrix_apply, adj]
   let t (k : ℕ) := (A G ^ k).trace
-  let s (k : ℕ) := (A G ^ k * Q G).trace
+  let s (k : ℕ) := (A G ^ k * Q G a).trace
   have base (k : ℕ) :
-      A G ^ (k+2) + A G ^ (k+1) + A G ^ k * Q G = 3 • A G ^ k + (4^k : ℕ) • J := by
-    calc _ = A G ^ k * (A G ^ 2 + A G + Q G) := by
+      A G ^ (k+2) + A G ^ (k+1) + A G ^ k * Q G a = a • A G ^ k + ((a + 1)^k : ℕ) • J := by
+    calc _ = A G ^ k * (A G ^ 2 + A G + Q G a) := by
               rw [mul_add, mul_add, ← pow_add, ← pow_succ]
          _ = _ := by rw [hi, mul_add, Matrix.mul_smul, mul_one, ones G hd]
   have trJ : (J : Mat n).trace = n := by simp [J, Matrix.trace, Matrix.diag]
-  have pure (k : ℕ) : t (k+2) + t (k+1) + s k = 3*t k + 4^k*n := by
+  have pure (k : ℕ) : t (k+2) + t (k+1) + s k = a*t k + (a + 1)^k*n := by
     have h := congrArg Matrix.trace (base k)
     simp only [Matrix.trace_add, Matrix.trace_smul, trJ] at h
     simpa [t, s] using h
-  have mixed (k : ℕ) : s (k+2) + s (k+1) + e*t k = 3*s k + 4^k*(e*n) := by
-    have h := congrArg (fun M : Mat n => (M * Q G).trace) (base k)
-    simp only [add_mul, Matrix.smul_mul, hJQ, Matrix.mul_assoc (A G ^ k) (Q G) (Q G),
-      ← pow_two (Q G), hQQ, Matrix.mul_smul, mul_one, Matrix.trace_add, Matrix.trace_smul, trJ] at h
+  have mixed (k : ℕ) : s (k+2) + s (k+1) + e*t k = a*s k + (a + 1)^k*(e*n) := by
+    have h := congrArg (fun M : Mat n => (M * Q G a).trace) (base k)
+    simp only [add_mul, Matrix.smul_mul, hJQ, Matrix.mul_assoc (A G ^ k) (Q G a) (Q G a),
+      ← pow_two (Q G a), hQQ, Matrix.mul_smul, mul_one, Matrix.trace_add, Matrix.trace_smul, trJ] at h
     simpa [t, s] using h
   have t0 : t 0 = n := by simp [t]
   have t1 : t 1 = 0 := by simp [t,A]
@@ -179,8 +181,11 @@ private lemma impossible (hd : ∀ i, G.degree i = 4) (hg : G.egirth = 5)
   have p3 := pure 3
   have m0 := mixed 0
   have m1 := mixed 1
-  have counts : t 5 = 612 ∨ t 5 = 576 := by
-    rcases ord with h | h <;> norm_num [t0,t1,s0,s1,e,h] at p0 p1 p2 p3 m0 m1 <;> omega
+  have count : t 5 + n * (a+1) * e = n * (a+1) * a^2 := by
+    simp only [t0, t1, s0, s1, zero_add, add_zero, mul_zero, pow_zero,
+      one_mul, pow_one] at p0 p1 p2 p3 m0 m1
+    zify at p0 p1 p2 p3 m0 m1 ⊢
+    linear_combination p3 - p2 - m1 + (a+1) * p1 - (2*a+1) * p0 + 2 * m0
   let f := Nat.castRingHom (ZMod 5)
   have mapped : (f.mapMatrix (A G) ^ 5).trace = f (t 5) := by
     rw [← map_pow]; exact (AddMonoidHom.map_trace f (A G ^ 5)).symm
@@ -190,19 +195,42 @@ private lemma impossible (hd : ∀ i, G.degree i = 4) (hg : G.egirth = 5)
   have : Fact (Nat.Prime 5) := ⟨by decide⟩
   have frob := ZMod.trace_pow_card (p := 5) (f.mapMatrix (A G))
   rw [mapped, tr0, zero_pow (by decide : 5 ≠ 0)] at frob
-  rcases counts with h | h <;> rw [h] at frob
-  · exact residues.1 frob
-  · exact residues.2 frob
+  have hcount := congrArg f count
+  rw [map_add, frob, zero_add] at hcount
+  simpa [f] using hcount.symm
 
-/-- Robertson's lower bound, attained by the 19-vertex Robertson graph. -/
-public theorem lower : Cage.LowerBound 4 5 19 := by
+/-- The pentagon congruence excludes both the Moore order and one vertex
+above it in every degree congruent to four modulo five. -/
+public theorem lower_of_mod_five (d : ℕ) (modulus : d % 5 = 4) :
+    Cage.LowerBound d 5 (d^2 + 3) := by
+  obtain ⟨a, rfl⟩ : ∃ a, d = a + 1 := ⟨d - 1, by omega⟩
   intro n hn G hG
   classical
-  have h17 : 17 ≤ n := by
+  have lower : (a + 1)^2 + 1 ≤ n := by
     by_contra! h
-    exact MooreBound.lower_4_5 n h G hG
-  have hd (i : Fin n) : G.degree i = 4 := by
+    apply MooreBound.odd (a + 1) 2 n _ G hG
+    simpa [Finset.sum_range_succ, pow_two, Nat.mul_comm, Nat.add_comm] using h
+  have hd (i : Fin n) : G.degree i = a + 1 := by
     rw [← hG.1 i, ← Nat.card_coe_set_eq, Nat.card_eq_fintype_card, card_neighborSet_eq_degree]
-  exact impossible G hd hG.2 (by omega)
+  let e := n - ((a+1)^2 + 1)
+  have he : e ≤ 1 := by dsimp [e]; omega
+  have ord : n = (a+1)^2 + 1 + e := by dsimp [e]; omega
+  have cong := pentagon_congruence G hd hG.2 ord he
+  have ha : (a : ZMod 5) = 3 := by
+    change (a : ZMod 5) = ((3 : ℕ) : ZMod 5)
+    apply (ZMod.natCast_eq_natCast_iff' a 3 5).mpr
+    omega
+  have ez : e = 0 ∨ e = 1 := by omega
+  rcases ez with h | h <;> rw [ord, h] at cong <;> push_cast at cong <;> rw [ha] at cong
+  · exact (by decide : ¬ ((((3 : ZMod 5)+1)^2+1+0)*(3+1)*3^2 =
+        ((3+1)^2+1+0)*(3+1)*0)) cong
+  · exact (by decide : ¬ ((((3 : ZMod 5)+1)^2+1+1)*(3+1)*3^2 =
+        ((3+1)^2+1+1)*(3+1)*1)) cong
+
+/-- Robertson's lower bound, attained by the 19-vertex Robertson graph. -/
+public theorem lower : Cage.LowerBound 4 5 19 := lower_of_mod_five 4 (by decide)
+
+/-- The historical lower bound of 199 in degree fourteen. -/
+public theorem lower_14_5 : Cage.LowerBound 14 5 199 := lower_of_mod_five 14 (by decide)
 
 end LeapsInBounds.Proofs.CageRobertson
