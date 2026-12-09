@@ -72,7 +72,20 @@ private lemma cover (reg : ∀ i, G.degree i = r+1)
       have hw : 0 < (A G ^ p.length) i j := by
         rw [G.adjMatrix_pow_apply_eq_card_walk]; exact Fintype.card_pos_iff.mpr ⟨⟨p,rfl⟩⟩
       generalize hl : p.length = l at hp hw
-      interval_cases l <;> simp_all [A, adjMatrix_apply] <;> omega
+      interval_cases l <;> simp_all [A, adjMatrix_apply]; omega
+
+/-- The expected number of short walks between a given pair in a regular
+graph of diameter two is a lower bound for its actual walk count. -/
+public theorem cover_entry (reg : ∀ i, G.degree i = r+1)
+    (diam : ∀ u v, ∃ p : G.Walk u v, p.length ≤ 2) (i j : Fin m) :
+    r * (1 : Matrix (Fin m) (Fin m) ℕ) i j + 1 ≤ ((G.adjMatrix ℕ)^2) i j + G.adjMatrix ℕ i j :=
+  cover G reg diam i j
+
+/-- All walks of a given length from a vertex of a regular graph. -/
+public theorem row_count (reg : ∀ i, G.degree i = r+1) (k : ℕ) (i : Fin m) :
+    ∑ j, ((G.adjMatrix ℕ)^k) i j = (r+1)^k := by
+  have h := congrFun (congrFun (ones G reg k) i) i
+  simpa [Matrix.mul_apply, J] using h
 
 /-- At the diameter-two Moore bound, the traces of all adjacency powers
 satisfy this recurrence, without a choice of eigenvalues. -/
@@ -80,15 +93,13 @@ public theorem moore_trace_recurrence (reg : ∀ i, G.degree i = r+1)
     (diam : ∀ u v, ∃ p : G.Walk u v, p.length ≤ 2) (order : m = (r+1)^2+1) (k : ℕ) :
     ((G.adjMatrix ℕ)^(k+2)).trace + ((G.adjMatrix ℕ)^(k+1)).trace =
       r*((G.adjMatrix ℕ)^k).trace + (r+1)^k*m := by
-  have rows (s : ℕ) (i : Fin m) : ∑ j, (A G ^ s) i j = (r+1)^s := by
-    have := congrFun (congrFun (ones G reg s) i) i
-    simpa [Matrix.mul_apply, J] using this
+  have rows := row_count G reg
   have r1 (i : Fin m) : ∑ j, A G i j = r+1 := by simpa using rows 1 i
   have eqrow (i : Fin m) : ∑ j, (r • (1 : Mat m) + J : Mat m) i j = ∑ j, (A G ^ 2 + A G) i j := by
     simp only [Matrix.add_apply, Matrix.smul_apply, Finset.sum_add_distrib]
     rw [rows 2 i, r1 i]
     simp [Matrix.one_apply, J, order]
-    <;> ring
+    ring
   have hi : A G ^ 2 + A G = r • (1 : Mat m) + J := by
     ext i j
     exact ((Finset.sum_eq_sum_iff_of_le (fun x _ => cover G reg diam i x)).mp
