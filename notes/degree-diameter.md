@@ -140,6 +140,32 @@ Adding a false twin of a vertex (a new vertex joined to the same neighbors) keep
 
 That graph is too big for sparse6 under the size limit, but it's made of 624 copies of the Hamming graph H(4,4) whose lines are matched in pairs, each pair joined as K_{4,4}, so the `hamming-lines` format stores only the matching and the clone sources (377 kB). See certificates/README.md. The degree-diameter checker runs a numpy BFS from 512 vertices at a time, as bits of eight 64-bit words per vertex, instead of a Python big-integer BFS per vertex: the 167680-vertex graph takes about 2.5 minutes.
 
+## Upper bounds below the Moore bound: Damerell's argument in Lean
+
+`LeapsInBounds.Proofs.DegreeDiameterDamerell` proves N(d,k) <= M(d,k) - 2 for odd d and k >= 3, one pair (d,k) at a time, by Damerell's argument (`damerell-1973`) as presented in Steller's MSc thesis (University of Delaware, 2020), chapter 5.
+
+- **Shape of the proof.** A graph of order M - 1 is d-regular, since a vertex of smaller degree leaves out at least 1 + (d-1) + ... + (d-1)^(k-1) vertices. For odd d that's impossible: M - 1 = d(1 + (d-1) + ... + (d-1)^(k-1)) is odd, and a regular graph of odd degree has an even number of vertices. At order M every layer around every vertex is full, so the distance-i matrices are polynomials G_i(A), A is a root of (X - d)F with F = G_0 + ... + G_k, and tr(A^a) is known for a <= k. The trace of p(A), for p = (X - d)F/(X - λ), computed from the eigenvalues and from these traces, gives the multiplicity of a root λ of F. This replaces Biggs' formula through left eigenvectors and needs only Mathlib's spectral theorem. The lemmas in `DegreeDiameterMooreGraph`, `DegreeDiameterDamerellSpectral` and `DegreeDiameterDamerellFinal` don't depend on the pair.
+- **Per-pair data instead of the trigonometric analysis.** Steller derives the closed form of the multiplicity (Theorem 5.6) and locates the roots of F (Lemmas 5.6 to 5.8) for all k at once. The Lean proof instead checks, for each pair:
+  - the identity Φ N - d(λ² - 4(d-1))(λ - d)F' = S F by `ring`, where Φ comes from the traces and N is the denominator of Damerell's formula for the multiplicity;
+  - k + 1 points at which F alternates in sign, so its k roots are simple;
+  - that one of the intervals lies between consecutive integers and has both ends with square at most 4(d-1), so the root in it is irrational with λ² < 4(d-1).
+- **How the data was computed.** A short sympy script did this; it isn't needed to check anything, since Lean checks the data.
+  - S is the quotient of the left side by F over the rationals, with remainder zero.
+  - For the points, scan the odd multiples of 1/8 in [-B, B], with B = floor(2 sqrt(d-1)) + 2, and keep the k intervals where F changes sign. Take the first interval with both ends in some [t, t+1] and squares at most 4(d-1). The points are the left ends of the intervals up to that one and the right ends from it on.
+  - The script found the data, with S quadratic, for every odd d from 3 to 19 and k from 3 to 10. That suggests the identity can be proved for all k at once.
+- **Pitfalls.**
+  - A grid of multiples of 1/4 hits integer roots: F has the root 5 for (11,4) and -3 for (19,4).
+  - `decide` evaluates the coefficient recursions (`fco`, `cf`), which aren't memoized and grow exponentially in k. They are fast up to k = 10; larger k wasn't tried.
+  - Give the functions that the per-pair theorems mention the same parameter types, here `d k : ℕ` with integer coefficients cast to ℝ inside the definitions. With d an integer in some and a natural number in others, `simp only` misses rewrites hidden behind casts such as `((5 : ℕ) : ℤ)`.
+  - The module elaborates in about 15 seconds, and `scripts/check_lean.lean` checks all its theorems in about a minute.
+- **Where it stops.**
+  - For even d the parity step fails, so the argument gives only M - 1. Order M - 1 then needs the nonexistence of graphs of defect 1 (`bannai-ito-1981`, with Kurosawa and Tsujii 1981; see Finding sources below).
+  - Nothing below M - 2: published bounds below it rest on excluding graphs of defect 2 or more (`feria-puron-miller-pineda-2010`; for d = 3, `jorgensen-1992` and `miller-pineda-2009`), which this argument doesn't reach.
+- **Related.** `CageCubicSeven` rules out the cubic Moore graph of diameter 3 in another way: Hoffman and Singleton's adjacency identity, with traces taken modulo 7.
+- **Ideas.**
+  - A proof for all k would need the general form of the multiplicity and the trigonometric location of the roots.
+  - For defect 1 with even d, `trace_adj_pow` and `multiplicity_relation` may carry over to the matrix equation of Bannai-Ito and Kurosawa-Tsujii.
+
 ## Finding sources
 
 - Comellas' per-diameter entry pages (nine, dated separately) hold "Former result" chains showing records beaten within a day, which the main table's one value per cell hides; the table legend is dated. Entry pages for orders above about 20,000 lag the table (updated monthly) and have no per-entry history for diameters 7 to 10; intermediate steps there come only from dated deposits (Rajiv's Zenodo papers, Yugeswardeenoo's and Taghiyev's Zenodo records, Bhakar's commit dates).
