@@ -36,8 +36,12 @@ All in C with 64-bit integer coordinates (128-bit orientation tests in the symme
   - T = 0, scale x16, 20 s per n for 40 <= n <= 100: fewer crossings for 14 values of n, all 64 or more; nothing moved for 40 <= n <= 63.
   - SA (T = 0.6 -> 0.05 with T = 0 polish), scale x64, 60 s per n for 60 <= n <= 100 from the previous pass's bests: a few further gains, but less productive per second than T = 0 on this wide-plateau landscape.
   - T = 0, 120 s per n for 85 <= n <= 100, plus a second 120 s pass on 10 high-n targets: gains of 1 to 15 crossings, the largest for n in the 90s. Improvements were still arriving on the last pass, so longer T = 0 runs for n >= 64 will likely find more. Nothing moved across all passes for n <= 63, nor for 19 values of n between 65 and 94.
+- LNS, cell-boundary jumps, and projective remappings, from the previous passes' bests (2026-12-08, C++20 on 10–11 cores, ~13 CPU-hours total): same cyclic-ring O(n^2) incremental counter with 128-bit exact orientation tests and 65536-step full-rebuild self-checks, adding angular-neighbor cell-boundary moves, 2-point nearest-neighbor coupled moves, 2–3 point ruin-and-recreate LNS, outside-hull projective remappings (stretching peripheral clusters before integer rounding), and adaptive x2 scaling. Fewer crossings for 15 values of n between 46 and 100:
+  - Pass A/B (`n = 64..100`, T = 0 plateau + LNS + SA polish): most of the gains, for n = 65 and 81 to 100.
+  - Pass C (`n = 31..63`, LNS + projective remappings + (n+1)-delete-1 seeds): broke past 1-opt local optima at `n = 46` (from outside-hull projective remapping), `n = 60` and `n = 63`. Cut-across-hull projective maps started too high in crossings to catch up within 72 s.
+  - Pass D (outside-hull projective remappings on `n = 64..100` + final polish): a few further gains.
 - Warm starts across n from the page's sets didn't help either: removing one point from the (n+1)-point set (the best choice of point, for 30 <= n <= 99, skipping the few sets with coordinates of 2^30 or more) leaves 6 to 160 crossings more than the n-point set, and adding one point to the 99-point set (the best of many random places near its points) leaves 97 more than the 100-point set.
-- Not tried: the 3-fold symmetric search with a fixed point or orbit structure for n = 26 and 28 (n not divisible by 3), or longer runs of the annealing.
+- Symmetric searches for `n = 28` (1 fixed at origin + 9 3-fold orbits, 4 seeds x 90 s) reached 7260 (against 7234), and for `n = 26` reached 6475 (5-fold + origin) and 7514 (2-fold), against 5250.
 
 ## Lower bounds from the Harary–Hill formalization
 
