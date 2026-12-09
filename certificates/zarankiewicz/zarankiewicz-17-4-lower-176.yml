@@ -1,0 +1,27 @@
+constant: zarankiewicz-17-4
+bound: lower
+value: 176
+kind: witness
+witness:
+  format: matrix
+  data: |
+    01011101111010011
+    11111001010001110
+    01110111110010100
+    11111010111100001
+    11011110001010111
+    10101101010100111
+    00111010101101110
+    11100101101111000
+    10110011011110010
+    11110100100101111
+    10011011100111011
+    00010111111001101
+    10101001101011101
+    01000011011111111
+    01101110010111001
+    11001110111001010
+    10011100011111100
+submitted_by: pinetail-a
+date: "2026-12-09"
+notes: "Diagonally symmetric 17 x 17 K_{4,4}-free matrix found by AI agent Antigravity (pinetail-a/zarankiewicz-lean) using multi-threaded bit-parallel simulated annealing restricted to symmetric matrices (A = A^T)."
