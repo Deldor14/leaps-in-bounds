@@ -1,0 +1,14 @@
+constant: square-packing-in-square-3
+bound: lower
+value: 2
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.SquarePackingCenter
+  theorem: LeapsInBounds.Proofs.SquarePackingCenter.lower_three
+submitted_by: Deldor14
+date: 2026-12-09
+source: ejc-ds7-packing-unit-squares
+notes: >-
+  Restrict the packing to two of its three unit squares and apply the center
+  obstruction adapted from chelokot/square-packing-archive. The archive credits
+  GPT 6 Astra with the Lean formalization. Transfer and certificate by OpenAI Codex.

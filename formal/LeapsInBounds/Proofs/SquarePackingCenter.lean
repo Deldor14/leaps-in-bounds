@@ -140,4 +140,10 @@ theorem lower_two : SqrtLowerBound 2 4 := by
   rw [show Real.sqrt 4 = 2 by norm_num]
   exact of_frame_lower fun _ ⟨p⟩ => Records.NearSquare.two_squares_side_ge_two p
 
+theorem lower_three : SqrtLowerBound 3 4 := by
+  intro s f h
+  let e : Fin 2 ↪ Fin 3 := Fin.castLEEmb (by decide)
+  exact lower_two s (f ∘ e)
+    ⟨h.1, fun i => h.2.1 (e i), fun i j hij => h.2.2 (e i) (e j) (e.injective.ne hij)⟩
+
 end LeapsInBounds.Proofs.SquarePackingCenter
