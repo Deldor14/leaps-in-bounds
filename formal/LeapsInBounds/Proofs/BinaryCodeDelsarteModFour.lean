@@ -235,4 +235,16 @@ public theorem upper_22_6 : UpperBound 22 6 6941 :=
       (by decide) (by decide) (by decide))
     (by decide) (by decide) (by decide)
 
+/-- The complement-cap dual gives 6355; the odd and modulo-four
+inequalities exclude 6355 and 6354, respectively. -/
+public theorem upper_25_8 : UpperBound 25 8 6353 :=
+  @upper_of_parity_with_tail 24 4 6353 5280 2097152
+    [0,1456,840,385,196,60,25,0,0,0,0,1,0,0,1,0,0,0,0,25,60,196,385,840,1456]
+    (@upper_of_parity_with_tail 24 4 6354 2640 1048576
+      [0,1456,840,385,196,60,25,0,0,0,0,1]
+      (@upperBound_of_fastDelsarteCWCert 24 4 6355
+        [2640,1456,840,385,196,60,25,0,0,0,0,1] [] 1048576 (by decide))
+      (by decide) (by decide) (by decide))
+    (by decide) (by decide) (by decide)
+
 end LeapsInBounds.Proofs.BinaryCodeDelsarteModFour
