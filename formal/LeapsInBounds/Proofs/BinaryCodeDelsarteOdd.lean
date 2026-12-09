@@ -112,4 +112,20 @@ public theorem upper_24_6 : UpperBound 24 6 24106 :=
       [560,420,252,180,90,60,20,12,0,0,0,0,1] [] 0 (by decide))
     (by decide) (by decide) (by decide) (by decide) (by decide)
 
+/-- The cardinality refinement excludes 13775. -/
+public theorem upper_23_6 : UpperBound 23 6 13774 :=
+  @upper_of_odd_rounding 22 3 13774 490
+    [0, 336, 216, 135, 75, 40, 16, 6, 0, 0, 0, 1]
+    (@upperBound_of_fastDelsarteCWCert 22 3 13775
+      [490, 336, 216, 135, 75, 40, 16, 6, 0, 0, 0, 1] [] 0 (by decide))
+    (by decide) (by decide) (by decide) (by decide) (by decide)
+
+/-- The cardinality refinement excludes 151. -/
+public theorem upper_23_10 : UpperBound 23 10 150 :=
+  @upper_of_odd_rounding 22 5 150 59
+    [0, 35, 11, 3]
+    (@upperBound_of_fastDelsarteCWCert 22 5 151
+      [59, 35, 11, 3] [] 0 (by decide))
+    (by decide) (by decide) (by decide) (by decide) (by decide)
+
 end LeapsInBounds.Proofs.BinaryCodeDelsarteOdd

@@ -148,4 +148,20 @@ public theorem upper_24_6_improved : UpperBound 24 6 24105 :=
     [0,420,252,180,90,60,20,12,0,0,0,0,2,0,0,0,0,12,20,60,90,180,252,420,0]
     BinaryCodeDelsarteOdd.upper_24_6 (by decide) (by decide) (by decide) (by decide)
 
+/-- The cardinality refinement excludes 32206. -/
+public theorem upper_28_8 : UpperBound 28 8 32205 :=
+  @upper_of_mod_four 27 4 32205 73500
+    [0, 25284, 12960, 8428, 3500, 2107, 560, 301, 0, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0, 0, 301, 560, 2107, 3500, 8428, 12960, 25284]
+    (@upperBound_of_fastDelsarteCWCert 27 4 32206
+      [36750, 25284, 12960, 8428, 3500, 2107, 560, 301, 0, 0, 0, 0, 10] [] 0 (by decide))
+    (by decide) (by decide) (by decide) (by decide)
+
+/-- The cardinality refinement excludes 170. -/
+public theorem upper_27_12 : UpperBound 27 12 169 :=
+  @upper_of_mod_four 26 6 169 162
+    [0, 41, 11, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 11, 41]
+    (@upperBound_of_fastDelsarteCWCert 26 6 170
+      [81, 41, 11, 3] [] 0 (by decide))
+    (by decide) (by decide) (by decide) (by decide)
+
 end LeapsInBounds.Proofs.BinaryCodeDelsarteModFour
