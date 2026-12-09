@@ -1,0 +1,45 @@
+module
+
+public import LeapsInBounds.Statements.SortingNetwork
+public import LeapsInBounds.Proofs.SortingNetworkSearch.Sorting.Defs
+import LeapsInBounds.Proofs.SortingNetworkSearch.Answers.lower_iff
+import LeapsInBounds.Proofs.SortingNetworkSearch.Answers.vv
+import LeapsInBounds.Proofs.SortingNetworkSearch.Size8
+
+/-!
+# Transporting lower bounds between widths
+
+Van Voorhis's one-value bound follows the largest input. The integrated
+proof of Reticuli and the equivalence proved by kardashev provide that
+inequality for this registry's definition of a sorting network.
+-/
+
+namespace LeapsInBounds.Proofs.SortingNetworkVanVoorhis
+
+open LeapsInBounds.SortingNetwork
+
+/-- A positive certified lower bound lifts by the ceiling of log₂(n+1)
+when one wire is added. -/
+public theorem step (n s : ℕ) (h : SizeLowerBound n (s+1)) :
+    SizeLowerBound (n+1) (s + _root_.Sorting.clog2 (n+1) + 1) :=
+  (_root_.Bridge.lower_iff (n+1) _).mp fun net =>
+    (_root_.Bridge.lower_iff n s).mpr h (SortingNetworkSearch.vv n s net)
+
+/-- Additional comparisons forced when moving through a sequence of widths. -/
+public def additional (n : ℕ) : ℕ → ℕ
+  | 0 => 0
+  | k+1 => additional n k + _root_.Sorting.clog2 (n+k+1)
+
+/-- Transport any positive certificate across several widths. -/
+public theorem lift_bound (n s k : ℕ) (h : SizeLowerBound n (s+1)) :
+    SizeLowerBound (n+k) (s + additional n k + 1) := by
+  induction k with
+  | zero => simpa [additional] using h
+  | succ k ih =>
+    simpa [additional,Nat.add_assoc] using step (n+k) (s+additional n k) ih
+
+/-- At width 32, start from the integrated 19-comparator bound at width 8. -/
+public theorem lower_32 : SizeLowerBound 32 131 :=
+  lift_bound 8 18 24 SortingNetworkSearch.size_8
+
+end LeapsInBounds.Proofs.SortingNetworkVanVoorhis

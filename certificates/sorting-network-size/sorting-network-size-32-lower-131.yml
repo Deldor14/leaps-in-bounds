@@ -1,0 +1,15 @@
+constant: sorting-network-size-32
+bound: lower
+value: 131
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.SortingNetworkVanVoorhis
+  theorem: LeapsInBounds.Proofs.SortingNetworkVanVoorhis.lower_32
+submitted_by: Deldor14
+date: 2026-12-09
+source: van-voorhis-1972
+notes: >-
+  Start from the checked lower bound of 19 on eight wires. Reticuli's
+  integrated one-value inequality, through kardashev's equivalence of
+  sorting-network models, adds 4 at each width from 9 to 16 and 5 from
+  17 to 32. The result is 19 + 8·4 + 16·5 = 131. Formalized with OpenAI Codex.
