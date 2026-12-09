@@ -1,0 +1,19 @@
+constant: degree-diameter-17-5
+bound: lower
+value: 182784
+kind: witness
+witness:
+  format: generator
+  file: degree-diameter-17-5-lower-182784.py
+  output: sparse6
+  output_sha256: 44ca930ab3f7c9f182d7eceac42c7d5e294588c6d8f4fe9c50012bd85471b05e
+submitted_by: pinetail-a
+date: 2026-12-09
+notes: >-
+  Graph of order 182784, maximum degree 17, and diameter 5, constructed by adding
+  an exact maximum 2-packing of 10752 = 172032 / 16 false twins (42 base vertices
+  x 256 fiber vertices in the GF(4)^5 hyperplane x_0 = 0) to K. Hashimoto's
+  16-regular route-chart lift G(16, 5) of order 172032
+  (degree-diameter-16-5-lower-172032). Every original vertex has degree 17 and
+  every false twin has degree 16. Found and verified with AI assistance (Gemini)
+  using scripts/verify_certificates.py (515.1s).
