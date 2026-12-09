@@ -1,0 +1,16 @@
+constant: disk-covering-23
+bound: lower
+value: '\frac{2149}{10000}'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.DiskCoveringPacking
+  theorem: LeapsInBounds.Proofs.DiskCoveringPacking.lower_23
+submitted_by: pinetail-a
+date: 2026-12-09
+notes: >-
+  Packing-obstruction lower bound r(23) >= 2149/10000 (= 0.2149), improving on
+  the area bound 1/sqrt(23). By the pigeonhole principle, any 24 points in
+  the closed unit disk with pairwise distances strictly greater than 2r require
+  24 distinct covering disks of radius r. Verified in Lean 4 using an
+  integer-scaled (S = 100000) 24-point packing derived from circle-in-circle-24-upper-5p651661092.yml.
+  Formalized with Google Gemini.
