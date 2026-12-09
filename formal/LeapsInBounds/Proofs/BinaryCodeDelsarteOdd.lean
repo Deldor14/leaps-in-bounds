@@ -48,7 +48,7 @@ public theorem odd_pair_sum {n : ℕ} (C : Finset (Fin n → Fin 2))
       rw [sum_comm (s := T) (t := C)]
       exact sum_congr rfl fun x _ => sum_comm
 
-private theorem odd_poly {n : ℕ} (C : Finset (Fin n → Fin 2)) (odd : C.card % 2 = 1)
+public theorem odd_polynomial_lower {n : ℕ} (C : Finset (Fin n → Fin 2)) (odd : C.card % 2 = 1)
     (p : List ℕ) :
     evalKrawPoly n p 0 ≤ ∑ x ∈ C, ∑ y ∈ C, evalKrawPoly n p (hammingDist x y) := by
   unfold evalKrawPoly
@@ -97,7 +97,7 @@ public theorem upper_of_odd_rounding {n e k a : ℕ} {p : List ℕ}
   obtain ⟨C, hsize, hC, evenDist⟩ := exists_evenDist_code_eq_card he hD
   have card : C.card = k+1 := by omega
   let P := evalKrawPoly (n+1) p
-  have lo : P 0 ≤ ∑ x ∈ C, ∑ y ∈ C, P (hammingDist x y) := odd_poly C (card ▸ odd) p
+  have lo : P 0 ≤ ∑ x ∈ C, ∑ y ∈ C, P (hammingDist x y) := odd_polynomial_lower C (card ▸ odd) p
   have hi := radial_pair_upper (a : ℤ) P C hC evenDist (by simpa only [fastEvalKrawPoly_eq, P] using away)
   rw [card] at hi
   simp only [Nat.cast_add, Nat.cast_one] at hi

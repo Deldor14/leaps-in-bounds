@@ -164,4 +164,75 @@ public theorem upper_27_12 : UpperBound 27 12 169 :=
       [81, 41, 11, 3] [] 0 (by decide))
     (by decide) (by decide) (by decide) (by decide)
 
+/-- For each center at most one codeword can be within distance strictly
+less than half the minimum distance of its binary complement. A nonnegative
+allowance on this part of each row therefore costs at most one allowance. -/
+public theorem radial_pair_upper_with_tail {n e : ℕ} (a : ℤ) (b : ℕ) (P : ℕ → ℤ)
+    (C : Finset (Fin (n+1) → Fin 2)) (hC : IsCode (2*e) C)
+    (evenDist : ∀ x ∈ C, ∀ y ∈ C, hammingDist x y % 2 = 0)
+    (away : ∀ i : Fin (n+2), 2*e ≤ i.val → i.val % 2 = 0 →
+      a + P i.val ≤ if 2*(n+1-i.val) < 2*e then (b:ℤ) else 0) :
+    (C.card : ℤ) * (C.card * a) + (∑ x ∈ C, ∑ y ∈ C, P (hammingDist x y)) ≤
+      C.card * (a + P 0 + b) := by
+  let gain (w : ℕ) : ℤ := if 2*(n+1-w) < 2*e then b else 0
+  have pos (w) : 0 ≤ gain w := by dsimp [gain]; split <;> positivity
+  have red := radial_pair_upper a (fun w => P w - gain w) C hC evenDist (by
+    intro i hi he
+    have := away i hi he
+    change a + P i.val ≤ gain i.val at this
+    linarith)
+  have row (x : Fin (n+1) → Fin 2) (_ : x ∈ C) :
+      ∑ y ∈ C, gain (hammingDist x y) ≤ b := by
+    have h := card_high_dist_le_one hC x
+    simp only [gain, ← sum_filter, sum_const, nsmul_eq_mul]
+    exact (mul_le_mul_of_nonneg_right (show (_:ℤ) ≤ 1 by exact_mod_cast h) (by positivity)).trans_eq (one_mul _)
+  have tot := sum_le_sum row
+  simp only [sum_const,nsmul_eq_mul] at tot
+  simp only [sum_sub_distrib] at red
+  have h₀ := mul_nonneg (show (0:ℤ) ≤ C.card by positivity) (pos 0)
+  linarith only [red,tot,h₀]
+
+/-- Apply the parity constraint appropriate to a candidate cardinality
+while retaining a complement-cap multiplier in the Delsarte polynomial. -/
+public theorem upper_of_parity_with_tail {n e k a b : ℕ} {p : List ℕ}
+    (prev : UpperBound (n+1) (2*e) (k+1)) (he : 1 ≤ e)
+    (cut :
+      ((k+1)%2=1 ∧ (k+1:ℤ)*(fastEvalKrawPoly (n+1) p 0 + b - (a:ℤ)*k)
+        < fastEvalKrawPoly (n+1) p 0) ∨
+      ((k+1)%4=2 ∧ ∀ w : Fin (n+2),
+        (k+1:ℤ)*(fastEvalKrawPoly (n+1) p 0 + b - (a:ℤ)*k)
+          < 2*(fastEvalKrawPoly (n+1) p 0 + fastEvalKrawPoly (n+1) p w.val)))
+    (away : ∀ i : Fin (n+2), 2*e ≤ i.val → i.val % 2 = 0 →
+      (a : ℤ) + fastEvalKrawPoly (n+1) p i.val ≤ if 2*(n+1-i.val)<2*e then (b:ℤ) else 0) :
+    UpperBound (n+1) (2*e) k := by
+  intro D hD
+  have cap := prev D hD
+  by_contra! h
+  obtain ⟨C,hcard,hC,evenDist⟩ := exists_evenDist_code_eq_card he hD
+  have card : C.card=k+1 := by omega
+  have hi := radial_pair_upper_with_tail (a:ℤ) b (evalKrawPoly (n+1) p) C hC evenDist
+    (by simpa only [fastEvalKrawPoly_eq] using away)
+  rw [card] at hi
+  simp only [Nat.cast_add,Nat.cast_one] at hi
+  simp only [fastEvalKrawPoly_eq] at cut
+  rcases cut with ⟨odd,hcut⟩ | ⟨size,hcut⟩
+  · have hlow := odd_polynomial_lower C (card ▸ odd) p
+    nlinarith only [hlow,hcut,hi]
+  · obtain ⟨w,hw⟩ := polynomial_lower C (card ▸ size) p
+    have htest := hcut w
+    nlinarith only [hw,htest,hi]
+
+private abbrev tail22 := [0,252,180,90,60,20,12,0,0,0,0,1]
+private abbrev symmetric22 := [0,252,180,90,60,20,12,0,0,0,0,2,0,0,0,0,12,20,60,90,180,252,0]
+
+/-- The only positive off-diagonal allowance is needed near the antipode.
+First exclude 6943 by odd cardinality, then 6942 modulo four. -/
+public theorem upper_22_6 : UpperBound 22 6 6941 :=
+  @upper_of_parity_with_tail 21 3 6941 840 327680 symmetric22
+    (@upper_of_parity_with_tail 21 3 6942 420 163840 tail22
+      (@upperBound_of_fastDelsarteCWCert 21 3 6943
+        [420,252,180,90,60,20,12,0,0,0,0,1] [] 163840 (by decide))
+      (by decide) (by decide) (by decide))
+    (by decide) (by decide) (by decide)
+
 end LeapsInBounds.Proofs.BinaryCodeDelsarteModFour
