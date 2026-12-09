@@ -1,0 +1,16 @@
+constant: binary-code-28-6
+bound: upper
+value: 291269
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCodeDelsarteModFour
+  theorem: LeapsInBounds.Proofs.BinaryCodeDelsarteModFour.upper_28_6
+submitted_by: Deldor14
+date: 2026-12-09
+source: agrell-vardy-zeger-2001
+notes: >-
+  OpenAI Codex found a rational Delsarte polynomial and formalized the
+  cardinality refinements in Theorem 4 of Agrell, Vardy and Zeger. The
+  initial bound is 291271. Odd Walsh sums exclude 291271, and the
+  modulo-four inequality excludes 291270 at every possible weight of
+  the coordinatewise sum of the codewords. This recovers Table I.

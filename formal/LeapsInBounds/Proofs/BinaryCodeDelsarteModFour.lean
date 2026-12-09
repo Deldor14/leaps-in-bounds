@@ -1,0 +1,143 @@
+module
+
+public import LeapsInBounds.Proofs.BinaryCodeDelsarteOdd
+import Mathlib.Tactic
+
+/-! The second part of Theorem 4 of Agrell, Vardy and Zeger. For a code
+of size two modulo four, a Walsh sum has absolute value at least two
+whenever the corresponding product of signs is positive. -/
+
+namespace LeapsInBounds.Proofs.BinaryCodeDelsarteModFour
+
+open Finset BinaryCode BinaryCodeDelsarteOdd
+
+private theorem signed_data {α : Type*} (C : Finset α) (f : α → ℤ)
+    (hf : ∀ x, f x = 1 ∨ f x = -1) :
+    ∃ k : ℕ, (∑ x ∈ C, f x) = (C.card : ℤ) - 2*k ∧ (∏ x ∈ C, f x) = (-1 : ℤ)^k := by
+  classical
+  induction C using Finset.induction_on with
+  | empty => exact ⟨0, by simp, by simp⟩
+  | @insert x C hx ih =>
+    obtain ⟨k, s, p⟩ := ih
+    rcases hf x with h | h
+    · exact ⟨k, by rw [sum_insert hx, h, s, card_insert_of_notMem hx]; push_cast; ring,
+              by rw [prod_insert hx, h, one_mul, p]⟩
+    · exact ⟨k+1, by rw [sum_insert hx, h, s, card_insert_of_notMem hx]; push_cast; ring,
+              by rw [prod_insert hx, h, p, pow_succ]; ring⟩
+
+private theorem char_square {n : ℕ} (C : Finset (Fin n → Fin 2)) (size : C.card % 4 = 2)
+    (S : Finset (Fin n)) :
+    2 * (1 + ∏ x ∈ C, walshChar S x) ≤ (∑ x ∈ C, walshChar S x)^2 := by
+  have pm (x : Fin n → Fin 2) := mul_self_eq_one_iff.mp
+      (show walshChar S x * walshChar S x = 1 by simp [walshChar_mul])
+  obtain ⟨k,h,kp⟩ := signed_data C (walshChar S) pm
+  rw [h,kp]
+  obtain ⟨i, rfl|rfl⟩ := Nat.even_or_odd' k
+  · simp only [pow_mul, neg_one_sq, one_pow, Nat.cast_mul, Nat.cast_ofNat]
+    have hn : (C.card : ℤ) - 2*(2*i) ≤ -2 ∨ 2 ≤ (C.card : ℤ) - 2*(2*i) := by omega
+    rcases hn with h | h
+    · nlinarith [mul_self_nonneg ((C.card : ℤ) - 2*(2*i) + 2)]
+    · nlinarith [mul_self_nonneg ((C.card : ℤ) - 2*(2*i) - 2)]
+  · simp [pow_succ, pow_mul]
+    exact mul_self_nonneg _
+
+private theorem column_word {n : ℕ} (C : Finset (Fin n → Fin 2)) :
+    ∃ z : Fin n → Fin 2, ∀ S : Finset (Fin n), walshChar S z = ∏ x ∈ C, walshChar S x := by
+  classical
+  let c (i : Fin n) : ℤ := ∏ x ∈ C, (if x i = 0 then (1:ℤ) else -1)
+  have hc (i) : c i * c i = 1 := by
+    simp only [c, ← prod_mul_distrib]
+    apply prod_eq_one
+    intro x _
+    split <;> norm_num
+  let z : Fin n → Fin 2 := fun i => if c i = 1 then 0 else 1
+  refine ⟨z, fun S => ?_⟩
+  unfold walshChar
+  rw [prod_comm (s := C) (t := S)]
+  apply prod_congr rfl
+  intro i _
+  rcases mul_self_eq_one_iff.mp (hc i) with h | h <;> change (if z i = 0 then (1:ℤ) else -1) = c i
+  · simp [z,h]
+  · simp [z,h]
+
+private theorem pair_at_weight {n : ℕ} (C : Finset (Fin n → Fin 2))
+    (size : C.card % 4 = 2) (z : Fin n → Fin 2)
+    (hz : ∀ S, walshChar S z = ∏ x ∈ C, walshChar S x) (t : ℕ) :
+    2 * (krawtchouk n t 0 + krawtchouk n t (hammingDist (fun _ => 0) z)) ≤
+      ∑ x ∈ C, ∑ y ∈ C, krawtchouk n t (hammingDist x y) := by
+  let zero : Fin n → Fin 2 := fun _ => 0
+  let T := (univ : Finset (Fin n)).powersetCard t
+  have wz (S : Finset (Fin n)) : walshChar S zero = 1 := by simp [walshChar,zero]
+  have h₀ := sum_walshChar_mul_eq_krawtchouk t zero zero
+  have h₁ := sum_walshChar_mul_eq_krawtchouk t zero z
+  simp only [wz, one_mul, hammingDist_self] at h₀ h₁
+  change 2 * (krawtchouk n t 0 + krawtchouk n t (hammingDist zero z)) ≤ _
+  rw [← h₀, ← h₁, ← sum_add_distrib, mul_sum]
+  simp_rw [← sum_walshChar_mul_eq_krawtchouk]
+  calc
+    _ ≤ ∑ S ∈ T, (∑ x ∈ C, walshChar S x)^2 :=
+      sum_le_sum fun S _ => by rw [hz]; exact char_square C size S
+    _ = ∑ S ∈ T, ∑ x ∈ C, ∑ y ∈ C, walshChar S x * walshChar S y := by
+      simp only [pow_two, sum_mul]
+      simp only [mul_sum]
+    _ = _ := by
+      rw [sum_comm (s := T) (t := C)]
+      exact sum_congr rfl fun x _ => sum_comm
+
+/-- For cardinality two modulo four, the degree inequalities all use the
+same shell: the weight of the coordinatewise sum of the codewords. -/
+public theorem polynomial_lower {n : ℕ} (C : Finset (Fin n → Fin 2))
+    (size : C.card % 4 = 2) (p : List ℕ) :
+    ∃ w : Fin (n+1), 2 * (evalKrawPoly n p 0 + evalKrawPoly n p w.val) ≤
+      ∑ x ∈ C, ∑ y ∈ C, evalKrawPoly n p (hammingDist x y) := by
+  obtain ⟨z,hz⟩ := column_word C
+  let w := hammingDist (fun _ => 0) z
+  have hw := hammingDist_le_card_fintype (x := fun _ => 0) (y := z)
+  simp only [Fintype.card_fin] at hw
+  refine ⟨⟨w, by dsimp [w]; omega⟩, ?_⟩
+  unfold evalKrawPoly
+  rw [← sum_add_distrib, mul_sum]
+  calc
+    _ ≤ ∑ t ∈ range p.length, (p.getD t 0 : ℤ) * (∑ x ∈ C, ∑ y ∈ C, krawtchouk n t (hammingDist x y)) := by
+      apply sum_le_sum
+      intro t _
+      have ht := mul_le_mul_of_nonneg_left (pair_at_weight C size z hz t) (show (0:ℤ) ≤ p.getD t 0 by positivity)
+      dsimp [w]
+      linarith only [ht]
+    _ = _ := by
+      simp only [mul_sum]
+      rw [sum_comm (s := range p.length) (t := C)]
+      exact sum_congr rfl fun x _ => sum_comm
+
+public theorem upper_of_mod_four {n e k a : ℕ} {p : List ℕ}
+    (prev : UpperBound (n+1) (2*e) (k+1)) (he : 1 ≤ e) (hmod : (k+1)%4=2)
+    (test : ∀ w : Fin (n+2), (k+1:ℤ) * (fastEvalKrawPoly (n+1) p 0 - (a:ℤ)*k)
+       < 2*(fastEvalKrawPoly (n+1) p 0 + fastEvalKrawPoly (n+1) p w.val))
+    (away : ∀ i : Fin (n+2), 2*e ≤ i.val → i.val % 2 = 0 →
+      (a : ℤ) + fastEvalKrawPoly (n+1) p i.val ≤ 0) :
+    UpperBound (n+1) (2*e) k := by
+  intro D hD
+  have cap := prev D hD
+  by_contra! h
+  obtain ⟨C,hcard,hC,evenDist⟩ := exists_evenDist_code_eq_card he hD
+  have card : C.card=k+1 := by omega
+  obtain ⟨w,hw⟩ := polynomial_lower C (card ▸ hmod) p
+  have hi := radial_pair_upper (a : ℤ) (evalKrawPoly (n+1) p) C hC evenDist
+    (by simpa only [fastEvalKrawPoly_eq] using away)
+  have htest := test w
+  simp only [fastEvalKrawPoly_eq] at htest
+  rw [card] at hi
+  simp only [Nat.cast_add, Nat.cast_one] at hi
+  nlinarith only [hw,hi,htest]
+
+private abbrev tail28 := [0,840,560,420,252,180,90,60,20,12,0,0,0,0,1]
+
+public theorem upper_28_6 : UpperBound 28 6 291269 :=
+  @upper_of_mod_four 27 3 291269 1080 tail28
+    (@upper_of_odd_rounding 27 3 291270 1080 tail28
+      (@upperBound_of_fastDelsarteCWCert 27 3 291271
+        [1080,840,560,420,252,180,90,60,20,12,0,0,0,0,1] [] 0 (by decide))
+      (by decide) (by decide) (by decide) (by decide) (by decide))
+    (by decide) (by decide) (by decide) (by decide)
+
+end LeapsInBounds.Proofs.BinaryCodeDelsarteModFour

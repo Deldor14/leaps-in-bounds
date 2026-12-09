@@ -61,6 +61,27 @@ private theorem odd_poly {n : ℕ} (C : Finset (Fin n → Fin 2)) (odd : C.card 
       rw [sum_comm (s := range p.length) (t := C)]
       exact sum_congr rfl fun x _ => sum_comm
 
+/-- Sum the pointwise upper bound on the off-diagonal entries of a radial
+polynomial over an even-distance code. -/
+public theorem radial_pair_upper {n e : ℕ} (a : ℤ) (P : ℕ → ℤ)
+    (C : Finset (Fin (n+1) → Fin 2)) (hC : IsCode (2*e) C)
+    (evenDist : ∀ x ∈ C, ∀ y ∈ C, hammingDist x y % 2 = 0)
+    (away : ∀ i : Fin (n+2), 2*e ≤ i.val → i.val % 2 = 0 → a + P i.val ≤ 0) :
+    (C.card : ℤ) * (C.card * a) + (∑ x ∈ C, ∑ y ∈ C, P (hammingDist x y)) ≤
+      C.card * (a + P 0) := by
+  have row (x) (hx : x ∈ C) :
+      (∑ y ∈ C, ((a : ℤ) + P (hammingDist x y))) ≤ a + P 0 := by
+    rw [← sum_erase_add _ _ hx, hammingDist_self]
+    apply add_le_of_nonpos_left
+    apply sum_nonpos
+    intro y hy
+    obtain ⟨hne, hy⟩ := mem_erase.mp hy
+    have le := hammingDist_le_card_fintype (x := x) (y := y)
+    simp only [Fintype.card_fin] at le
+    exact
+      away ⟨hammingDist x y, by omega⟩ (hC x hx y hy hne.symm) (evenDist x hx y hy)
+  simpa only [sum_add_distrib, sum_const, nsmul_eq_mul, mul_add] using sum_le_sum row
+
 /-- Remove the last odd cardinality from a pure Delsarte polynomial bound.
 The constant coefficient is split off from the remaining polynomial. -/
 public theorem upper_of_odd_rounding {n e k a : ℕ} {p : List ℕ}
@@ -77,19 +98,7 @@ public theorem upper_of_odd_rounding {n e k a : ℕ} {p : List ℕ}
   have card : C.card = k+1 := by omega
   let P := evalKrawPoly (n+1) p
   have lo : P 0 ≤ ∑ x ∈ C, ∑ y ∈ C, P (hammingDist x y) := odd_poly C (card ▸ odd) p
-  have row (x) (hx : x ∈ C) :
-      (∑ y ∈ C, ((a : ℤ) + P (hammingDist x y))) ≤ a + P 0 := by
-    rw [← sum_erase_add _ _ hx, hammingDist_self]
-    apply add_le_of_nonpos_left
-    apply sum_nonpos
-    intro y hy
-    obtain ⟨hne, hy⟩ := mem_erase.mp hy
-    have le := hammingDist_le_card_fintype (x := x) (y := y)
-    simp only [Fintype.card_fin] at le
-    simpa only [fastEvalKrawPoly_eq, P] using
-      away ⟨hammingDist x y, by omega⟩ (hC x hx y hy hne.symm) (evenDist x hx y hy)
-  have hi := sum_le_sum row
-  simp only [sum_add_distrib, sum_const, nsmul_eq_mul] at hi
+  have hi := radial_pair_upper (a : ℤ) P C hC evenDist (by simpa only [fastEvalKrawPoly_eq, P] using away)
   rw [card] at hi
   simp only [Nat.cast_add, Nat.cast_one] at hi
   rw [fastEvalKrawPoly_eq] at diag
