@@ -1,0 +1,16 @@
+constant: minimal-superpermutation-4
+bound: lower
+value: 33
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.SuperpermutationFour
+  theorem: LeapsInBounds.Proofs.SuperpermutationFour.lower_four
+submitted_by: Deldor14
+date: 2026-12-09
+source: anonymous-2011
+notes: >-
+  Extends the rotation lower bound in SuperpermutationRotations. In a word
+  of length 32, choosing one occurrence per permutation forces six groups
+  of four consecutive starts. Between groups, the four letters abcd become
+  bcad, so three transitions repeat the first permutation. This certifies the
+  known optimum of 33 with a local overlap argument. Formalized with OpenAI Codex.
