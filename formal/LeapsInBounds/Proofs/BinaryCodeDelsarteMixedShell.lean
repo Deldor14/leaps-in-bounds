@@ -1,6 +1,6 @@
 module
 
-public import LeapsInBounds.Proofs.BinaryCodeDelsarteOdd
+public import LeapsInBounds.Proofs.BinaryCodeDelsarteModFour
 import Mathlib.Tactic
 
 /-! A local compatibility inequality for two distance shells of a binary code.
@@ -42,6 +42,44 @@ public theorem mixed_shell_le {m d u v b : ℕ} {C : Finset (Fin m → Fin 2)}
     simpa [empty] using Nat.mul_le_mul_left b one
   · simpa [not_nonempty_iff_eq_empty.mp hv] using cap
 
+/-- Sum a Delsarte polynomial with a local allowance for two incompatible
+distance shells over all ordered pairs in an even-distance code. -/
+public theorem mixed_polynomial_upper {n e a b cap u v : ℕ} (p : List ℕ)
+    (C : Finset (Fin (n+1) → Fin 2)) (hC : IsCode (2*e) C)
+    (evenC : ∀ x ∈ C, ∀ y ∈ C, hammingDist x y % 2 = 0)
+    (huv : u ≠ v)
+    (mixed : (n+1-u) + (n+1-v) < 2*e) (single : 2*(n+1-v) < 2*e)
+    (shell : cwRJ (n+1) (2*e) u ≤ cap)
+    (away : ∀ i : Fin (n+2), 2*e ≤ i.val → i.val % 2 = 0 →
+      (a : ℤ) + fastEvalKrawPoly (n+1) p i.val ≤
+        (if i.val = u then (b:ℤ) else 0) + (if i.val = v then (cap:ℤ)*b else 0))
+    (hu : 0 < u) (hv : 0 < v)
+    : (C.card:ℤ)*(C.card*(a:ℤ)) + (∑ x ∈ C, ∑ y ∈ C,
+        fastEvalKrawPoly (n+1) p (hammingDist x y)) ≤
+      C.card*((a:ℤ) + fastEvalKrawPoly (n+1) p 0 + cap*b) := by
+  classical
+  let P := fastEvalKrawPoly (n+1) p
+  let gain (w : ℕ) : ℤ := (if w = u then (b:ℤ) else 0) + (if w = v then (cap:ℤ)*b else 0)
+  have row (x : Fin (n+1) → Fin 2) : ∑ y ∈ C, gain (hammingDist x y) ≤ (cap:ℤ)*b := by
+    have counts := mixed_shell_le hC x huv mixed single ((card_shell_le_cwRJ hC x u).trans shell)
+    have lifted : ((C.filter (fun y => hammingDist x y = u)).card : ℤ) +
+        cap * ((C.filter (fun y => hammingDist x y = v)).card : ℤ) ≤ cap := by exact_mod_cast counts
+    simp only [gain, sum_add_distrib, ← sum_filter, sum_const, nsmul_eq_mul]
+    linarith only [mul_le_mul_of_nonneg_right lifted (show 0 ≤ (b:ℤ) by positivity)]
+  have total := sum_le_sum (s := C) (fun x _ => row x)
+  have upper := radial_pair_upper (n := n) (e := e) a (fun w => P w - gain w) C hC evenC
+    (by
+      intro i hi heven
+      have h := away i hi heven
+      change (a:ℤ) + P i.val ≤ gain i.val at h
+      linarith only [h])
+  have noGain : gain 0 = 0 := by simp [gain, Nat.ne_of_lt hu, Nat.ne_of_lt hv]
+  simp only [sum_sub_distrib, noGain, sub_zero] at upper
+  simp only [sum_const, nsmul_eq_mul] at total
+  change (C.card:ℤ)*(C.card*(a:ℤ)) + (∑ x ∈ C, ∑ y ∈ C, P (hammingDist x y)) ≤
+      C.card*((a:ℤ) + P 0 + cap*b)
+  linarith only [upper,total]
+
 /-- A Delsarte polynomial may exceed zero in two incompatible shells.
 The per-center allowance is the same when the first shell fills to its cap
 or when the second contains one word. An odd subcode of size `k+1` then
@@ -64,29 +102,36 @@ public theorem upper_of_mixed_shell {n e k a b cap u v : ℕ} (p : List ℕ)
   obtain ⟨C,hsub,card⟩ := exists_subset_card_eq (show k+1 ≤ E.card by omega)
   have hC : IsCode (2*e) C := fun x hx y hy => hE x (hsub hx) y (hsub hy)
   have evenC := fun x (hx : x ∈ C) y (hy : y ∈ C) => evenE x (hsub hx) y (hsub hy)
-  let P := fastEvalKrawPoly (n+1) p
-  let gain (w : ℕ) : ℤ := (if w = u then (b:ℤ) else 0) + (if w = v then (cap:ℤ)*b else 0)
-  have row (x : Fin (n+1) → Fin 2) : ∑ y ∈ C, gain (hammingDist x y) ≤ (cap:ℤ)*b := by
-    have counts := mixed_shell_le hC x huv mixed single ((card_shell_le_cwRJ hC x u).trans shell)
-    have lifted : ((C.filter (fun y => hammingDist x y = u)).card : ℤ) +
-        cap * ((C.filter (fun y => hammingDist x y = v)).card : ℤ) ≤ cap := by exact_mod_cast counts
-    simp only [gain, sum_add_distrib, ← sum_filter, sum_const, nsmul_eq_mul]
-    linarith only [mul_le_mul_of_nonneg_right lifted (show 0 ≤ (b:ℤ) by positivity)]
-  have total := sum_le_sum (s := C) (fun x _ => row x)
-  have upper := radial_pair_upper (n := n) (e := e) a (fun w => P w - gain w) C hC evenC
-    (by
-      intro i hi heven
-      have h := away i hi heven
-      change (a:ℤ) + P i.val ≤ gain i.val at h
-      linarith only [h])
+  have upper := mixed_polynomial_upper p C hC evenC huv mixed single shell away hu hv
   have lower := odd_polynomial_lower C (card ▸ odd) p
   simp_rw [← fastEvalKrawPoly_eq] at lower
-  change P 0 ≤ ∑ x ∈ C, ∑ y ∈ C, P (hammingDist x y) at lower
-  have noGain : gain 0 = 0 := by simp [gain, Nat.ne_of_lt hu, Nat.ne_of_lt hv]
-  simp only [sum_sub_distrib, card, Nat.cast_add, Nat.cast_one, noGain, sub_zero] at upper
-  simp only [sum_const, nsmul_eq_mul, card, Nat.cast_add, Nat.cast_one] at total
-  change ((k:ℤ)+1)*((a:ℤ) + P 0 + cap*b) < ((k:ℤ)+1)*(((k:ℤ)+1)*a) + P 0 at cut
-  linarith only [upper,total,lower,cut]
+  simp only [card, Nat.cast_add, Nat.cast_one] at upper
+  linarith only [upper,lower,cut]
+
+/-- Use the common Walsh weight for a subcode of size two modulo four. -/
+public theorem upper_of_mixed_shell_mod_four {n e k a b cap u v : ℕ} (p : List ℕ)
+    (he : 1 ≤ e) (size : (k+1) % 4 = 2) (huv : u ≠ v)
+    (mixed : (n+1-u) + (n+1-v) < 2*e) (single : 2*(n+1-v) < 2*e)
+    (shell : cwRJ (n+1) (2*e) u ≤ cap)
+    (away : ∀ i : Fin (n+2), 2*e ≤ i.val → i.val % 2 = 0 →
+      (a : ℤ) + fastEvalKrawPoly (n+1) p i.val ≤
+        (if i.val = u then (b:ℤ) else 0) + (if i.val = v then (cap:ℤ)*b else 0))
+    (hu : 0 < u) (hv : 0 < v)
+    (cut : ∀ w : Fin (n+2), ((k:ℤ)+1)*((a:ℤ) + fastEvalKrawPoly (n+1) p 0 + cap*b) <
+      ((k:ℤ)+1)*(((k:ℤ)+1)*a) + 2*(fastEvalKrawPoly (n+1) p 0 + fastEvalKrawPoly (n+1) p w.val)) :
+    UpperBound (n+1) (2*e) k := by
+  classical
+  intro D hD
+  by_contra! h
+  obtain ⟨E,hsize,hE,evenE⟩ := exists_evenDist_code_eq_card he hD
+  obtain ⟨C,hsub,card⟩ := exists_subset_card_eq (show k+1 ≤ E.card by omega)
+  have hC : IsCode (2*e) C := fun x hx y hy => hE x (hsub hx) y (hsub hy)
+  have evenC := fun x (hx : x ∈ C) y (hy : y ∈ C) => evenE x (hsub hx) y (hsub hy)
+  have upper := mixed_polynomial_upper p C hC evenC huv mixed single shell away hu hv
+  obtain ⟨w,lower⟩ := BinaryCodeDelsarteModFour.polynomial_lower C (card ▸ size) p
+  simp_rw [← fastEvalKrawPoly_eq] at lower
+  simp only [card, Nat.cast_add, Nat.cast_one] at upper
+  linarith only [upper,lower,cut w]
 
 /-- The weighted allowance for the distance-14 and distance-16 shells
 closes the gap between the ordinary Delsarte bound and the tabulated 340. -/
@@ -107,6 +152,14 @@ possible distance-18 neighbors. The resulting bound is the one in Best et al. -/
 public theorem upper_21_6 : UpperBound 21 6 4096 := by
   apply upper_of_mixed_shell (n := 20) (e := 3) (a := 35) (b := 4096) (cap := 7)
     (u := 18) (v := 20) [0,15,15,5,5,1,1]
+  all_goals first | (rw [← fastCW28_eq]; decide) | decide
+
+/-- The distance-24 and distance-26 shells are incompatible. Symmetrizing the
+polynomial across degrees t and 27-t lets the modulo-four bound rule out
+157,286 words, certifying the bound of Mounits, Etzion and Litsyn (2002). -/
+public theorem upper_27_6 : UpperBound 27 6 157285 := by
+  apply upper_of_mixed_shell_mod_four (n := 26) (e := 3) (a := 9720) (b := 28311552) (cap := 9)
+    (u := 24) (v := 26) [0,2520,2520,1134,1134,405,405,90,90,0,0,0,0,9,9,0,0,0,0,90,90,405,405,1134,1134,2520,2520,0]
   all_goals first | (rw [← fastCW28_eq]; decide) | decide
 
 end LeapsInBounds.Proofs.BinaryCodeDelsarteMixedShell
