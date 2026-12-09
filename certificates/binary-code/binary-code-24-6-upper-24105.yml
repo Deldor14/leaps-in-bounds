@@ -1,0 +1,16 @@
+constant: binary-code-24-6
+bound: upper
+value: 24105
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCodeDelsarteModFour
+  theorem: LeapsInBounds.Proofs.BinaryCodeDelsarteModFour.upper_24_6_improved
+submitted_by: Deldor14
+date: 2026-12-09
+notes: >-
+  OpenAI Codex symmetrized the nonconstant Krawtchouk coefficients in
+  degrees t and 24-t and used the modulo-four constraint of Agrell,
+  Vardy and Zeger, Theorem 4. The preliminary odd-size argument gives
+  24106. The symmetrized dual excludes that cardinality at every possible
+  weight of the coordinatewise sum of the codewords. The minimum positive
+  margin in the scaled integer inequality is 463872.

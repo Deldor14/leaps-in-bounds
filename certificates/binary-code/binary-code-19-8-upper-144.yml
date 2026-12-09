@@ -1,0 +1,14 @@
+constant: binary-code-19-8
+bound: upper
+value: 144
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCodeDelsarteTable
+  theorem: LeapsInBounds.Proofs.BinaryCodeDelsarteTable.upper_19_8
+submitted_by: Deldor14
+date: 2026-12-09
+source: best-et-al-1976
+notes: >-
+  OpenAI Codex used rational Krawtchouk multipliers and the existing
+  checked upper bound of 145 to test 145 words.
+  Odd Walsh sums exclude that cardinality. This recovers the published upper bound of 144.
