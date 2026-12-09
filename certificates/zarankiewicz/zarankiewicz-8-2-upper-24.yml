@@ -1,0 +1,16 @@
+constant: zarankiewicz-8-2
+bound: upper
+value: 24
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.ZarankiewiczEight
+  theorem: LeapsInBounds.Proofs.ZarankiewiczEight.upper
+submitted_by:
+  github: Deldor14
+date: 2026-12-09
+source: guy-1967
+notes: >-
+  Count column pairs after deleting one column to show that 25 ones would
+  force every column to contain at least three. Four columns in a single row
+  then require eight further incidences across just seven other rows.
+  Formalized with OpenAI Codex.
