@@ -1,0 +1,14 @@
+constant: binary-nonoverlapping-code-8
+bound: upper
+value: 8
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.NonOverlappingEight
+  theorem: LeapsInBounds.Proofs.NonOverlappingEight.upper
+submitted_by: Deldor14
+date: 2026-12-09
+source: chee-kiah-purkayastha-wang-2012
+notes: >-
+  Formalized with OpenAI Codex. A eight-coloring of the compatibility graph
+  covers every word with no self-overlap. Within each color any two distinct
+  words overlap in at least one direction. Lean checks the finite table.
