@@ -16,4 +16,7 @@ theorem lower_fortysix : SqrtLowerBound 46 49 := by
   rw [show Real.sqrt 49 = 7 by norm_num]
   exact SquarePackingCenter.of_frame_lower Records.Square46.s46_ge_seven
 
+theorem lower_fortyseven : SqrtLowerBound 47 49 :=
+  SquarePackingCenter.lower_of_le_count (by decide : 46 ≤ 47) lower_fortysix
+
 end LeapsInBounds.Proofs.SquarePackingFortySix

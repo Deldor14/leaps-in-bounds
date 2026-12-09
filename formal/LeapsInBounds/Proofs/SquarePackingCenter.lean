@@ -140,10 +140,16 @@ theorem lower_two : SqrtLowerBound 2 4 := by
   rw [show Real.sqrt 4 = 2 by norm_num]
   exact of_frame_lower fun _ ⟨p⟩ => Records.NearSquare.two_squares_side_ge_two p
 
-theorem lower_three : SqrtLowerBound 3 4 := by
+/-- Discarding squares preserves a packing and hence transfers lower bounds
+to every larger square count. -/
+theorem lower_of_le_count {n m k : ℕ} (hnm : n ≤ m) (lower : SqrtLowerBound n k) :
+    SqrtLowerBound m k := by
   intro s f h
-  let e : Fin 2 ↪ Fin 3 := Fin.castLEEmb (by decide)
-  exact lower_two s (f ∘ e)
+  let e := Fin.castLEEmb hnm
+  exact lower s (f ∘ e)
     ⟨h.1, fun i => h.2.1 (e i), fun i j hij => h.2.2 (e i) (e j) (e.injective.ne hij)⟩
+
+theorem lower_three : SqrtLowerBound 3 4 := by
+  exact lower_of_le_count (by decide : 2 ≤ 3) lower_two
 
 end LeapsInBounds.Proofs.SquarePackingCenter
