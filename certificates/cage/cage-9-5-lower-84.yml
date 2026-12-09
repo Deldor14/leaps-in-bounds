@@ -1,0 +1,14 @@
+constant: cage-9-5
+bound: lower
+value: 84
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CageMooreDiameter
+  theorem: LeapsInBounds.Proofs.CageMooreDiameter.lower_9_5
+submitted_by: Deldor14
+date: 2026-12-09
+source: brown-1967
+notes: >-
+  At the Moore order, counting the radius-two ball forces diameter at
+  most two. The certified degree-diameter upper bound excludes this order.
+  Regular graphs of odd degree have even order. Formalized with OpenAI Codex.

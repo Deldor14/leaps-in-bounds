@@ -1,0 +1,16 @@
+constant: cage-4-5
+bound: lower
+value: 19
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CageRobertson
+  theorem: LeapsInBounds.Proofs.CageRobertson.lower
+submitted_by: Deldor14
+date: 2026-12-09
+source: robertson-1964
+notes: >-
+  Formalizes Robertson's pentagon obstruction for orders 17 and 18.
+  The radius-two ball contains 17 vertices, so the missing pairs are
+  empty or a matching. The fifth adjacency trace would be 612 or 576;
+  a trace identity in characteristic five excludes both counts.
+  Formalized with OpenAI Codex.
