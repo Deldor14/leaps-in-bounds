@@ -205,4 +205,9 @@ public theorem upper_26_10 : UpperBound 26 10 989 := by
       omega
     simpa [empty] using bound 26 (Or.inr rfl)
 
+/-- Partitioning a length-18 code on one coordinate gives two length-17
+codes of size at most 37. This gives the bound tabulated by Best et al. -/
+public theorem upper_18_8 : UpperBound 18 8 74 :=
+  BinaryCodeShortening.upper_of_shortening upper_17_8
+
 end LeapsInBounds.Proofs.BinaryCodeConstantWeightPlotkin
