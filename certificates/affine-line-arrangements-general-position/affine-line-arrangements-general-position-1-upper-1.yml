@@ -1,0 +1,14 @@
+constant: affine-line-arrangements-general-position-1
+bound: upper
+value: 1
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.LineArrangementRestriction
+  theorem: LeapsInBounds.Proofs.LineArrangementRestriction.general_one
+submitted_by: Deldor14
+date: 2026-12-09
+notes: >-
+  The one-line entry in the general-position counts attributed to R. Klee
+  (1938). Apply the unrestricted one-line certificate: any upper bound on
+  the number of types carries over to a subclass of arrangements.
+  Formalized with OpenAI Codex.
