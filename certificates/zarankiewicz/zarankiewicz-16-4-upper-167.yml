@@ -1,0 +1,10 @@
+constant: zarankiewicz-16-4
+bound: upper
+value: 167
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.ZarankiewiczUpperDGH
+  theorem: LeapsInBounds.Proofs.ZarankiewiczUpperDGH.upper_16_4_167
+submitted_by: pinetail-a
+date: 2026-12-09
+notes: "Recursive asymmetric K_{s,t}-free neighborhood-load double counting (summing c*(c-1) <= Z(m-1, r, s-1, t) across rows and columns) combined with Roman/DGH bounds, row/column deletion, and exact integer Farkas LP certification (matches 167 in the literature). Pure-kernel Lean 4 formalization (no native_decide), built with AI agent Antigravity."

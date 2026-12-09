@@ -1,0 +1,14 @@
+constant: binary-code-22-10
+bound: upper
+value: 89
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCodeConstantWeightPlotkin
+  theorem: LeapsInBounds.Proofs.BinaryCodeConstantWeightPlotkin.upper_22_10
+submitted_by: Deldor14
+date: 2026-12-09
+notes: >-
+  A distance-18 word restricts the distance-16 shell to four neighbors.
+  Distances 20 and 22 share a single place. An integer Delsarte polynomial
+  and the modulo-four Walsh inequality exclude 90 words. The literature
+  records stronger upper bounds, including 84.

@@ -1,0 +1,15 @@
+constant: binary-code-25-8
+bound: upper
+value: 5557
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCodeRestrictedShell
+  theorem: LeapsInBounds.Proofs.BinaryCodeRestrictedShell.upper_25_8
+submitted_by: Deldor14
+date: 2026-12-09
+source: mounits-etzion-litsyn-2001
+notes: >-
+  A distance-22 neighbor confines the distance-20 shell to 22 coordinates,
+  reducing its constant-weight cap from 30 to 22. With the distance-24
+  shell and the common Walsh weight, this rules out 5,558 words and
+  certifies the historical 2001 bound.

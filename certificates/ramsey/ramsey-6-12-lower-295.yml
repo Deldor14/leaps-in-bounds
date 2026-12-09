@@ -1,0 +1,19 @@
+constant: ramsey-6-12
+bound: lower
+value: 295
+kind: witness
+witness:
+  format: graph6
+  file: ramsey-6-12-lower-295.g6
+submitted_by: AlexxRussell
+date: 2026-12-09
+notes: >-
+  A non-circulant graph on 294 vertices (16,067 edges, degrees 105 to 113; 27,004 non-edges, complement degrees 180 to
+  188) with no 6-clique and no independent set of size 12, improving E. Kuznetsov's 2016 bound R(6,12) >= 294 (DS1
+  revision 18, Table Ia). Found on 9 December 2026 (UTC) via heuristic local search starting from previously known
+  lower-bound constructions. Research direction, target selection, and verification standards were led by Alexander
+  Russell, with implementation, computational search, and verification assisted by AI agents (Google Gemini, OpenAI
+  Codex, and Anthropic Claude). Independently verified with zero symmetry assumptions (FULL_EXACT) by two separately
+  written checkers (C++20 Tomita/BBMC branch and bound on the .g6 file, 104,573 and 19,276,722 nodes; pure C99 bitset
+  backtracking on the matching adjacency matrix, 330,819 and 163,864,367 nodes), plus tightness controls confirming
+  concrete 5-clique and independent 11-set witnesses. Data and checkers: github.com/AlexxRussell/ramsey-lower-bounds.

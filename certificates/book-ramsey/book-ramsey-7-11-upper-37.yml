@@ -3,31 +3,21 @@ bound: upper
 value: 37
 kind: lean
 lean:
-  url: https://github.com/iFrav/leaps-in-bounds/blob/f637adf7dd77c6656f06e1a55fb3b50feaf243e3/formal/LeapsInBounds/Proofs/BookRamsey711/Main.lean
-  theorem: LeapsInBounds.Proofs.BookRamsey711.upper_7_11
-attestation:
-  by: Ruslan Varfolomeev (FravLab)
-  checker: https://github.com/iFrav/leaps-in-bounds/blob/f637adf7dd77c6656f06e1a55fb3b50feaf243e3/formal/LeapsInBounds/Proofs/BookRamsey711/Main.lean
-  command: >-
-    cd formal && lake build --wfail LeapsInBounds.Proofs.BookRamsey711.Main, then
-    #print axioms LeapsInBounds.Proofs.BookRamsey711.upper_7_11
-  notes: >-
-    The proof is in the fork of this repository at the commit above (tag book-ramsey-7-11-v1.0),
-    based on 65e1eac, adding only files under formal/LeapsInBounds/Proofs/BookRamsey711/.
-    It builds with lake build --wfail in about 11 minutes; the axioms are propext,
-    Classical.choice and Quot.sound; there is no sorry and no native_decide. The theorem's type is
-    LeapsInBounds.BookRamsey.UpperBound 7 11 37 from the trusted statement file. The proof
-    modules take about 1.9 MB, over the 500 kB limit, hence the attestation.
+  module: LeapsInBounds.Proofs.BookRamsey711P.Main
+  theorem: LeapsInBounds.Proofs.BookRamsey711P.upper
 submitted_by:
   github: iFrav
   name: Ruslan Varfolomeev
 date: 2026-12-07
 notes: >-
-  Found and formalised by AI agents (Claude Opus 5.5, high effort, in Claude Code) in FravLab, a
-  multi-agent research workflow directed by Ruslan Varfolomeev. A degree budget from Goodman's
-  identity leaves 272 degree histograms on 37 vertices. 268 are excluded by a counting linear
-  system over vertex states, pair types and ordered triples (the method of PR 334 by tre1d), with
-  exact Farkas certificates or branch trees checked by decide +kernel and a checker proved sound
-  in Lean; 2 by the same model refined by row deficit; and 2 by spectral arguments (18^37 as
-  srg(37,18,6,11), following Kalfus and Lidicky, arXiv:2606.05629; 16^1 17^36 by a quadratic
-  trace test in the style of PR 334). Improves Rousseau and Sheehan (1978), 38.
+  Found and formalised with AI agents (Claude Opus 5.5 and Claude Fable 5.2 in Claude Code),
+  directed by Ruslan Varfolomeev. A degree budget from Goodman's identity leaves 272 degree
+  histograms on 37 vertices. 268 are excluded by a counting linear system over vertex states,
+  pair types and ordered triples (the method of PR 334 by tre1d), with integer Farkas
+  certificates or branch trees checked by decide +kernel through the checker of PR 350, which
+  is proved sound in Lean; 235 of them by 19 certificates whose multipliers are integer
+  polynomials in the class sizes, and 2 by the same model refined by row deficit. The other 2
+  are excluded by spectral arguments (18^37 as srg(37,18,6,11), following Kalfus and Lidicky,
+  arXiv:2606.05629; 16^1 17^36 by a quadratic trace test in the style of PR 334). Improves
+  Rousseau and Sheehan (1978), 38. This proof in the repository replaces the attested proof of
+  PR 339 (fork tag book-ramsey-7-11-v1.0).

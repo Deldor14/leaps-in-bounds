@@ -1,0 +1,14 @@
+constant: binary-code-20-6
+bound: upper
+value: 2372
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCodeDelsarteTable
+  theorem: LeapsInBounds.Proofs.BinaryCodeDelsarteTable.upper_20_6
+submitted_by: Deldor14
+date: 2026-12-09
+source: best-et-al-1976
+notes: >-
+  OpenAI Codex used rational Krawtchouk multipliers and the existing
+  checked upper bound of 2373 to test 2373 words.
+  Odd Walsh sums exclude that cardinality. This recovers the published upper bound of 2372.

@@ -1,0 +1,13 @@
+constant: binary-code-26-12
+bound: upper
+value: 109
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCodeConstantWeightPlotkin
+  theorem: LeapsInBounds.Proofs.BinaryCodeConstantWeightPlotkin.upper_26_12
+submitted_by: Deldor14
+date: 2026-12-09
+notes: >-
+  The column counts of a length-26 constant-weight code bound the size
+  of each distance-18 shell by thirteen. The modulo-four Walsh bound
+  then excludes a 110-word subcode. The registry lists 96 in the literature.

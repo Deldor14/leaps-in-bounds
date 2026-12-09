@@ -1,0 +1,15 @@
+constant: affine-line-arrangements-general-position-3
+bound: upper
+value: 1
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.AffineLineTriangle
+  theorem: LeapsInBounds.Proofs.AffineLineTriangle.upper
+submitted_by: Deldor14
+date: 2026-12-09
+notes: >-
+  The three-line case of the counts attributed in the registry to R. Klee
+  (1938). Normalize each affine equation by its value at the opposite
+  vertex. The resulting barycentric coordinates range over precisely the
+  real triples with sum one, so their signs describe all covectors up to
+  reversing individual sides. Formalized with OpenAI Codex.
