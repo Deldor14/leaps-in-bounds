@@ -1,0 +1,15 @@
+constant: sorting-network-size-32
+bound: lower
+value: 118
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.SortingNetworkInformation
+  theorem: LeapsInBounds.Proofs.SortingNetworkInformation.lower_32
+submitted_by: Deldor14
+date: 2026-12-09
+source: trivial
+notes: >-
+  Formalizes the information-theoretic comparison bound. Running a sorting
+  network backwards from the sorted order gives at most two predecessors
+  per comparator. All n! input permutations occur, so n! ≤ 2^size.
+  In particular 32! exceeds 2^117. Formalized with OpenAI Codex.
