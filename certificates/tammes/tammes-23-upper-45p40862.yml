@@ -1,0 +1,13 @@
+constant: tammes-23
+bound: upper
+value: '45.40862'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.TammesDelsarteBounds
+  theorem: LeapsInBounds.Proofs.TammesDelsarteBounds.tammes_23_upper
+submitted_by: pinetail-a
+date: 2026-12-10
+notes: >-
+  Formalized with Google Gemini. Delsarte linear programming upper bound using an
+  explicit rational Legendre (d=3 Gegenbauer) polynomial certificate on [-1, t_0]
+  with nonnegativity certified via Bernstein expansion.
