@@ -1,0 +1,17 @@
+constant: cage-5-5
+bound: lower
+value: 30
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CageWegner
+  theorem: LeapsInBounds.Proofs.CageWegner.lower
+submitted_by: Deldor14
+date: 2026-12-10
+source: wegner-1973
+notes: >-
+  At order 28 the pairs of vertices at distance greater than two form
+  a two-regular graph. A cyclotomic norm obstruction pairs the
+  nonexceptional eigenvalues of a rational shift of the adjacency
+  matrix. Its cubic trace would have to be a multiple of 80, but
+  equals 224. Spectral argument developed and formalized with OpenAI
+  Codex for Wegner's known lower bound.
