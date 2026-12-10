@@ -1,0 +1,14 @@
+constant: rectilinear-crossing-18
+bound: lower
+value: 1026
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.RectilinearCrossingABFLSInstances
+  theorem: LeapsInBounds.Proofs.RectilinearCrossingABFLSInstances.lower_18
+submitted_by: pinetail-a
+date: 2026-12-10
+notes: >-
+  ABFLS (2007) Theorem 2 lower bound 1026 for cr_bar(K_18), proved for all n
+  via the (<= k)-edge / allowable-sequence theorem of Abrego, Balogh,
+  Fernandez-Merchant, Leanos, and Salazar (2007). Formalized in Lean 4
+  with Google Gemini using Mathlib.
