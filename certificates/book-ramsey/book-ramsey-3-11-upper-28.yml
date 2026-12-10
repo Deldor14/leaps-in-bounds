@@ -1,0 +1,22 @@
+constant: book-ramsey-3-11
+bound: upper
+value: 28
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BookRamsey31128.Top
+  theorem: LeapsInBounds.Proofs.BookRamsey31128.upper
+submitted_by:
+  github: iFrav
+  name: Ruslan Varfolomeev
+date: 2026-12-09
+notes: >-
+  Found and formalised with AI agents (Claude Opus 5.5 and Claude Fable 5.2 in Claude Code) and
+  ChatGPT (GPT-6.2), directed by Ruslan Varfolomeev. The prefix envelope, the cut-defect identity,
+  the degree window with divisibility and the fixed quadratic inequalities are due to ChatGPT
+  (GPT-6.2). In a graph on 28 vertices with no red B_3 and no blue B_11, every red degree lies in
+  4..15. The degree histograms are enumerated in the kernel as a tree of prefixes. Each node is
+  tested for all completions by the Goodman budget with parity, a separable weighted-triangle
+  budget, a rooted envelope bound and seven fixed quadratic inequalities on the histogram. The
+  tree has 1,306 nodes. The 70 remaining histograms are excluded by a rooted cut on pair states
+  after verified page removals. With the lower-bound witness of order 27
+  (book-ramsey-3-11-lower-28), this gives R(B_3, B_11) = 28. The previous upper bound was 29.
