@@ -1,0 +1,22 @@
+constant: cage-16-11
+bound: upper
+value: 2072063
+kind: witness
+witness:
+  format: generator
+  file: cage-16-11-upper-2072063.py
+  output: sparse6
+  output_sha256: "2ee8bb30cfcc080b96e638e9b05005c67da1a6b68febcb74eaa0e8f442c5c9ae"
+submitted_by: himin397
+date: 2026-12-10
+source: hashimoto-2026-cages
+attestation:
+  by: himin397
+  checker: https://github.com/daniel-munro/leaps-in-bounds/blob/ea1944653ddf4e8dc3ef5de1b108cb9c32f08752/scripts/certificates/families/cage.py
+  command: python scripts/verify_certificates.py --dry-run cage-16-11-upper-2072063
+  notes: >-
+    The family's own checker, at the commit linked, ran the generator and passed its output in 13.6 hours
+    on a laptop (49048 s, with other checks running at the same time), which is over the time allowed for
+    checking here.
+notes: >-
+  A 16-regular graph of girth 11 on 2072063 vertices: the 16-regular induced subgraph H_1(16) of the incidence graph of the split Cayley hexagon H(16) (Hashimoto's Theorem 3.1): delete the lines meeting the conic-cone 4-space S = {e = 0, f = a} and the points on no other line, and the points of the hyperplane a + c + f = 0 and the lines inside it (lambda = 1 = gamma(gamma - 1) for gamma = t^2 + t; every gamma(gamma - 1) with gamma other than 0 and 1, here 1 to 7 in the generator's numbering of GF(16) = GF(2)[t]/(t^4 + t + 1), gives a 16-regular graph of this order, and the other values of lambda give larger 16-regular graphs), leaving 2(16^5 - 3 * 16^3 - 16^2) = 2072064 vertices, after Hashimoto's vertex-matching splice (Theorem 4.1(a)): delete a vertex and pair its neighbours, pairing its two neighbours on a 12-cycle so that it closes into an 11-cycle. The generator is the code of ramuza0113-sketch's generators cage-7-12-upper-31458, cage-7-11-upper-31456, cage-8-10-upper-39214 and cage-10-10-upper-132858, with GF(16) = GF(2)[t]/(t^4 + t + 1) added to the field table and the base graphs and splices as functions; with q = 7 and 9 these functions give the outputs of those four certificates exactly. The vertex-matching step, which those generators don't have, is written after the double-matching one. Built and checked by Claude Opus 5.5, an AI agent.
