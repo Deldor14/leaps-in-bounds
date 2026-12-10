@@ -1,0 +1,15 @@
+constant: circle-in-square-9
+bound: lower
+value: 6
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CircleInSquareNine
+  theorem: LeapsInBounds.Proofs.CircleInSquareNine.lower
+submitted_by: Deldor14
+date: 2026-12-10
+source: schaer-1965
+notes: >-
+  Schaer's three-by-three subdivision labels the nine centers. In each row
+  and column the separation condition strictly decreases every positive
+  maximum box width, proving uniqueness of the grid and the lower bound
+  of six for the side of the containing square. Formalized with OpenAI Codex.
