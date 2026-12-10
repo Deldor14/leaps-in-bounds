@@ -266,4 +266,11 @@ public theorem lower_9_1 : LowerBound 9 1 1060 := by
   norm_num at h
   omega
 
+/-- The twelve-coordinate specialization of the same ternary excess bound. -/
+public theorem lower_12_1 : LowerBound 12 1 21531 := by
+  intro C hc
+  have h := habsieger_multiple_three (n := 12) (by decide) (by decide) C hc
+  norm_num at h
+  omega
+
 end LeapsInBounds.Proofs.TernaryCoveringExcess
