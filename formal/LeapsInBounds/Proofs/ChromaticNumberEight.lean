@@ -28,7 +28,7 @@ public theorem upper : ChromaticNumberSpace.UpperBound 8 2401 := by
     dsimp [p,q]; rw [dist_smul₀,dist_comm y x,hxy,Real.norm_eq_abs]
     norm_num
   have equal : color s = color t := palette.injective heq
-  obtain ⟨w,hw,zero,proj⟩ := direction (member p) (member q) equal
+  obtain ⟨w,hw,zero,proj,_⟩ := direction (member p) (member q) equal
   by_cases same : w=0
   · have st : s = t := zero same
     obtain ⟨v,hv,nearP⟩ := covering_eight p

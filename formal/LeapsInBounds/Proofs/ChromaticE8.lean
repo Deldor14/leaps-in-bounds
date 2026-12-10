@@ -20,7 +20,8 @@ open scoped RealInnerProductSpace
 
 abbrev L := lattice (univ : Finset (Fin 8))
 
-private theorem mem_iff (z : Grid 8) : z ∈ L ↔
+/-- In doubled coordinates, all entries have the same parity and their sum is divisible by four. -/
+theorem mem_iff (z : Grid 8) : z ∈ L ↔
     (∀ i, z i % 2 = z 0 % 2) ∧ (∑ i, z i) % 4 = 0 := by
   constructor
   · rintro ⟨u,k,even,rep⟩
@@ -102,7 +103,8 @@ private theorem congruences {s t : Grid 8} (eq : color s = color t) :
 /-- Equal colors produce a lattice direction whose inner product with
 the site difference is five halves its squared length. -/
 theorem direction {s t : Grid 8} (hs : s ∈ L) (ht : t ∈ L) (eq : color s = color t) :
-    ∃ w ∈ L, (w = 0 → s = t) ∧ ⟪point (t-s),point w⟫ = (5/2:ℝ)*‖point w‖^2 := by
+    ∃ w ∈ L, (w = 0 → s = t) ∧ ⟪point (t-s),point w⟫ = (5/2:ℝ)*‖point w‖^2 ∧
+      ∀ i, 14*w i = T (t-s) i := by
   let d := t-s
   let v := halfT d
   let w : Grid 8 := fun i => v i / 7
@@ -129,7 +131,7 @@ theorem direction {s t : Grid 8} (hs : s ∈ L) (ht : t ∈ L) (eq : color s = c
     have N : ∑ i, (T d i)^2 = 196*(∑ i,(w i)^2) := by
       rw [Finset.mul_sum]; apply sum_congr rfl; intro i _; rw [← coord]; ring
     linarith only [D,N,dot,norm]
-  refine ⟨w,hw,?_,?_⟩
+  refine ⟨w,hw,?_,?_,coord⟩
   · intro zero
     have all (i) : T d i = 0 := by rw [← coord,zero]; simp
     simp only [all,zero_pow (by decide : 2≠0),sum_const_zero] at norm

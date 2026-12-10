@@ -12,20 +12,20 @@ namespace LeapsInBounds.Proofs.ChromaticParityGrid
 
 open Finset ChromaticTripleLattice
 
-private def rounded (x : ℝ) : ℤ := ⌊x+1/2⌋
+def rounded (x : ℝ) : ℤ := ⌊x+1/2⌋
 
-private def residual (x : ℝ) : ℝ := x-rounded x
+def residual (x : ℝ) : ℝ := x-rounded x
 
-private theorem abs_residual (x : ℝ) : |residual x| ≤ 1/2 := by
+theorem abs_residual (x : ℝ) : |residual x| ≤ 1/2 := by
   apply abs_le.mpr
   have lo := Int.floor_le (x+1/2)
   have hi := Int.lt_floor_add_one (x+1/2)
   dsimp [residual,rounded]
   constructor <;> linarith
 
-private def halfBase (x : ℝ) : ℤ := if 0 ≤ residual x then rounded x else rounded x - 1
+def halfBase (x : ℝ) : ℤ := if 0 ≤ residual x then rounded x else rounded x - 1
 
-private theorem half_error (x : ℝ) :
+theorem half_error (x : ℝ) :
     |x - ((halfBase x : ℝ) + 1/2)| = 1/2 - |residual x| := by
   obtain ⟨lo,hi⟩ := abs_le.mp (abs_residual x)
   by_cases h : 0 ≤ residual x
