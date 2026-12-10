@@ -1,0 +1,14 @@
+constant: binary-nonoverlapping-code-15
+bound: upper
+value: 504
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.NonOverlappingExactUpper
+  theorem: LeapsInBounds.Proofs.NonOverlappingExactUpper.upperBound_15
+submitted_by: pinetail-a
+date: 2026-12-10
+source: chee-kiah-purkayastha-wang-2013
+notes: >-
+  Formalized with Google Gemini using the Fimmel et al. (2019) / Stanovnik-Moskon-Mraz (2024) /
+  Blackburn (2026) decomposition (NonOverlappingDecomposition) combined with a half-length
+  linearity backward DP and exhaustive prefix verification in the Lean kernel.
