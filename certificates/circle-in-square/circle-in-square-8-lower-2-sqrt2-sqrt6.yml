@@ -1,0 +1,11 @@
+constant: circle-in-square-8
+bound: lower
+value: '2+\sqrt{2}+\sqrt{6}'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CircleInSquareEight
+  theorem: LeapsInBounds.Proofs.CircleInSquareEight.lower
+source: schaer-meir-1965
+submitted_by: Deldor14
+date: 2026-12-10
+notes: Formalization of the sharp Schaer–Meir bound. A kernel-checked subdivision over the integers adjoined with sqrt(3) forces four separated centers into a rotated square, where the existing four-circle bound applies. Formalized with AI assistance.
