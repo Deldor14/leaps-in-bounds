@@ -80,6 +80,57 @@ public theorem three_coordinate_counts {k : ℕ} (C : Finset (Fin (k+3) → Fin 
         if prefixDistance x y = 1 then 1 else 0) * N y :=
   ⟨counts C,sum_counts C,prefix_cover C hC⟩
 
+/-- The same projection inequality for an indexed family of distinct centers.
+This form keeps the connection to the original coordinates and their marginals. -/
+public theorem indexed_prefix_capacity {k : ℕ} {I : Type*} [Fintype I]
+    (f : I → Fin (k+3) → Fin 3) (inj : Function.Injective f)
+    (cover : ∀ w, ∃ i, hammingDist w (f i) ≤ 1) (x : Fin 3 × Fin 3 × Fin 3) :
+    3^k ≤ ∑ i, let d := prefixDistance x (f i 0, Fin.tail (f i) 0, Fin.tail (Fin.tail (f i)) 0)
+               if d = 0 then volume k 1 else if d = 1 then 1 else 0 := by
+  classical
+  have hc : IsCovering 1 (univ.image f) := by
+    intro w
+    obtain ⟨i,hi⟩ := cover w
+    exact ⟨f i,mem_image_of_mem _ (mem_univ _),hi⟩
+  have h := prefix_cover (univ.image f) hc x
+  rw [score,dot_counts,sum_image (fun _ _ _ _ eq => inj eq)] at h
+  exact h
+
+/-- For an arbitrary split into prefix and suffix coordinates, an indexed
+radius-one covering has enough total capacity over each fixed prefix. -/
+public theorem indexed_slice_capacity {m k : ℕ} {I : Type*} [Fintype I]
+    (f : I → Fin (m+k) → Fin 3) (cover : ∀ w, ∃ i, hammingDist w (f i) ≤ 1) (x : Fin m → Fin 3) :
+    3^k ≤ ∑ i, let d := hammingDist x (fun j => f i (Fin.castAdd k j))
+               if d = 0 then volume k 1 else if d = 1 then 1 else 0 := by
+  classical
+  let d (i : I) := hammingDist x (fun j => f i (Fin.castAdd k j))
+  let t (i : I) (j : Fin k) := f i (Fin.natAdd m j)
+  let region (i : I) : Finset (Fin k → Fin 3) :=
+    if d i = 0 then ball (t i) 1 else if d i = 1 then {t i} else ∅
+  have split (i : I) (y : Fin k → Fin 3) :
+      hammingDist (Fin.append x y) (f i) = d i + hammingDist y (t i) := by
+    unfold hammingDist d t hammingDist
+    simp only [card_filter]
+    rw [Fin.sum_univ_add]
+    simp [Fin.append_left,Fin.append_right]
+  have sub : (univ : Finset (Fin k → Fin 3)) ⊆ univ.biUnion region := by
+    intro y _
+    obtain ⟨i,hi⟩ := cover (Fin.append x y)
+    rw [split] at hi
+    refine mem_biUnion.mpr ⟨i,mem_univ _,?_⟩
+    by_cases h : d i = 0
+    · simp [region,h,mem_ball]; omega
+    · have h₁ : d i = 1 := by omega
+      have hy : hammingDist y (t i) = 0 := by omega
+      simp [region,h₁,eq_of_hammingDist_eq_zero hy]
+  have cap (i : I) : (region i).card = (if d i = 0 then volume k 1 else if d i = 1 then 1 else 0) := by
+    unfold region; split_ifs <;> simp [card_ball]
+  calc
+    3^k = (univ : Finset (Fin k → Fin 3)).card := by simp
+    _ ≤ (univ.biUnion region).card := card_le_card sub
+    _ ≤ ∑ i, (region i).card := card_biUnion_le
+    _ = _ := sum_congr rfl (fun i _ => cap i)
+
 private theorem dual (w v : P → ℕ) (k : ℕ) :
     dot w (score k v) = dot (fun y => ∑ x, w x * kernel k x y) v := by
   unfold dot score dot
