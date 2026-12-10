@@ -1,0 +1,13 @@
+constant: tammes-12
+bound: upper
+value: '63.43494883'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.TammesDelsarteBounds
+  theorem: LeapsInBounds.Proofs.TammesDelsarteBounds.tammes_12_upper
+submitted_by: pinetail-a
+date: 2026-12-10
+notes: >-
+  Formalized with Google Gemini. Delsarte linear programming upper bound using an
+  explicit rational Legendre (d=3 Gegenbauer) polynomial certificate on [-1, t_0]
+  with nonnegativity certified via Bernstein expansion. Exact degree-4 icosahedral polynomial certificate matching the known lower bound 63.43494882 to 8 decimal places.
