@@ -1,0 +1,16 @@
+constant: degree-diameter-14-3
+bound: upper
+value: 2561
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.DegreeDiameterThreeDefectOne
+  theorem: LeapsInBounds.Proofs.DegreeDiameterThreeDefectOne.upper_fourteen
+submitted_by: Deldor14
+date: 2026-12-10
+source: bannai-ito-1981
+notes: >-
+  The diameter-three Moore obstruction excludes 2563. At order 2562
+  the excess is a symmetric permutation matrix, and its adjacency
+  polynomial violates a Frobenius trace identity modulo five. The proof
+  applies to every degree congruent to four modulo five and at least four.
+  Formalized with OpenAI Codex.
