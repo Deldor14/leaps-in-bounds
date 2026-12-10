@@ -3,6 +3,7 @@ module
 public import LeapsInBounds.Proofs.AffineLineSweep
 import LeapsInBounds.Proofs.AffineLineFour
 import Mathlib.Analysis.Convex.Radon
+public import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic
 
 /-! # Three-line clauses in a simple arrangement
@@ -63,7 +64,7 @@ theorem general_graph {A : Arrangement n} (g : Graphs n) (model : HasModel A g) 
     exact gen.2 _ _ _ (σ.symm.injective.ne ij.ne) (σ.symm.injective.ne jk.ne)
       (σ.symm.injective.ne (ij.trans jk).ne) ⟨q,H _ h₁,H _ h₂,H _ h₃⟩
 
-private theorem outer (g : Graphs n) (i k : Fin n) (h : X g i<X g k) (U V : ℝ) :
+theorem outer (g : Graphs n) (i k : Fin n) (h : X g i<X g k) (U V : ℝ) :
     ∃ p,value g p i=U ∧ value g p k=V := by
   let d := g.m i-g.m k
   have hd : d≠0 := sub_ne_zero.mpr (neg_lt_neg_iff.mp h).ne'
@@ -139,20 +140,18 @@ private theorem signed_sum (s : Fin 3 → SignType) (D : ℝ) (hd : D≠0) :
       rw [mass]
       field_simp [nz]
 
-private theorem triple (g : Graphs n) (mono : StrictMono (X g)) (i j k : Fin n)
-    (ij : i<j) (jk : j<k) (nz : offset g i j k≠0) (s : Signs n) :
+/-- The three signs are feasible precisely when three signed reals sum to
+the middle line's offset. This includes a concurrent triple. -/
+theorem triple_sum (g : Graphs n) (i j k : Fin n) (ij : X g i<X g j) (jk : X g j<X g k)
+    (s : Signs n) :
     (∃ p, SignType.sign (value g p i)=s i ∧ SignType.sign (value g p j)=s j ∧
-      SignType.sign (value g p k)=s k) ↔ clause (decide (0 < offset g i j k)) (s i) (s j) (s k) := by
+      SignType.sign (value g p k)=s k) ↔
+    ∃ z : Fin 3 → ℝ, (∀ r,SignType.sign (z r)=(![-s i,s j,-s k] : Fin 3 → SignType) r) ∧
+      ∑ r,z r=offset g i j k := by
   let D := offset g i j k
   let S : Fin 3 → SignType := ![-s i,s j,-s k]
-  have cl : clause (decide (0<D)) (s i) (s j) (s k) ↔ ∃ r,S r=SignType.sign D := by
-    rcases lt_or_gt_of_ne nz with h|h
-    · have h' : D<0 := h
-      simp [clause,h'.not_gt,sign_neg h',S,Fin.exists_fin_succ,or_comm,or_assoc,neg_eq_iff_eq_neg]
-    · have h' : 0<D := h
-      simp [clause,h',sign_pos h',S,Fin.exists_fin_succ,or_left_comm,neg_eq_iff_eq_neg]
-  rw [cl,← signed_sum S D nz]
-  obtain ⟨a,b,ha,hb,H⟩ := coefficients g _ _ _ (mono ij) (mono jk)
+  change _ ↔ ∃ z : Fin 3 → ℝ,(∀ i,SignType.sign (z i)=S i) ∧ (∑ i,z i)=D
+  obtain ⟨a,b,ha,hb,H⟩ := coefficients g _ _ _ ij jk
   constructor
   · rintro ⟨p,hi,hj,hk⟩
     refine ⟨![-(a*value g p i),value g p j,-(b*value g p k)],?_,?_⟩
@@ -161,7 +160,7 @@ private theorem triple (g : Graphs n) (mono : StrictMono (X g)) (i j k : Fin n)
     · simp [Fin.sum_univ_three,D,H p]
       ring
   · rintro ⟨z,hz,hm⟩
-    obtain ⟨p,hi,hk⟩ := outer g _ _ (mono (ij.trans jk)) (-z 0/a) (-z 2/b)
+    obtain ⟨p,hi,hk⟩ := outer g _ _ (ij.trans jk) (-z 0/a) (-z 2/b)
     have h₀ : SignType.sign (z 0) = -s i := hz 0
     have h₂ : SignType.sign (z 2) = -s k := hz 2
     have hval : value g p j=z 1 := by
@@ -174,6 +173,21 @@ private theorem triple (g : Graphs n) (mono : StrictMono (X g)) (i j k : Fin n)
     · rw [hi,div_eq_mul_inv,sign_mul,Left.sign_neg,h₀,sign_pos (inv_pos.mpr ha),neg_neg,mul_one]
     · exact hval ▸ hz 1
     · rw [hk,div_eq_mul_inv,sign_mul,Left.sign_neg,h₂,sign_pos (inv_pos.mpr hb),neg_neg,mul_one]
+
+theorem triple (g : Graphs n) (i j k : Fin n)
+    (ij : X g i<X g j) (jk : X g j<X g k) (nz : offset g i j k≠0) (s : Signs n) :
+    (∃ p, SignType.sign (value g p i)=s i ∧ SignType.sign (value g p j)=s j ∧
+      SignType.sign (value g p k)=s k) ↔ clause (decide (0 < offset g i j k)) (s i) (s j) (s k) := by
+  let D := offset g i j k
+  let S : Fin 3 → SignType := ![-s i,s j,-s k]
+  have cl : clause (decide (0<D)) (s i) (s j) (s k) ↔ ∃ r,S r=SignType.sign D := by
+    rcases lt_or_gt_of_ne nz with h|h
+    · have h' : D<0 := h
+      simp [clause,h'.not_gt,sign_neg h',S,Fin.exists_fin_succ,or_comm,or_assoc,neg_eq_iff_eq_neg]
+    · have h' : 0<D := h
+      simp [clause,h',sign_pos h',S,Fin.exists_fin_succ,or_left_comm,neg_eq_iff_eq_neg]
+  rw [cl,← signed_sum S D nz]
+  exact triple_sum g i j k ij jk s
 
 private theorem convex_side (g : Graphs n) (i : Fin n) (s : SignType) :
     Convex ℝ {p | SignType.sign (value g p i)=s} := by
@@ -202,14 +216,14 @@ private theorem convex_side (g : Graphs n) (i : Fin n) (s : SignType) :
       simpa [← hh,e] using q'
     · exact add_pos_of_pos_of_nonneg (mul_pos hh p') (mul_nonneg hb q'.le)
 
-/-- Membership in the full sign pattern is equivalent to the clauses for all ordered triples. -/
-theorem clauses_iff (hn : 3 ≤ n) (g : Graphs n) (mono : StrictMono (X g))
-    (nz : ∀ i j k,i<j → j<k → offset g i j k ≠ 0) (s : Signs n) :
-    s ∈ g.patterns ↔ ∀ i j k,i<j → j<k →
-      clause (decide (0<offset g i j k)) (s i) (s j) (s k) := by
+/-- Helly's theorem reconstructs the sign system from feasible restrictions
+to triples, including parallel and concurrent lines. -/
+theorem patterns_iff_triples (hn : 3≤n) (g : Graphs n) (s : Signs n) :
+    s ∈ g.patterns ↔ ∀ i j k,i<j → j<k → ∃ p, SignType.sign (value g p i)=s i ∧
+      SignType.sign (value g p j)=s j ∧ SignType.sign (value g p k)=s k := by
   constructor
-  · rintro ⟨p,rfl⟩ i j k ij jk
-    exact (triple g mono i j k ij jk (nz _ _ _ ij jk) (fun r => SignType.sign (value g p r))).mp ⟨p,rfl,rfl,rfl⟩
+  · rintro ⟨p,rfl⟩ i j k _ _
+    exact ⟨p,rfl,rfl,rfl⟩
   · intro H
     let F (i : Fin n) : Set (ℝ × ℝ) := {p | SignType.sign (value g p i)=s i}
     obtain ⟨p,hp⟩ := Convex.helly_theorem (𝕜 := ℝ) (s := (univ : Finset (Fin n))) (F := F)
@@ -222,7 +236,7 @@ theorem clauses_iff (hn : 3 ≤ n) (g : Graphs n) (mono : StrictMono (X g))
         let k := (ord 2).val
         have ij : i<j := ord.strictMono (show (0:Fin 3)<1 by decide)
         have jk : j<k := ord.strictMono (show (1:Fin 3)<2 by decide)
-        obtain ⟨p,h₁,h₂,h₃⟩ := (triple g mono i j k ij jk (nz _ _ _ ij jk) s).mpr (H i j k ij jk)
+        obtain ⟨p,h₁,h₂,h₃⟩ := H i j k ij jk
         refine ⟨p,Set.mem_iInter.mpr (fun z => Set.mem_iInter.mpr fun hz => ?_)⟩
         obtain ⟨l,hl⟩ := ord.surjective (⟨z,hz⟩ : I)
         have he := congrArg Subtype.val hl
@@ -231,5 +245,17 @@ theorem clauses_iff (hn : 3 ≤ n) (g : Graphs n) (mono : StrictMono (X g))
         · rw [← show j=z from he]; exact h₂
         · rw [← show k=z from he]; exact h₃)
     exact ⟨p,funext fun i => Set.mem_iInter.mp (Set.mem_iInter.mp hp i) (mem_univ i)⟩
+
+/-- Membership in the full sign pattern is equivalent to the clauses for all ordered triples. -/
+theorem clauses_iff (hn : 3 ≤ n) (g : Graphs n) (mono : StrictMono (X g))
+    (nz : ∀ i j k,i<j → j<k → offset g i j k ≠ 0) (s : Signs n) :
+    s ∈ g.patterns ↔ ∀ i j k,i<j → j<k →
+      clause (decide (0<offset g i j k)) (s i) (s j) (s k) := by
+  rw [patterns_iff_triples hn g s]
+  constructor
+  · intro H i j k ij jk
+    exact (triple g i j k (mono ij) (mono jk) (nz _ _ _ ij jk) s).mp (H i j k ij jk)
+  · intro H i j k ij jk
+    exact (triple g i j k (mono ij) (mono jk) (nz _ _ _ ij jk) s).mpr (H i j k ij jk)
 
 end LeapsInBounds.Proofs.AffineSimple

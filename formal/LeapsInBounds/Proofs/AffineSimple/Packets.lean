@@ -42,7 +42,7 @@ theorem word_patterns (triples : Fin m → Triple n) (hn : 3 ≤ n)
     have h := H r
     simpa [word,hr] using h
 
-private def curvature (a b c u v w : ℝ) : ℝ := ((w-v)/(c-b)-(v-u)/(b-a))/(c-a)
+def curvature (a b c u v w : ℝ) : ℝ := ((w-v)/(c-b)-(v-u)/(b-a))/(c-a)
 
 private theorem sign_curve (g : AffineLineSweep.Graphs n) (i j k : Fin n) (hi : X g i<X g j) (hj : X g j<X g k) :
     (0<offset g i j k) ↔ 0<curvature (X g i) (X g j) (X g k) (g.b i) (g.b j) (g.b k) := by
@@ -53,7 +53,7 @@ private theorem sign_curve (g : AffineLineSweep.Graphs n) (i j k : Fin n) (hi : 
     ring
   rw [prod,mul_pos_iff_of_pos_left (mul_pos (sub_pos.mpr hi) (sub_pos.mpr hj))]
 
-private theorem packet_identity (a b c d u v w z : ℝ) (ab : a<b) (bc : b<c) (cd : c<d) :
+theorem packet_identity (a b c d u v w z : ℝ) (ab : a<b) (bc : b<c) (cd : c<d) :
     let A := curvature a b c u v w
     let B := curvature a b d u v z
     let C := curvature a c d u w z
