@@ -3,9 +3,9 @@ module
 public import LeapsInBounds.Proofs.TernaryCoveringShellCG
 import Mathlib.Tactic
 
-/-! The ternary excess argument for lengths divisible by three, after
+/-! Ternary excess bounds for radius-one coverings, after
 L. Habsieger, *Some new lower bounds for ternary covering codes* (1996),
-Theorem 9. Shell intersection numbers come from the registry's existing
+Theorems 9 and 11. Shell intersection numbers come from the registry's existing
 ternary Hamming scheme. -/
 namespace LeapsInBounds.Proofs.TernaryCoveringExcess
 open Finset TernaryCoveringShellCG TernaryCoveringCode
@@ -88,12 +88,11 @@ private theorem neighbor_shell {n : ℕ} (f : W n → ℤ) (hf : ∀ x, 0 ≤ f 
   have := hammingDist_triangle x y z
   unfold K; split_ifs <;> omega
 
-/-- An isolated unit of excess on the second sphere is impossible when
-the center and its neighbors have no excess. Each neighboring first-shell
-sum would be an even integer between zero and one. -/
-private theorem isolated {n : ℕ} (hn : 1 ≤ n) (rows : Rows n) (e : W n → ℤ)
-    (pos : ∀ x, 0 ≤ e x) (even : ∀ x, Even (sh 1 e x)) (x : W n)
-    (z : e x = 0) (o : sh 1 e x = 0) : sh 2 e x ≠ 1 := by
+/-- The excess in the closed ball of radius two cannot be exactly one.
+Each neighboring first-shell sum would be even and at most one. -/
+private theorem not_one {n : ℕ} (hn : 1 ≤ n) (rows : Rows n) (e : W n → ℤ)
+    (pos : ∀ x, 0 ≤ e x) (even : ∀ x, Even (sh 1 e x)) (x : W n) :
+    e x + sh 1 e x + sh 2 e x ≠ 1 := by
   intro t
   have vanish : sh 1 (sh 1 e) x = 0 := by
     refine sum_eq_zero fun y _ => ?_
@@ -104,7 +103,10 @@ private theorem isolated {n : ℕ} (hn : 1 ≤ n) (rows : Rows n) (e : W n → �
       have hy : sh 1 e y = 0 := by omega
       simp [hy]
     · simp [K,h]
-  rw [(expand hn rows e x).1,z,o,t] at vanish; omega
+  rw [(expand hn rows e x).1] at vanish
+  have h₀ := pos x; have h₁ := positive 1 e pos x; have h₂ := positive 2 e pos x
+  have nn : (1:ℤ) ≤ n := by exact_mod_cast hn
+  nlinarith only [t,vanish,h₀,h₁,h₂,mul_nonneg (sub_nonneg.mpr nn) h₀]
 
 private def ind {n : ℕ} (C : Finset (W n)) (x : W n) : ℤ := if x ∈ C then 1 else 0
 private def excess {n : ℕ} (a : W n → ℤ) (x : W n) := a x + sh 1 a x - 1
@@ -171,7 +173,7 @@ private theorem count_excess {n : ℕ} (hn : 3 ≤ n) (rows : Rows n) (k : ℤ) 
       have nz : 0 ≤ phi e x := by unfold phi; omega
       omega
     unfold phi at bad
-    exact isolated (by omega) rows e epos even x (by omega) (by omega) (by omega)
+    exact not_one (by omega) rows e epos even x (by omega)
   have weight_pos (x : W n) (hx : 0 < e x) : 7 ≤ weight a x := by
     have ex : e x = a x + sh 1 a x - 1 := rfl
     have sp := positive 1 e epos x
@@ -242,6 +244,16 @@ private theorem rows_all (n : ℕ) : Rows n := by
   · rw [far_row n d 1 (by omega),far_row n d 2 (by omega)]
     split_ifs <;> omega
 
+private theorem volumes {n : ℕ} (hn : 1 ≤ n) :
+    (sphereVol3 n 1 : ℤ) = 2*n ∧ (sphereVol3 n 2 : ℤ) = 2*n*((n:ℤ)-1) := by
+  constructor
+  · simp [sphereVol3]; ring
+  · obtain ⟨m,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (show n ≠ 0 by omega)
+    have h := Nat.add_one_mul_choose_eq m 1
+    simp only [Nat.choose_one_right] at h
+    have H : ((m:ℤ)+1)*m = ↑((m+1).choose 2)*(2:ℤ) := by exact_mod_cast h
+    simp [sphereVol3]; nlinarith only [H]
+
 /-- Habsieger's radius-one lower bound for every ternary length divisible
 by three, as a cross-multiplied integer inequality. The proof sums excess
 over the complement of the code and counts the same contributions from
@@ -251,13 +263,8 @@ public theorem habsieger_multiple_three {n : ℕ} (hn : 3 ≤ n) (hm : 3 ∣ n)
     8*((3:ℤ)^n - C.card) ≤
       (4*(n:ℤ)^2+2*n-3)*((2*n+1 : ℤ)*C.card - 3^n) := by
   obtain ⟨k,hk⟩ := hm
-  apply count_excess hn (rows_all n) (k:ℤ) (by exact_mod_cast hk) _ _ C hc
-  · simp [sphereVol3]; ring
-  · obtain ⟨m,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (show n ≠ 0 by omega)
-    have h := Nat.add_one_mul_choose_eq m 1
-    simp only [Nat.choose_one_right] at h
-    have H : ((m:ℤ)+1)*m = ↑((m+1).choose 2)*(2:ℤ) := by exact_mod_cast h
-    simp [sphereVol3]; nlinarith only [H]
+  obtain ⟨v₁,v₂⟩ := volumes (n := n) (by omega)
+  exact count_excess hn (rows_all n) (k:ℤ) (by exact_mod_cast hk) v₁ v₂ C hc
 
 /-- Habsieger's lower bound of 1060 for nine ternary coordinates and radius one. -/
 public theorem lower_9_1 : LowerBound 9 1 1060 := by
@@ -270,6 +277,89 @@ public theorem lower_9_1 : LowerBound 9 1 1060 := by
 public theorem lower_12_1 : LowerBound 12 1 21531 := by
   intro C hc
   have h := habsieger_multiple_three (n := 12) (by decide) (by decide) C hc
+  norm_num at h
+  omega
+
+/-- Codewords at distance at least three from every other codeword. -/
+public noncomputable def isolatedCenters {n : ℕ} (C : Finset (Word3 n)) : Finset (Word3 n) := by
+  classical
+  exact C.filter fun x => ∀ y ∈ C, y ≠ x → 3 ≤ hammingDist x y
+
+private theorem shell_hit {n : ℕ} {C : Finset (W n)} (x y : W n) (hy : y ∈ C) (r : ℕ)
+    (h : hammingDist x y = r) : 1 ≤ sh r (ind C) x := by
+  have hp (z : W n) : 0 ≤ ind C z := by unfold ind; split <;> decide
+  have le : K r x y * ind C y ≤ sh r (ind C) x := single_le_sum
+    (f := fun z => K r x z * ind C z) (fun z _ => mul_nonneg (by unfold K; split <;> decide) (hp z)) (mem_univ y)
+  simpa only [K,h,ind,hy,ite_true,one_mul] using le
+
+/-- Theorem 11 of Habsieger (1996), retaining the actual number of isolated
+centers of the given code in place of a packing upper bound. -/
+public theorem habsieger_two_mod_three {n : ℕ} (hm : n % 3 = 2)
+    (C : Finset (Word3 n)) (hc : IsCovering 1 C) :
+    4*(3:ℤ)^n + C.card - 3*(isolatedCenters C).card ≤
+      (2*(n:ℤ)^2+n+1)*((2*n+1 : ℤ)*C.card - 3^n) := by
+  classical
+  let k : ℤ := (n/3 : ℕ)
+  have hk : (n:ℤ) = 3*k+2 := by dsimp [k]; exact_mod_cast (show n = 3*(n/3)+2 by omega)
+  have hn : 1 ≤ n := by omega
+  obtain ⟨v₁,v₂⟩ := volumes hn
+  let a := ind C
+  let e := excess a
+  let p (x : W n) := 2*e x + 3*sh 1 e x + 2*sh 2 e x
+  have epos (x : W n) : 0 ≤ e x := ex_nonneg C hc x
+  have eqs := ex_eqs hn (rows_all n) v₁ v₂ a
+  have even (x : W n) : Even (sh 1 e x) := ⟨_,(eqs x).1.trans (two_mul _)⟩
+  have local_bound (x : W n) :
+      8 + 2*a x - 6*ind (isolatedCenters C) x ≤ p x := by
+    have ex : e x = a x + sh 1 a x - 1 := rfl
+    obtain ⟨s,t⟩ := eqs x
+    change sh 1 e x = _ at s; change sh 2 e x = _ at t
+    have mod6 : p x = 6*((2+3*k)*a x + (2+2*k)*sh 1 a x + 2*sh 2 a x + sh 3 a x -
+        6*k^2-9*k-4) + 2 + 2*a x := by
+      unfold p; rw [ex,s,t,hk]; ring
+    obtain ⟨z,hz⟩ := even x
+    have h₀ := epos x; have h₁ := positive 1 e epos x; have h₂ := positive 2 e epos x
+    have p_eq : p x = 2*e x + 3*sh 1 e x + 2*sh 2 e x := rfl
+    by_cases hx : x ∈ C
+    · have ax : a x = 1 := by simp [a,ind,hx]
+      by_cases hi : x ∈ isolatedCenters C
+      · have si : ind (isolatedCenters C) x = 1 := by simp [ind,hi]
+        omega
+      · have si : ind (isolatedCenters C) x = 0 := by simp [ind,hi]
+        simp only [isolatedCenters,mem_filter,hx,true_and,not_forall] at hi
+        push Not at hi
+        obtain ⟨y,hy,hne,hd⟩ := hi
+        have dn : hammingDist x y ≠ 0 := fun h => hne (eq_of_hammingDist_eq_zero h).symm
+        have apos (w : W n) : 0 ≤ a w := by dsimp [a,ind]; split <;> decide
+        have b := positive 1 a apos x; have c := positive 2 a apos x
+        have sum_pos : 1 ≤ sh 1 a x + sh 2 a x := by
+          rcases (show hammingDist x y = 1 ∨ hammingDist x y = 2 by omega) with h | h
+          · have H : 1 ≤ sh 1 a x := shell_hit x y hy 1 h; omega
+          · have H : 1 ≤ sh 2 a x := shell_hit x y hy 2 h; omega
+        rw [ax,mul_one] at s
+        omega
+    · have ax : a x = 0 := by simp [a,ind,hx]
+      have si : ind (isolatedCenters C) x = 0 := by simp [ind,isolatedCenters,hx]
+      have := not_one hn (rows_all n) e epos even x
+      omega
+  have sum_a (B : Finset (W n)) : ∑ x, ind B x = (B.card:ℤ) := by simp [ind]
+  have total : ∑ x, e x = (2*n+1:ℤ)*C.card - 3^n := by
+    simp only [e,excess,sum_sub_distrib,sum_add_distrib,sum_sh,v₁,a,sum_a]
+    simp [W,Word3]; ring
+  have ps : ∑ x, p x = 2*(2*(n:ℤ)^2+n+1)*∑ x, e x := by
+    simp only [p,sum_add_distrib,← mul_sum,sum_sh,v₁,v₂]; ring
+  have lo := sum_le_sum (s := (univ : Finset (W n))) (fun x _ => local_bound x)
+  have constant : ∑ _x : W n, (8:ℤ) = 8*3^n := by simp [W,Word3]; ring
+  simp only [sum_sub_distrib,sum_add_distrib,← mul_sum,constant,a,sum_a,ps,total] at lo
+  linarith only [lo]
+
+/-- At eight coordinates the trivial upper bound on the number of isolated
+centers suffices to obtain Habsieger's historical lower bound of 397. -/
+public theorem lower_8_1 : LowerBound 8 1 397 := by
+  classical
+  intro C hc
+  have h := habsieger_two_mod_three (n := 8) (by decide) C hc
+  have hI : (isolatedCenters C).card ≤ C.card := card_le_card (filter_subset _ _)
   norm_num at h
   omega
 
