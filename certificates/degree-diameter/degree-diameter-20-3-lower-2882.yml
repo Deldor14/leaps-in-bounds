@@ -1,0 +1,15 @@
+constant: degree-diameter-20-3
+bound: lower
+value: 2882
+kind: witness
+witness:
+  format: sparse6
+  file: degree-diameter-20-3-lower-2882.s6
+submitted_by: pinetail-a
+date: 2026-12-09
+notes: >-
+  Graph of order 2882, maximum degree 20, and diameter 3, constructed by adding
+  99 false twins (found via OR-Tools CP-SAT integer programming) to Rishabh
+  Rajiv's (19, 3) graph of order 2783 (degree-diameter-19-3-lower-2783).
+  Improves the previous record of 2816 by 66 vertices. Found and verified with
+  AI assistance (Google Gemini) using scripts/verify_certificates.py.
