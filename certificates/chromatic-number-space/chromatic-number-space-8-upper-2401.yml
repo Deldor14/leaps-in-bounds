@@ -1,0 +1,15 @@
+constant: chromatic-number-space-8
+bound: upper
+value: 2401
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.ChromaticNumberEight
+  theorem: LeapsInBounds.Proofs.ChromaticNumberEight.upper
+submitted_by: Deldor14
+date: 2026-12-10
+source: arman-bondarenko-prymak-radchenko-2021
+notes: >-
+  The norm-seven Eisenstein coloring of E8. The proof checks a rational
+  quaternionic matrix, four residues modulo seven and the covering
+  estimate for the even-sum lattice and its half-integral translate.
+  Formalized with OpenAI Codex.

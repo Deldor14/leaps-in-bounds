@@ -1,0 +1,14 @@
+constant: chromatic-number-space-6
+bound: upper
+value: 343
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.ChromaticNumberSix
+  theorem: LeapsInBounds.Proofs.ChromaticNumberSix.upper
+submitted_by: Deldor14
+date: 2026-12-10
+source: arman-bondarenko-prymak-radchenko-2021
+notes: >-
+  The norm-seven coloring of the six-dimensional projected E8 lattice
+  uses three residues modulo seven. Weighted rounding in two layers
+  bounds the distance to a site. Formalized with OpenAI Codex.
