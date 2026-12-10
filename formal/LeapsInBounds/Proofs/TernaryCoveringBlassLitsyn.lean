@@ -19,7 +19,7 @@ private abbrev Word (n : ℕ) := Fin n → Digit
 private abbrev Profile := Row → ℕ
 private def Far (n : ℕ) (p : Profile) :=
   ∀ c : Row → Word n, ∃ w : Word n, ∀ i, p i ≤ hammingDist w (c i)
-private def count (p : Profile) (k : ℕ) := ((univ : Finset Row).filter (fun i => k ≤ p i)).card
+private def count {m : ℕ} (p : Fin m → ℕ) (k : ℕ) := ((univ : Finset (Fin m)).filter (fun i => k ≤ p i)).card
 private def Dom (p q : Profile) := ∀ i, count p (p i) ≤ count q (p i)
 private instance (p q : Profile) : Decidable (Dom p q) := by unfold Dom; infer_instance
 
@@ -47,7 +47,7 @@ private theorem dominated {n : ℕ} {p q : Profile} (h : Dom p q) (hq : Far n q)
   have hj := hh (ep.symm i)
   simpa using hj.trans (hw (eq' (ep.symm i)))
 
-private def residual (p : Profile) (c : Row → Digit) (a : Digit) (i : Row) :=
+private def residual {m : ℕ} (p : Fin m → ℕ) (c : Fin m → Digit) (a : Digit) (i : Fin m) :=
   p i - (if c i = a then 0 else 1)
 private theorem prepend {n : ℕ} (p : Profile) (c : Row → Word (n+1)) (a : Digit)
     (h : Far n (residual p (fun i => c i 0) a)) :
@@ -176,23 +176,23 @@ private theorem distinct_case (c : Row → Word 5)
 -- Within an old profile level, only rows bearing the selected symbol keep
 -- their full distance requirement. Others lose one. Thus only the three
 -- frequencies at each level, not the order of the rows, matter here.
-private def freq (p : Profile) (c : Row → Digit) (k : ℕ) (a : Digit) :=
-  (((univ : Finset Row).filter (fun i => p i = k)).filter (fun i => c i = a)).card
-private def level (p : Profile) (k : ℕ) := ((univ : Finset Row).filter (fun i => p i = k)).card
+private def freq {m : ℕ} (p : Fin m → ℕ) (c : Fin m → Digit) (k : ℕ) (a : Digit) :=
+  (((univ : Finset (Fin m)).filter (fun i => p i = k)).filter (fun i => c i = a)).card
+private def level {m : ℕ} (p : Fin m → ℕ) (k : ℕ) := ((univ : Finset (Fin m)).filter (fun i => p i = k)).card
 
-private theorem sum_freq (p : Profile) (c : Row → Digit) (k : ℕ) :
+private theorem sum_freq {m : ℕ} (p : Fin m → ℕ) (c : Fin m → Digit) (k : ℕ) :
     freq p c k 0 + (freq p c k 1 + freq p c k 2) = level p k := by
-  have h := (card_eq_sum_card_fiberwise (s := (univ : Finset Row).filter (fun i => p i = k))
+  have h := (card_eq_sum_card_fiberwise (s := (univ : Finset (Fin m)).filter (fun i => p i = k))
     (t := (univ : Finset Digit)) (f := c) (fun _ _ => mem_univ _)).symm
   simpa [freq,level,Fin.sum_univ_succ] using h
 
-private theorem freq_le (p : Profile) (c : Row → Digit) (k : ℕ) (a : Digit) :
+private theorem freq_le {m : ℕ} (p : Fin m → ℕ) (c : Fin m → Digit) (k : ℕ) (a : Digit) :
     freq p c k a ≤ level p k := card_le_card (filter_subset _ _)
 
-private theorem residual_count (p : Profile) (c : Row → Digit) (a : Digit) (k : ℕ) :
+private theorem residual_count {m : ℕ} (p : Fin m → ℕ) (c : Fin m → Digit) (a : Digit) (k : ℕ) :
     count (residual p c a) (k+1) = count p (k+2) + freq p c (k+1) a := by
-  let high := (univ : Finset Row).filter (fun i => k+2 ≤ p i)
-  let tied := ((univ : Finset Row).filter (fun i => p i = k+1)).filter (fun i => c i = a)
+  let high := (univ : Finset (Fin m)).filter (fun i => k+2 ≤ p i)
+  let tied := ((univ : Finset (Fin m)).filter (fun i => p i = k+1)).filter (fun i => c i = a)
   have he : (univ.filter (fun i => k+1 ≤ residual p c a i)) = high ∪ tied := by
     ext i
     by_cases h : c i = a <;> simp [high,tied,residual,h] <;> omega
@@ -592,6 +592,284 @@ public theorem lower_6_2 : LowerBound 6 2 14 := by
     apply Subtype.ext
     funext j
     exact uniqueHeavy j _ _ (allHeavy i (mem_filter.mp hi).2 j) (allHeavy l (mem_filter.mp hl).2 j)
+  omega
+
+private abbrev Team := Fin 13
+private abbrev Need := Team → ℕ
+private def Avoid {n : ℕ} (p : Need) (c : Team → Word n) :=
+  ∃ w : Word n, ∀ i, p i ≤ hammingDist w (c i)
+private def Balanced {n : ℕ} (c : Team → Word n) :=
+  ∀ j a, 4 ≤ sectionSize (fun i => c i j) a
+
+private theorem count_succ_level (p : Need) (k : ℕ) :
+    count p (k+1) + level p k = count p k := by
+  let upper := univ.filter (fun i => k+1 ≤ p i)
+  let tied := univ.filter (fun i => p i = k)
+  have he : upper ∪ tied = univ.filter (fun i => k ≤ p i) := by
+    ext i; simp [upper,tied]; omega
+  have hd : Disjoint upper tied := by
+    rw [disjoint_left]
+    intro i hi ht
+    simp [upper] at hi; simp [tied] at ht; omega
+  exact (card_union_of_disjoint hd).symm.trans (congrArg Finset.card he)
+
+private theorem bounded_count (p : Need) (k : ℕ) : count p k ≤ 13 :=
+  (card_le_card (filter_subset _ _)).trans (by decide)
+
+private theorem zero_count (p : Need) (k : ℕ) (h : ∀ i, p i ≤ k) : count p (k+1) = 0 := by
+  simp only [count,card_eq_zero,filter_eq_empty_iff]
+  intro i _; have := h i; omega
+
+private theorem two_frequencies (p : Need) (v : Team → Digit) (a : Digit) {k l : ℕ} (ne : k ≠ l) :
+    freq p v k a + freq p v l a ≤ sectionSize v a := by
+  let f (z : ℕ) := (univ.filter (fun i => p i = z)).filter (fun i => v i = a)
+  have dis : Disjoint (f k) (f l) := by
+    rw [disjoint_left]; intro i h t
+    simp [f] at h t; exact ne (h.1.symm.trans t.1)
+  have sub : f k ∪ f l ⊆ univ.filter (fun i => v i = a) := by
+    intro i hi; rcases mem_union.mp hi with h | h <;> exact mem_filter.mpr ⟨mem_univ _,(mem_filter.mp h).2⟩
+  exact (card_union_of_disjoint dis).symm.le.trans (card_le_card sub)
+
+private theorem avoid_front {n : ℕ} (p : Need) (c : Team → Word (n+1)) (a : Digit)
+    (h : Avoid (residual p (fun i => c i 0) a) (fun i => Fin.tail (c i))) : Avoid p c := by
+  obtain ⟨w,hw⟩ := h
+  refine ⟨Fin.cons a w,fun i => ?_⟩
+  have hh := hw i
+  rw [hammingDist_eq_tail, Fin.cons_zero, Fin.tail_cons]
+  by_cases he : c i 0 = a
+  · simpa [residual,he] using hh
+  · simp [residual,he,Ne.symm he] at hh ⊢
+    omega
+
+-- At four coordinates, use all 81 suffixes or the 32-word shell around
+-- the unique center requiring distance three.
+private theorem avoid_four (c : Team → Word 4) (p : Need) (top : ∀ i, p i ≤ 3)
+    (profile : (count p 3 = 0 ∧ count p 2 ≤ 8) ∨ (count p 3 = 1 ∧ count p 2 ≤ 7)) :
+    Avoid p c := by
+  classical
+  by_contra none
+  change ¬(∃ w, ∀ i, p i ≤ hammingDist w (c i)) at none
+  push Not at none
+  have indicator (k v : ℕ) : (∑ i : Team, if k ≤ p i then v else 0) = count p k * v := by
+    simp [count,Finset.sum_ite]
+  rcases profile with ⟨empty,h₂⟩ | ⟨one,h₂⟩
+  · have small (i : Team) : p i ≤ 2 := by
+      by_contra! h
+      have pos : 0 < count p 3 := card_pos.mpr ⟨i,mem_filter.mpr ⟨mem_univ _,h⟩⟩
+      omega
+    let bad (i : Team) (t : Fin 81) := hammingDist (word t.val) (c i) < p i
+    have cap (i : Team) : (univ.filter (bad i)).card ≤ 1 + (if 2 ≤ p i then 8 else 0) := by
+      have hi := small i
+      by_cases h : 2 ≤ p i
+      · simp [h]; apply (card_le_card _).trans (full_slice (c i) 1)
+        apply monotone_filter_right; intro t _ ht; change hammingDist _ _ < p i at ht; change _ ≤ 1; omega
+      · simp [h]; apply (card_le_card _).trans (full_slice (c i) 0)
+        apply monotone_filter_right; intro t _ ht; change hammingDist _ _ < p i at ht; change _ ≤ 0; omega
+    have total := count_cover univ bad (fun t _ => none _)
+    have weight := sum_le_sum (s := univ) (fun i _ => cap i)
+    simp only [sum_add_distrib,indicator,Finset.sum_const,Finset.card_univ,Fintype.card_fin,smul_eq_mul,mul_one] at weight
+    simp at total; omega
+  · obtain ⟨anchor,hs⟩ := card_eq_one.mp one
+    let e (j : Fin 4) := Equiv.swap (0 : Digit) (c anchor j)
+    let g (i : Team) (j : Fin 4) := (e j).symm (c i j)
+    let bad (i : Team) (t : Fin 81) := hammingDist (word t.val) (g i) < p i
+    have cap (i : Team) : (pool₄.filter (bad i)).card + (if 3 ≤ p i then 4 else 0) ≤
+        1 + (if 2 ≤ p i then 3 else 0) := by
+      by_cases hi : 3 ≤ p i
+      · have hai : i = anchor := by
+          have h : i ∈ (univ.filter (fun k => 3 ≤ p k)) := mem_filter.mpr ⟨mem_univ _,hi⟩
+          simpa [hs] using h
+        subst i
+        have hg : g anchor = fun _ => 0 := by funext j; simp [g,e]
+        have nohit : pool₄.filter (bad anchor) = ∅ := by
+          apply filter_eq_empty_iff.mpr
+          intro t ht bad'
+          have d := (mem_filter.mp ht).2
+          have h := top anchor
+          change hammingDist (word t.val) (g anchor) < p anchor at bad'
+          rw [hg] at bad'; omega
+        simp [nohit,hi,show 2 ≤ p anchor by omega]
+      · by_cases h : 2 ≤ p i
+        · simp [hi,h]; apply (card_le_card _).trans (hits₄ (g i))
+          apply monotone_filter_right; intro t _ ht; change hammingDist _ _ < p i at ht; omega
+        · simp [hi,h]; apply (card_le_card _).trans (short_shell (g i))
+          apply monotone_filter_right; intro t _ ht; change hammingDist _ _ < p i at ht; omega
+    have total := count_cover pool₄ bad (fun t _ => by
+      obtain ⟨i,hi⟩ := none (fun j => e j (word t.val j))
+      exact ⟨i,by simpa [bad,g,recode_distance] using hi⟩)
+    have weight := sum_le_sum (s := univ) (fun i _ => cap i)
+    have poolcard : pool₄.card = 32 := by decide +kernel
+    simp only [sum_add_distrib,indicator,Finset.sum_const,Finset.card_univ,Fintype.card_fin,smul_eq_mul,mul_one] at weight
+    omega
+
+private theorem max_of_zero (p : Need) (k : ℕ) (zero : count p (k+1) = 0) : ∀ i, p i ≤ k := by
+  intro i
+  by_contra! h
+  have pos : 0 < count p (k+1) := card_pos.mpr ⟨i,mem_filter.mpr ⟨mem_univ _,h⟩⟩
+  omega
+
+-- At each following stage we need only the number of rows at or above
+-- each distance requirement, and the frequencies in the chosen column.
+private theorem avoid_five (p : Need) (c : Team → Word 5) (top : ∀ i, p i ≤ 3)
+    (profile : count p 3 ≤ 3 ∨ (count p 3 ≤ 4 ∧ count p 2 ≤ 8)) : Avoid p c := by
+  let v (i : Team) := c i 0
+  let x := freq p v 3
+  let y := freq p v 2
+  have zero : count p 4 = 0 := zero_count p 3 top
+  have sx : x 0 + (x 1 + x 2) = count p 3 := by
+    have e : count p 4 + level p 3 = count p 3 := count_succ_level p 3; have f := sum_freq p v 3; dsimp [x]; omega
+  have sy : y 0 + (y 1 + y 2) + count p 3 = count p 2 := by
+    have e : count p 3 + level p 2 = count p 2 := count_succ_level p 2; have f := sum_freq p v 2; dsimp [y]; omega
+  have size := bounded_count p 2
+  have pick : ∃ a : Digit, (x a = 0 ∧ count p 3 + y a ≤ 8) ∨ (x a = 1 ∧ count p 3 + y a ≤ 7) := by
+    by_contra! h
+    have h₀ := h 0; have h₁ := h 1; have h₂ := h 2; omega
+  obtain ⟨a,ha⟩ := pick
+  apply avoid_front p c a
+  apply avoid_four _ (residual p v a) (fun i => (Nat.sub_le ..).trans (top i))
+  have eq₃ : count (residual p v a) 3 = x a := by
+    rw [residual_count p v a 2,zero,zero_add]
+  have eq₂ : count (residual p v a) 2 = count p 3 + y a := residual_count p v a 1
+  simpa only [← eq₃,← eq₂] using ha
+
+private theorem avoid_six_flat (c : Team → Word 6) (p : Need) (top : ∀ i, p i ≤ 3) : Avoid p c := by
+  classical
+  by_contra none
+  change ¬(∃ w, ∀ i, p i ≤ hammingDist w (c i)) at none
+  push Not at none
+  have hc : IsCovering 2 (univ.image c) := by
+    intro w
+    obtain ⟨i,hi⟩ := none w
+    exact ⟨c i,mem_image_of_mem _ (mem_univ _),by have := top i; omega⟩
+  have hh := (lower_6_2 _ hc).trans card_image_le
+  simp at hh
+
+private theorem avoid_six_profile (p : Need) (c : Team → Word 6) (top : ∀ i, p i ≤ 4)
+    (one : count p 4 ≤ 1) (profile : count p 3 ≤ 6 ∨ (count p 3 ≤ 7 ∧ Balanced c)) : Avoid p c := by
+  by_cases flat : count p 4 = 0
+  · exact avoid_six_flat c p (max_of_zero p 3 flat)
+  let v (i : Team) := c i 0
+  let x := freq p v 4
+  let y := freq p v 3
+  let z := freq p v 2
+  have zero : count p 5 = 0 := zero_count p 4 top
+  have sx : x 0 + (x 1 + x 2) = 1 := by
+    have e : count p 5 + level p 4 = count p 4 := count_succ_level p 4; have f := sum_freq p v 4; dsimp [x]; omega
+  have sy : y 0 + (y 1 + y 2) + 1 = count p 3 := by
+    have e : count p 4 + level p 3 = count p 3 := count_succ_level p 3; have f := sum_freq p v 3; dsimp [y]; omega
+  have pick : ∃ a : Digit, x a = 0 ∧ (y a ≤ 2 ∨ (y a ≤ 3 ∧ count p 3 + z a ≤ 8)) := by
+    by_contra! h
+    have h₀ := h 0; have h₁ := h 1; have h₂ := h 2
+    rcases profile with low | ⟨low,balanced⟩
+    · omega
+    · let m := sectionSize v
+      have total : m 0 + (m 1 + m 2) = 13 := sum_sections v
+      have m₀ : 4 ≤ m 0 := balanced 0 0
+      have m₁ : 4 ≤ m 1 := balanced 0 1
+      have m₂ : 4 ≤ m 2 := balanced 0 2
+      have cap (a : Digit) : y a + z a ≤ m a := two_frequencies _ _ _ (by decide)
+      have c₀ := cap 0; have c₁ := cap 1; have c₂ := cap 2; omega
+  obtain ⟨a,hx,hy⟩ := pick
+  let q := residual p v a
+  have q₄ : count q 4 = 0 := by rw [residual_count p v a 3,zero,zero_add]; exact hx
+  have q₃ : count q 3 = count p 4 + y a := residual_count p v a 2
+  have q₂ : count q 2 = count p 3 + z a := residual_count p v a 1
+  apply avoid_front p c a
+  apply avoid_five q _ (max_of_zero q 3 q₄)
+  omega
+
+private theorem avoid_seven (p : Need) (c : Team → Word 7) (top : ∀ i, p i ≤ 4)
+    (profile : count p 4 ≤ 3 ∨ (count p 4 ≤ 4 ∧ Balanced c)) : Avoid p c := by
+  let v (i : Team) := c i 0
+  let x := freq p v 4
+  let y := freq p v 3
+  have zero : count p 5 = 0 := zero_count p 4 top
+  have sx : x 0 + (x 1 + x 2) = count p 4 := by
+    have e : count p 5 + level p 4 = count p 4 := count_succ_level p 4; have f := sum_freq p v 4; dsimp [x]; omega
+  have sy : y 0 + (y 1 + y 2) + count p 4 ≤ 13 := by
+    have e : count p 4 + level p 3 = count p 3 := count_succ_level p 3; have f := sum_freq p v 3; have b := bounded_count p 3; dsimp [y]; omega
+  have pick : ∃ a : Digit, x a = 0 ∨ (x a = 1 ∧ (count p 4 + y a ≤ 6 ∨
+      (count p 4 + y a ≤ 7 ∧ Balanced c))) := by
+    rcases profile with low | ⟨low,balanced⟩
+    · have choice : ∃ a : Digit, x a = 0 ∨ (x a = 1 ∧ count p 4 + y a ≤ 6) := by
+        by_contra! h
+        have h₀ := h 0; have h₁ := h 1; have h₂ := h 2; omega
+      obtain ⟨a,ha | ⟨ha,hb⟩⟩ := choice
+      · exact ⟨a,Or.inl ha⟩
+      · exact ⟨a,Or.inr ⟨ha,Or.inl hb⟩⟩
+    · let m := sectionSize v
+      have total : m 0 + (m 1 + m 2) = 13 := sum_sections v
+      have m₀ : 4 ≤ m 0 := balanced 0 0
+      have m₁ : 4 ≤ m 1 := balanced 0 1
+      have m₂ : 4 ≤ m 2 := balanced 0 2
+      have cap (a : Digit) : x a + y a ≤ m a := two_frequencies _ _ _ (by decide)
+      have c₀ := cap 0; have c₁ := cap 1; have c₂ := cap 2
+      have choice : ∃ a : Digit, x a = 0 ∨ (x a = 1 ∧ count p 4 + y a ≤ 7) := by
+        by_contra! h
+        have h₀ := h 0; have h₁ := h 1; have h₂ := h 2; omega
+      obtain ⟨a,ha | ⟨ha,hb⟩⟩ := choice
+      · exact ⟨a,Or.inl ha⟩
+      · exact ⟨a,Or.inr ⟨ha,Or.inr ⟨hb,balanced⟩⟩⟩
+  obtain ⟨a,ha⟩ := pick
+  let q := residual p v a
+  have q₄ : count q 4 = x a := by rw [residual_count p v a 3,zero,zero_add]
+  have q₃ : count q 3 = count p 4 + y a := residual_count p v a 2
+  apply avoid_front p c a
+  rcases ha with flat | ⟨hx,hy⟩
+  · exact avoid_six_flat _ q (max_of_zero q 3 (q₄.trans flat))
+  · apply avoid_six_profile q _ (fun i => (Nat.sub_le ..).trans (top i)) (by omega)
+    rcases hy with h | ⟨h,hh⟩
+    · exact Or.inl (q₃ ▸ h)
+    · exact Or.inr ⟨q₃ ▸ h,fun j b => hh j.succ b⟩
+
+-- An unbalanced column can be moved to the front. If every column is
+-- balanced, the stronger frequency condition persists after deleting one.
+private theorem avoid_eight (c : Team → Word 8) : Avoid (fun _ => 4) c := by
+  let p : Need := fun _ => 4
+  have front (f : Team → Word 8) (a : Digit)
+      (h : sectionSize (fun i => f i 0) a ≤ 3 ∨ (sectionSize (fun i => f i 0) a ≤ 4 ∧ Balanced f)) :
+      Avoid p f := by
+    let v (i : Team) := f i 0
+    let q := residual p v a
+    have hc : count q 4 = sectionSize v a := by
+      rw [residual_count p v a 3]
+      simp [p,count,freq,sectionSize]
+    apply avoid_front p f a
+    apply avoid_seven q _ (fun i => Nat.sub_le ..)
+    rcases h with lo | ⟨lo,bal⟩
+    · exact Or.inl (hc ▸ lo)
+    · exact Or.inr ⟨hc ▸ lo,fun j b => bal j.succ b⟩
+  by_cases bal : Balanced c
+  · have total := sum_sections (fun i => c i 0)
+    have h : ∃ a, sectionSize (fun i => c i 0) a ≤ 4 := by
+      by_contra! none
+      have h₀ := none 0; have h₁ := none 1; have h₂ := none 2
+      simp at total; omega
+    obtain ⟨a,ha⟩ := h
+    exact front c a (Or.inr ⟨ha,bal⟩)
+  · change ¬ (∀ j a, 4 ≤ sectionSize (fun i => c i j) a) at bal
+    push Not at bal
+    obtain ⟨j,a,ha⟩ := bal
+    let e := Equiv.swap (0 : Fin 8) j
+    let f (i : Team) (k : Fin 8) := c i (e k)
+    obtain ⟨w,hw⟩ := front f a (Or.inl (by simpa [f,e] using (show sectionSize (fun i => c i j) a ≤ 3 by omega)))
+    exact ⟨fun k => w (e.symm k),fun i => by rw [reindex_distance]; exact hw i⟩
+
+/-- Blass and Litsyn (1998), Theorem 4. -/
+public theorem lower_8_3 : LowerBound 8 3 14 := by
+  classical
+  intro S hS
+  by_contra! small
+  have hc : Fintype.card ↥S ≤ Fintype.card Team := by simpa using (show S.card ≤ 13 by omega)
+  obtain ⟨u,hu,_⟩ := hS (fun _ => 0)
+  let _ : Nonempty ↥S := ⟨⟨u,hu⟩⟩
+  let ⟨emb⟩ := Function.Embedding.nonempty_of_card_le hc
+  obtain ⟨w,hw⟩ := avoid_eight (fun i => (Function.invFun emb i).val)
+  obtain ⟨c,hs,hd⟩ := hS w
+  have hh := hw (emb ⟨c,hs⟩)
+  change 4 ≤ hammingDist w ((Function.invFun emb (emb ⟨c,hs⟩)).val) at hh
+  rw [Function.leftInverse_invFun emb.injective] at hh
+  change 4 ≤ hammingDist w c at hh
   omega
 
 end LeapsInBounds.Proofs.TernaryCoveringBlassLitsyn
