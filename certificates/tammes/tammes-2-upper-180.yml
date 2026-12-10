@@ -1,0 +1,14 @@
+constant: tammes-2
+bound: upper
+value: 180
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.TammesTwo
+  theorem: LeapsInBounds.Proofs.TammesTwo.upper
+submitted_by: Deldor14
+date: 2026-12-10
+source: trivial
+notes: >-
+  Mathlib bounds the unoriented angle between any two vectors by pi.
+  Specializing to the two sphere points and converting radians to degrees
+  gives the matching upper bound. Formalized with OpenAI Codex.
