@@ -523,4 +523,13 @@ public theorem lower_11_1 : LowerBound 11 1 7822 := by
   norm_num at p h
   omega
 
+/-- The distance-three packing bound allows at most 153527 isolated centers
+at length fourteen. Substitution gives Habsieger's bound of 166526. -/
+public theorem lower_14_1 : LowerBound 14 1 166526 := by
+  intro C hc
+  have p := isolated_ratio (n := 14) (by decide) C
+  have h := habsieger_two_mod_three (n := 14) (by decide) C hc
+  norm_num at p h
+  omega
+
 end LeapsInBounds.Proofs.TernaryCoveringExcess
