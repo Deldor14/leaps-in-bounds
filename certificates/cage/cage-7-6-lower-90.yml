@@ -1,0 +1,16 @@
+constant: cage-7-6
+bound: lower
+value: 90
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CageBiplane
+  theorem: LeapsInBounds.Proofs.CageBiplane.lower_seven_six
+submitted_by: Deldor14
+date: 2026-12-10
+source: okeefe-wong-1981
+notes: >-
+  At order 86, the incidence Gram matrix contradicts the Bruck–Ryser
+  obstruction for a plane of order six. At order 88 its missing
+  off-diagonal entries form a matching and its determinant cannot be
+  a rational square. The existing 90-vertex construction is sharp.
+  Formalized with OpenAI Codex.

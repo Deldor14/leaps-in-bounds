@@ -1,0 +1,16 @@
+constant: affine-line-arrangements-general-position-5
+bound: upper
+value: 6
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.AffineGeneralFive
+  theorem: LeapsInBounds.Proofs.AffineGeneralFive.upper
+submitted_by: Deldor14
+date: 2026-12-10
+notes: >-
+  The five-line count attributed to R. Klee (1938) by G. Ringel (1956).
+  Helly's theorem reduces each covector to the signs of ten triples of
+  lines. The four-label packet conditions leave 62 masks, which reduce
+  to six classes under relabeling and reversal of sides. This supplies
+  the upper bound matching the six certified witnesses.
+  Formalized with OpenAI Codex.

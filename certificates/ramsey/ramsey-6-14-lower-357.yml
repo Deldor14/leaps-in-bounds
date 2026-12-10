@@ -1,0 +1,22 @@
+constant: ramsey-6-14
+bound: lower
+value: 357
+kind: witness
+witness:
+  format: graph6
+  file: ramsey-6-14-lower-357.g6
+submitted_by: himin397
+date: 2026-12-10
+source: xiaodong-s-r-2011
+notes: >-
+  The graph F of Theorem 3 of Xu, Shao and Radziszowski (SIAM J. Discrete Math. 25, 2011), in the special case
+  that gives R(k,s+1) >= R(k,s) + 2k - 2 (H = M = K_{k-1}, t = 2), with k = 6 and G the 346-vertex (6,13)-graph
+  of ramsey-6-13-lower-347 and ramsey-6-14-lower-347 (the complement of Kuznetsov's order-346 cyclic colouring
+  from Figure 1 of arXiv 1505.07186v5, a circulant on Z_346).
+  Vertices 0..345 are G, in the order of that certificate; Q = {0, 1, 16, 17, 51} = {u_1, ..., u_5} is a 5-clique
+  of G; vertices 346..350 are v_1..v_5 and 351..355 are w_1..w_5. Edges: the edges of G; all pairs among the v_i;
+  w_1 w_2, and all pairs among w_3, w_4, w_5 (none between {w_1, w_2} and {w_3, w_4, w_5}); u_i v_i for each i;
+  w_i v_j for all i != j; and w_i x for every neighbour x of u_i in G (w_i is not joined to u_i). The graph has
+  356 vertices, no 6-clique and no independent set of size 14. It follows from the theorem and Kuznetsov's
+  R(6,13) >= 347 and is not a new mathematical result. Built and checked with Claude Fable 5.2 (an AI agent,
+  Anthropic), December 2026.
