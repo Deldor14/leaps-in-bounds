@@ -68,8 +68,9 @@ private lemma irreducible_cubic {r : ℕ} (hr : 12 ≤ r) {t : ℤ} (sign : t = 
 
 private lemma forced_factor {n r : ℕ} [Nonempty (Fin n)]
     (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]
-    (order : n = (r+1)*(r^2+r+1)) (reg : ∀ i, G.degree i = r+1)
-    (diam : ∀ i j, ∃ w : G.Walk i j, w.length ≤ 3)
+    (identity : ∀ (R : Type) [CommRing R],
+      let B := (Nat.castRingHom R).mapMatrix (G.adjMatrix ℕ)
+      aeval B ((X-(r+1) • 1)*((walkPoly R r)^2-1)) = 0)
     {f : ℚ[X]} (irr : Irreducible f) (dvd : f ∣ (G.adjMatrix ℚ).charpoly) :
     f ∣ (X-C ((r:ℚ)+1)) * (cubic (r:ℚ) 1 * cubic (r:ℚ) (-1)) := by
   classical
@@ -85,7 +86,7 @@ private lemma forced_factor {n r : ℕ} [Nonempty (Fin n)]
       ← Polynomial.aeval_def]
     exact (AdjoinRoot.aeval_eq _).trans (AdjoinRoot.mk_eq_zero.mpr dvd)
   let P : K[X] := (X-(r+1) • 1)*((walkPoly K r)^2-1)
-  have ann : aeval B P = 0 := (equations G K order reg diam).2
+  have ann : aeval B P = 0 := identity K
   have sp := Matrix.mem_spectrum_of_isRoot_charpoly root
   have h := spectrum.subset_polynomial_aeval B P ⟨l,sp,rfl⟩
   rw [ann,spectrum.zero_eq] at h
@@ -127,15 +128,18 @@ private lemma weight (d : ℚ) (H : ℚ[X]) (hH : H.Monic)
     exact ⟨a,by push_cast; linarith⟩
 termination_by H.natDegree
 
-/-- Beyond degree twelve neither shifted cubic admits a rational root. -/
-public theorem upper {r : ℕ} (hr : 12 ≤ r) :
-    DegreeDiameter.UpperBound (r+1) 3 ((r+1)*(r^2+r+1)-1) := by
-  apply upper_of_no_regular (by omega)
-  intro n _ G _ order reg diam
+/-- For either sign of the excess, irreducibility forces the order to be a
+multiple of three times the degree plus one. -/
+public theorem order_multiple {n r : ℕ} [Nonempty (Fin n)] (hr : 12 ≤ r)
+    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]
+    (identity : ∀ (R : Type) [CommRing R],
+      let B := (Nat.castRingHom R).mapMatrix (G.adjMatrix ℕ)
+      aeval B ((X-(r+1) • 1)*((walkPoly R r)^2-1)) = 0) :
+    ∃ a : ℕ, (n : ℚ) = a*(3*((r:ℚ)+1)+1) := by
   let A := G.adjMatrix ℚ
   have test (f : ℚ[X]) (mon : f.Monic) (irr : Irreducible f) (dvd : f ∣ A.charpoly) :
       f = X-C ((r:ℚ)+1) ∨ (f.natDegree = 3 ∧ f.nextCoeff = 1) := by
-    have factors := forced_factor G order reg diam irr dvd
+    have factors := forced_factor G identity irr dvd
     rcases irr.prime.dvd_mul.mp factors with h | h
     · exact Or.inl (eq_of_monic_of_associated mon (monic_X_sub_C _)
         (irr.associated_of_dvd (irreducible_X_sub_C _) h))
@@ -152,7 +156,16 @@ public theorem upper {r : ℕ} (hr : 12 ≤ r) :
   have zero := A.trace_eq_neg_charpoly_nextCoeff
   rw [show A.trace = 0 from G.trace_adjMatrix ℚ] at zero
   have cf : A.charpoly.nextCoeff = 0 := by linarith
-  rw [cf,A.charpoly_natDegree_eq_dim,Fintype.card_fin,mul_zero,sub_zero,order] at ha
+  rw [cf,A.charpoly_natDegree_eq_dim,Fintype.card_fin,mul_zero,sub_zero] at ha
+  exact ⟨a,ha⟩
+
+/-- Beyond degree twelve neither shifted cubic admits a rational root. -/
+public theorem upper {r : ℕ} (hr : 12 ≤ r) :
+    DegreeDiameter.UpperBound (r+1) 3 ((r+1)*(r^2+r+1)-1) := by
+  apply upper_of_no_regular (by omega)
+  intro n _ G _ order reg diam
+  obtain ⟨a,ha⟩ := order_multiple hr G (fun R _ => (equations G R order reg diam).2)
+  rw [order] at ha
   have eq : ((r:ℤ)+1)*((r:ℤ)^2+r+1) = (a:ℤ)*(3*((r:ℤ)+1)+1) := by exact_mod_cast ha
   let d : ℤ := r+1
   have dvd : 3*d+1 ∣ 13 := ⟨9*d^2-12*d+13-27*a, by

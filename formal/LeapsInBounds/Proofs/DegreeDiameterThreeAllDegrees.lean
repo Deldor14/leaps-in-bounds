@@ -103,19 +103,21 @@ private lemma small_6 : DegreeDiameter.UpperBound 6 3 185 := by
   simp only [nsmul_eq_mul]
   decide
 
+private lemma certificate_8 : den 5 7 ∣ lhs 5 7 0 2 3 4 [(4,1),(1,4)] := by
+  refine ⟨dense 5 [2,2,1,1,2,2,0,3,3,3,3,4,1,1],?_⟩
+  have : CharP (ZMod 5)[X] 5 := inferInstance
+  simp only [lhs,den,jumps,walkPoly,dense,nsmul_eq_mul]
+  norm_num1
+  ring_nf
+  reduce_mod_char!
+  ring_nf
+  reduce_mod_char!
+
 private lemma small_8 : DegreeDiameter.UpperBound 8 3 455 := by
-  apply test (r := 7) (p := 5) (by decide) (by decide) 0 2 3 4 [(4,1),(1,4)]
-  · refine ⟨dense 5 [2,2,1,1,2,2,0,3,3,3,3,4,1,1],?_⟩
-    have : CharP (ZMod 5)[X] 5 := inferInstance
-    simp only [lhs,den,jumps,walkPoly,dense,nsmul_eq_mul]
-    norm_num1
-    ring_nf
-    reduce_mod_char!
-    ring_nf
-    reduce_mod_char!
-  · dsimp only
-    simp only [nsmul_eq_mul]
-    decide
+  apply test (r := 7) (p := 5) (by decide) (by decide) 0 2 3 4 _ certificate_8
+  dsimp only
+  simp only [nsmul_eq_mul]
+  decide
 
 private lemma small_10 : DegreeDiameter.UpperBound 10 3 909 := by
   apply test (r := 9) (p := 3) (by decide) (by decide) 1 1 1 1 [(1,1),(1,4)]
