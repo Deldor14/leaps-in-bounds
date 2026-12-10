@@ -91,7 +91,7 @@ theorem encode (a b : R5) (ind : ∃ i j,a i*b j ≠ a j*b i) :
   let f (i : Fin 5) := if active i then a i+k*b i else 1
   have hf i : f i≠0 := by
     by_cases h : active i
-    · simp only [f,if_pos h]
+    · simp only [f,ite_eq_left h]
       intro hz
       by_cases h₀ : b i=0
       · exact h.elim (fun h₁ => h₁ (by simpa [h₀] using hz)) (fun h₁ => h₁ h₀)
@@ -106,8 +106,8 @@ theorem encode (a b : R5) (ind : ∃ i j,a i*b j ≠ a j*b i) :
   have five : e 4=1 := sign_pos (mul_self_pos.mpr (hf 4))
   have two : Two c := by
     obtain ⟨i,j,hij⟩ := ind
-    have ai : active i := by by_contra! h; simp only [active,not_or,not_not] at h; simp [h.1,h.2] at hij
-    have aj : active j := by by_contra! h; simp only [active,not_or,not_not] at h; simp [h.1,h.2] at hij
+    have ai : active i := by by_contra h; simp only [active,not_or,not_not] at h; simp [h.1,h.2] at hij
+    have aj : active j := by by_contra h; simp only [active,not_or,not_not] at h; simp [h.1,h.2] at hij
     refine ⟨i,j,(ac i).mpr ai,(ac j).mpr aj,?_⟩
     intro eq
     have te : t i=t j := by
@@ -124,7 +124,7 @@ theorem encode (a b : R5) (ind : ∃ i j,a i*b j ≠ a j*b i) :
     apply sum_congr rfl
     intro i _
     by_cases h : active i
-    · simp only [z,E,if_pos h]
+    · simp only [z,E,ite_eq_left h]
       rw [show f i = a i+k*b i by simp [f,h]]
       ring
     · have h₀ : a i=0 ∧ b i=0 := by simpa [active] using h
@@ -134,7 +134,7 @@ theorem encode (a b : R5) (ind : ∃ i j,a i*b j ≠ a j*b i) :
     apply sum_congr rfl
     intro i _
     by_cases h : active i
-    · simp only [z,if_pos h,t,E]
+    · simp only [z,ite_eq_left h,t,E]
       field_simp [hf i]
     · have h₀ : a i=0 ∧ b i=0 := by simpa [active] using h
       simp [z,h,h₀.2]
@@ -159,7 +159,7 @@ theorem encode (a b : R5) (ind : ∃ i j,a i*b j ≠ a j*b i) :
     let w (i : Fin 5) := if active i then u i/E i else (s i : ℝ)
     have hw (i) : z w i=u i := by
       by_cases hi : active i
-      · simp only [z,w,if_pos hi]
+      · simp only [z,w,ite_eq_left hi]
         field_simp [ne i]
       · have eq : c i=5 := by simpa using mt (ac i).mp hi
         have h0 := sign_eq_zero_iff.mp (by simpa [masked,eq] using hu i)
@@ -171,7 +171,7 @@ theorem encode (a b : R5) (ind : ∃ i j,a i*b j ≠ a j*b i) :
       have h := hu i
       rw [← heq,sign_mul] at h
       exact mul_left_cancel₀ (he i) (show e i*SignType.sign (w i)=e i*s i by simpa [masked,(ac i).mpr hi,e] using h)
-    · simp only [w,if_neg hi]
+    · simp only [w,ite_eq_right hi]
       cases (s i) <;> norm_num
 
 end LeapsInBounds.Proofs.AffineLineFourAll

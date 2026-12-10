@@ -108,7 +108,7 @@ theorem patterns_relabel (σ : Equiv.Perm (Fin 4)) (c : Code) :
   have hh : Fin.snoc (twist σ (fun _ => 1) s) (1 : SignType) =
       Fin.snoc s 1 ∘ extend σ := by
     funext j
-    induction j using Fin.lastCases <;> first | rfl | simp [extend,twist,Function.comp_def]
+    induction j using Fin.lastCases <;> first | rfl | simp [extend,twist]
   change Admits _ (Fin.snoc _ _) ↔ Admits _ (Fin.snoc _ _)
   rw [hh]
   exact admits_comp _ _ _
