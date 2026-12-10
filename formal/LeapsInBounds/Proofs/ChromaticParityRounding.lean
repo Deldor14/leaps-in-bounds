@@ -127,4 +127,60 @@ theorem covering {n} (A : Finset (Fin n)) (ne : A.Nonempty)
     rw [sum₁,shifted,ite_eq_left hj] at d
     exact ⟨z,hz,by linarith only [d,b]⟩
 
+/-- In dimension eight the two rounding layers have covering radius one
+in undoubled coordinates. The estimate uses the smallest and the
+largest of the eight rounding errors. -/
+theorem covering_eight (p : Space 8) :
+    ∃ z ∈ lattice (univ : Finset (Fin 8)), dist p (point z) ≤ 2 := by
+  let A : Finset (Fin 8) := univ
+  let y (i : Fin 8) := p i / 2
+  let a (i : Fin 8) := |residual (y i)|
+  let u : Grid 8 := fun i => rounded (y i)
+  let v : Grid 8 := fun i => halfBase (y i)
+  let S := ∑ i, a i
+  let Q := ∑ i, (a i)^2
+  obtain ⟨j,_,hj⟩ := univ.exists_max_image a univ_nonempty
+  obtain ⟨k,_,hk⟩ := univ.exists_min_image a univ_nonempty
+  let m := a k
+  let M := a j
+  have ha (i) : 0 ≤ a i ∧ a i ≤ 1/2 := ⟨abs_nonneg _,abs_residual _⟩
+  have lo (i) : m ≤ a i := hk i (mem_univ _)
+  have hi (i) : a i ≤ M := hj i (mem_univ _)
+  have nonneg : 0 ≤ m+M := add_nonneg (ha k).1 (ha j).1
+  have width : 0 ≤ M-m ∧ M-m ≤ 1/2 := ⟨sub_nonneg.mpr (lo j),by linarith [(ha j).2,(ha k).1]⟩
+  have scale : m+M ≤ 1 := by linarith [(ha j).2,(ha k).2]
+  have quadratic : Q ≤ (m+M)*S - 8*m*M := by
+    calc Q ≤ ∑ i, ((m+M)*a i - m*M) := sum_le_sum (fun i _ => by
+           nlinarith only [mul_nonneg (sub_nonneg.mpr (lo i)) (sub_nonneg.mpr (hi i))])
+         _ = _ := by simp [S,sum_sub_distrib,← Finset.mul_sum]; ring
+  have convex := mul_nonneg width.1 (show 0 ≤ 1-2*(M-m) by linarith [width.2])
+  have sq₀ : (∑ i, (err A y u 0 i)^2) = Q := by
+    simp only [A,u,err,Q,a,residual,Int.cast_zero,zero_mul,zero_div,add_zero,sq_abs]
+  have abs₁ (i) : |err A y v 1 i| = 1/2 - a i := by
+    simpa [A,v,err,shift,a] using half_error (y i)
+  have sq₁ : (∑ i, (err A y v 1 i)^2) = Q-S+2 := by
+    simp_rw [← sq_abs (err A y v 1 _),abs₁]
+    calc (∑ i, (1/2-a i)^2) = ∑ i, ((a i)^2-a i+1/4) := by
+           apply sum_congr rfl; intro i _; ring
+         _ = _ := by simp [Q,S,sum_add_distrib,sum_sub_distrib]; ring
+  suffices hh : ∃ z ∈ lattice A, (∑ i, (y i-(z i:ℝ)/2)^2) ≤ 1 by
+    obtain ⟨z,hz,d⟩ := hh
+    refine ⟨z,hz,(sq_le_sq₀ dist_nonneg (by norm_num : (0:ℝ) ≤ 2)).mp ?_⟩
+    rw [dist_eq_norm,EuclideanSpace.real_norm_sq_eq]
+    have eq : (∑ i,(p-point z) i ^ 2) = 4*∑ i,(y i-(z i:ℝ)/2)^2 := by
+      rw [Finset.mul_sum]; apply sum_congr rfl; intro i _; dsimp [y]; ring
+    linarith only [eq,d]
+  by_cases small : S ≤ 1+2*(m+M)
+  · have mult := mul_le_mul_of_nonneg_left small nonneg
+    have H : Q ≤ 2*M := by nlinarith only [quadratic,convex,mult]
+    have E : |err A y u 0 j| = M := by simp [u,err,M,a,residual]
+    obtain ⟨z,hz,d⟩ := repair A y u 0 j (by rw [E]; exact (ha j).2)
+    rw [sq₀,E] at d
+    exact ⟨z,hz,by linarith⟩
+  · have mult := mul_le_mul_of_nonpos_left (le_of_not_ge small) (sub_nonpos.mpr scale)
+    have H : Q - S + 1 + 2*m ≤ 0 := by nlinarith only [quadratic,convex,mult]
+    obtain ⟨z,hz,d⟩ := repair A y v 1 k (by rw [abs₁]; linarith [(ha k).1])
+    rw [sq₁,abs₁] at d
+    exact ⟨z,hz,by dsimp [m] at H; linarith⟩
+
 end LeapsInBounds.Proofs.ChromaticParityGrid

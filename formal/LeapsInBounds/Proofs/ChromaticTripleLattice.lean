@@ -64,26 +64,36 @@ private theorem facet {n} {L : AddSubgroup (Grid n)} {s u : Grid n} (hs : s ∈ 
   rw [point_add,dist_eq_norm,dist_eq_norm,← sub_sub,norm_sub_sq_real (p-point s) (point u)] at h
   linarith
 
-/-- If nearest sites differ by three times a lattice vector, their cells
-are separated by at least twice the length of that vector. -/
+/-- The projections of two nearest-site cells onto a lattice direction
+give a lower bound on their separation. -/
+theorem projection_gap {n} {L : AddSubgroup (Grid n)} {s t u : Grid n}
+    (hs : s ∈ L) (ht : t ∈ L) (hu : u ∈ L) {c : ℝ}
+    (proj : ⟪point (t-s),point u⟫ = c * ‖point u‖^2) (nonzero : 0 < ‖point u‖)
+    {p q : Space n} (hp : ∀ w ∈ L, dist p (point s) ≤ dist p (point w))
+    (hq : ∀ w ∈ L, dist q (point t) ≤ dist q (point w)) :
+    (c-1)*‖point u‖ ≤ dist q p := by
+  have left := facet hs hu hp
+  have right := facet ht (L.neg_mem hu) hq
+  rw [point_neg,inner_neg_right,norm_neg] at right
+  have combine : q-p = (q-point t)+(point t-point s)-(p-point s) := by abel
+  have bridge := real_inner_le_norm (q-p) (point u)
+  nth_rw 1 [combine] at bridge
+  rw [inner_sub_left,inner_add_left,← point_sub,proj] at bridge
+  rw [dist_eq_norm]
+  apply (mul_le_mul_iff_left₀ nonzero).mp
+  linarith only [left,right,bridge]
+
+/-- Sites differing by three times a lattice vector have cells at least
+twice the length of that vector apart. -/
 theorem separated {n} {L : AddSubgroup (Grid n)} {s t u : Grid n}
     (hs : s ∈ L) (ht : t ∈ L) (hu : u ∈ L) (diff : t-s=u+u+u) (nonzero : 0 < ‖point u‖)
     {p q : Space n} (hp : ∀ w ∈ L, dist p (point s) ≤ dist p (point w))
     (hq : ∀ w ∈ L, dist q (point t) ≤ dist q (point w)) :
     2*‖point u‖ ≤ dist q p := by
-  have left := facet hs hu hp
-  have right := facet ht (L.neg_mem hu) hq
-  rw [point_neg,inner_neg_right,norm_neg] at right
-  have delta : point t - point s = point u + point u + point u := by
-    simpa using congrArg point diff
-  have combine : q-p = (q-point t)+(point t-point s)-(p-point s) := by abel
-  have bridge := real_inner_le_norm (q-p) (point u)
-  nth_rw 1 [combine] at bridge
-  rw [inner_sub_left,inner_add_left,delta,inner_add_left,inner_add_left,
-    real_inner_self_eq_norm_sq] at bridge
-  rw [dist_eq_norm]
-  apply (mul_le_mul_iff_left₀ nonzero).mp
-  linarith only [left,right,bridge]
+  have proj : ⟪point (t-s),point u⟫ = 3 * ‖point u‖^2 := by
+    rw [diff,point_add,point_add,inner_add_left,inner_add_left,real_inner_self_eq_norm_sq]
+    ring
+  linarith only [projection_gap hs ht hu proj nonzero hp hq]
 
 private def residue {n} (z : Grid n) (j : Fin n) : Fin 3 :=
   ⟨(z j % 3).toNat, by omega⟩
