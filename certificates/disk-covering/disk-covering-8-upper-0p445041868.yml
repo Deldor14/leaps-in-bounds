@@ -1,0 +1,15 @@
+constant: disk-covering-8
+bound: upper
+value: '0.445041868'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.DiskCoveringEight
+  theorem: LeapsInBounds.Proofs.DiskCoveringEight.upper
+submitted_by: Deldor14
+date: 2026-12-10
+source: nagy-1975
+notes: >-
+  The central disk and seven equally spaced outer disks realize the exact
+  construction radius 1/(1+2 cos(2π/7)). The certificate rounds this
+  radius upward using the cubic satisfied by 2 cos(2π/7). See also
+  G. Fejes Tóth (2005). Formalized with OpenAI Codex.
