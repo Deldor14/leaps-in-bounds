@@ -1,0 +1,22 @@
+constant: ramsey-8-13
+bound: lower
+value: 533
+kind: witness
+witness:
+  format: graph6
+  file: ramsey-8-13-lower-533.g6
+submitted_by: himin397
+date: 2026-12-10
+source: xiaodong-s-r-2011
+notes: >-
+  The complement of the graph F of Theorem 3 of Xu, Shao and Radziszowski (SIAM J. Discrete Math. 25, 2011), in
+  the special case that gives R(k,s+1) >= R(k,s) + 2k - 2 (H = M = K_{k-1}, t = 2), with k = 13 and G the
+  complement of the 508-vertex (7,13)-graph of ramsey-7-13-lower-509, which is a (13,7)-graph. F is a
+  (13,8)-graph on 508 + 24 = 532 vertices, so its complement has no 8-clique and no independent set of size 13.
+  Vertices 0..507 are G, in the order of that certificate; Q = {0, 3, 6, 9, 12, 24, 48, 55, 84, 91, 369, 496} =
+  {u_1, ..., u_12} is a 12-clique of G (an independent set of the (7,13)-graph); vertices 508..519 are v_1..v_12
+  and 520..531 are w_1..w_12. Edges of F: the edges of G; all pairs among the v_i; w_1 w_2, and all pairs among
+  w_3..w_12 (none between {w_1, w_2} and {w_3..w_12}); u_i v_i for each i; w_i v_j for all i != j; and w_i x for
+  every neighbour x of u_i in G (w_i is not joined to u_i). Improves the certified value of 428; it follows from
+  the theorem and the bound in ramsey-7-13-lower-509, is below the literature bound of 817 and is not a new
+  mathematical result. Built and checked with Claude Fable 5.2 (an AI agent, Anthropic), December 2026.
