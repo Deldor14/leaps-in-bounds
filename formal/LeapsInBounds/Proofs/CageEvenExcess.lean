@@ -25,17 +25,15 @@ variable {n d k : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]
 
 private lemma connected [Nonempty (Fin n)] (hk : 2 ≤ k) (reg : ∀ i, G.degree i = d+1)
     (girth : G.egirth = 2*((k+1 : ℕ) : ℕ∞))
-    (ord : n = 2*(1+d*∑ j ∈ range k, d^j)+1) : G.Connected := by
+    (small : n < 2*(1+(d+1)*∑ j ∈ range k, d^j)) : G.Connected := by
   let S := ∑ j ∈ range k, d^j
-  have one : 1 ≤ S := by
-    exact (by simpa using (single_le_sum (f := fun i => d^i) (fun _ _ => Nat.zero_le _) (mem_range.mpr (by omega : 0 < k))))
+  change n < 2*(1+(d+1)*S) at small
   have cover (v : Fin n) : 1+(d+1)*S ≤ #(starts G v ∅ k) := by
     have hc := sum_card_paths reg (v := v) (F := ∅) (by simp) (by simp) (D := k)
       (by rw [girth]; norm_cast; omega)
     rw [← card_starts (by rw [girth]; norm_cast; omega)] at hc
     simpa [S] using hc
-  change n = 2*(1+d*S)+1 at ord
-  have small : n < 2*(1+(d+1)*S) := by nlinarith only [ord,one]
+
   constructor
   intro u v
   have mem {a b : Fin n} (h : a ∈ starts G b ∅ k) : G.Reachable a b := by
@@ -168,23 +166,23 @@ private lemma nb_far (conn : G.Connected) (reg : ∀ i, G.degree i = d+1) (hk : 
     have := nbr_dist u v w hw
     omega
 
-private lemma internal (conn : G.Connected) (reg : ∀ i, G.degree i = d+1) (hk : 2 ≤ k)
+private lemma internal {e : ℕ} (conn : G.Connected) (reg : ∀ i, G.degree i = d+1) (hk : 2 ≤ k)
     (girth : G.egirth = 2*((k+1 : ℕ) : ℕ∞))
-    (ord : n = 2*(1+d*∑ j ∈ range k, d^j)+1) (v : Fin n) :
+    (ord : n = 2*(1+d*∑ j ∈ range k, d^j)+e) (v : Fin n) :
     let F := outside (k := k) G v
-    ∑ u ∈ F, nb G u F = d+1 := by
+    ∑ u ∈ F, nb G u F = e*(d+1) := by
   classical
   let F := outside (k := k) G v
   let S := ∑ j ∈ range k, d^j
   have sz := outside_size G conn reg girth v
   simp only [Nat.add_sub_cancel] at sz
   change 1+(d+1)*S+#F = n at sz
-  change n = 2*(1+d*S)+1 at ord
+  change n = 2*(1+d*S)+e at ord
   have geom : d*S+1 = S+d^k := by
     have h := sum_range_succ' (fun j => d^j) k
     rw [sum_range_succ] at h
     simpa [S,pow_succ',←mul_sum] using h.symm
-  have fs : #F = d^k+1 := by nlinarith only [sz,ord,geom]
+  have fs : #F = d^k+e := by nlinarith only [sz,ord,geom]
   have cut : ∑ u ∈ Fᶜ, nb G u F = #(layer G v k)*d := by
     have sub (u : Fin n) (hu : u ∈ Fᶜ) : G.dist u v ≤ k := by simpa [F,outside] using hu
     rw [sum_congr rfl (fun u hu => nb_far G conn reg hk girth v u (sub u hu)),←sum_filter,sum_const,smul_eq_mul]
@@ -198,7 +196,7 @@ private lemma internal (conn : G.Connected) (reg : ∀ i, G.degree i = d+1) (hk 
   have count : (∑ u ∈ F, nb G u F) + ∑ u ∈ F, nb G u Fᶜ = #F*(d+1) := by
     rw [←sum_add_distrib,sum_congr rfl (fun u _ => (partition G u F).trans (reg u)),sum_const,smul_eq_mul]
   rw [cross G F Fᶜ,cut,last,fs] at count
-  change (∑ u ∈ F, nb G u F) = d+1
+  change (∑ u ∈ F, nb G u F) = e*(d+1)
   nlinarith only [count]
 
 private lemma outward_symm (conn : G.Connected) (girth : G.egirth = 2*((k+1 : ℕ) : ℕ∞))
@@ -323,8 +321,10 @@ public theorem no_excess_one {d r n : ℕ} (hd : 3 ≤ d) (hr : 3 ≤ r)
   have : Nonempty (Fin n) := ⟨⟨0,hn⟩⟩
   let x : Fin n := ⟨0,hn⟩
   let F := outside (k := k) G x
-  have conn := connected G (by omega : 2 ≤ k) reg girth ord
-  have total : ∑ u ∈ F, nb G u F = q+1 := internal G conn reg (by omega) girth ord x
+  have s1 : 1 ≤ ∑ j ∈ range k, q^j := by
+    simpa using (single_le_sum (f := fun i => q^i) (fun _ _ => Nat.zero_le _) (mem_range.mpr (by omega : 0 < k)))
+  have conn := connected G (by omega : 2 ≤ k) reg girth (by nlinarith only [ord,s1])
+  have total : ∑ u ∈ F, nb G u F = q+1 := by simpa using internal G conn reg (by omega) girth ord x
   have some : ∃ u ∈ F, ∃ v ∈ F, G.Adj u v := by
     by_contra! h
     have zero (u : Fin n) (hu : u ∈ F) : nb G u F = 0 := by
