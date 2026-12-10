@@ -1,0 +1,15 @@
+constant: binary-nonoverlapping-code-31
+bound: lower
+value: 14564533
+kind: witness
+witness:
+  format: generator
+  file: binary-nonoverlapping-code-31-lower-14564533.py
+  output: codewords
+  output_sha256: '807c8b46df01ac77f5a1609591b37178dc8ac9375626526717f95eb55630888b'
+submitted_by:
+  github: weiwenlan
+  name: Wenlan Wei
+date: 2026-12-09
+source: levenshtein-1964
+notes: 'The codes W_k(n) of Levenshtein, reversed, which are the construction S_k(n) of Chee, Kiah, Purkayastha and Wang (arXiv:1209.0236, Section III), with k = 4: the words 0^k 1 w 1, where w has length n - k - 2 and no k consecutive zeros. k = 4 maximizes the size for this n. A generator that prints the code, adapted from the n = 29 certificate by GitHub Copilot (an AI agent), and checked with the family checker.'
