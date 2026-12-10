@@ -57,7 +57,7 @@ theorem nearest {n} (L : AddSubgroup (Grid n)) (p : Space n) :
   · have le := hmin 0 zero
     simpa using le.trans (by simpa using (le_of_not_ge near) : dist p (point 0) ≤ _)
 
-private theorem facet {n} {L : AddSubgroup (Grid n)} {s u : Grid n} (hs : s ∈ L) (hu : u ∈ L)
+theorem facet {n} {L : AddSubgroup (Grid n)} {s u : Grid n} (hs : s ∈ L) (hu : u ∈ L)
     {p : Space n} (best : ∀ w ∈ L, dist p (point s) ≤ dist p (point w)) :
     2 * ⟪p-point s, point u⟫ ≤ ‖point u‖^2 := by
   have h := (sq_le_sq₀ dist_nonneg dist_nonneg).mpr (best (s+u) (L.add_mem hs hu))
