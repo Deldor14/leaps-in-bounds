@@ -1,0 +1,13 @@
+constant: sorting-network-size-17
+bound: lower
+value: 56
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.SortingNetworkSeventeen
+  theorem: LeapsInBounds.Proofs.SortingNetworkSeventeen.lower_17
+submitted_by: Deldor14
+date: 2026-12-10
+source: van-voorhis-1972
+notes: >-
+  The one-value inequality gives S(17) ≥ S(16) + 5. The certified
+  16-wire lower bound of 51 yields 56. Formalized with OpenAI Codex.
