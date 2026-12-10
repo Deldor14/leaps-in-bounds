@@ -1,0 +1,14 @@
+constant: cage-6-10
+bound: lower
+value: 1566
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CageSmallExcessBipartite
+  theorem: LeapsInBounds.Proofs.CageSmallExcessBipartite.lower_six_ten
+submitted_by: Deldor14
+date: 2026-12-10
+source: biggs-ito-1980
+notes: >-
+  At girth ten the Moore order and excesses one and two are impossible.
+  At excess three the graph must be regular bipartite, hence of even
+  order. This proves the published bound. Formalized with OpenAI Codex.

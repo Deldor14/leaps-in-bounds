@@ -1,0 +1,15 @@
+constant: cage-5-14
+bound: lower
+value: 10926
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CageExcessTwoWalks
+  theorem: LeapsInBounds.Proofs.CageExcessTwoWalks.lower_five_fourteen
+submitted_by: Deldor14
+date: 2026-12-10
+source: biggs-ito-1980
+notes: >-
+  The regular heptagon obstruction excludes Moore equality. At excess
+  two, closed walk counts of lengths 22 and 2 violate Frobenius modulo
+  eleven. The walk recurrence is valid for all regular degrees at least
+  four and even girths at least six. Formalized with OpenAI Codex.

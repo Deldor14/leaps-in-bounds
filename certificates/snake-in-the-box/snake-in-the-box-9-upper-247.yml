@@ -1,0 +1,13 @@
+constant: snake-in-the-box-9
+bound: upper
+value: 247
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.ShellLPBounds
+  theorem: LeapsInBounds.Proofs.ShellLPBounds.snake_9_upper
+submitted_by: pinetail-a
+date: 2026-12-10
+notes: >-
+  Formalized with Google Gemini. End-to-end complement-shell LP dual
+  certificate from IsSnake in Q_9 using the sharpened open-snake C3 bound (RHS
+  12n - 12) and F5 >= 0, improving the catalogued upper bound from 248 to 247.

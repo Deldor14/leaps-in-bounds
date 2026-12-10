@@ -1,0 +1,16 @@
+constant: cage-4-14
+bound: lower
+value: 2189
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CageAntipodalCycles
+  theorem: LeapsInBounds.Proofs.CageAntipodalCycles.lower_four_fourteen
+submitted_by: Deldor14
+date: 2026-12-10
+source: biggs-ito-1980
+notes: >-
+  At excess two, 2188 vertices each have 12 shortest paths to their
+  antipode at distance 8. Rotation and reversal partition the doubled
+  paths into classes of 32, which does not divide 2188 times 12.
+  The Moore order and excess one are already excluded. Formalized
+  with OpenAI Codex.
