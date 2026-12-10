@@ -1,0 +1,15 @@
+constant: cage-5-10
+bound: lower
+value: 686
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CageEvenTwoTrace
+  theorem: LeapsInBounds.Proofs.CageEvenTwoTrace.lower_five_ten
+submitted_by: Deldor14
+date: 2026-12-10
+source: biggs-ito-1980
+notes: >-
+  The Moore order and excess one are impossible. At excess two, the
+  radius-four complement induces a star, and ordinary and antipodal
+  trace recurrences contradict Frobenius in characteristic seven.
+  Odd degree excludes odd orders. Formalized with OpenAI Codex.
