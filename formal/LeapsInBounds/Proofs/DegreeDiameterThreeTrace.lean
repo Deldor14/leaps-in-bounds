@@ -22,6 +22,9 @@ namespace LeapsInBounds.Proofs.DegreeDiameterThreeTrace
 open Matrix Finset SimpleGraph Polynomial
 private abbrev Mat (n : ℕ) (R : Type) := Matrix (Fin n) (Fin n) R
 public def ones {n : ℕ} (R : Type) [One R] : Matrix (Fin n) (Fin n) R := .of fun _ _ => 1
+public theorem trace_ones {n : ℕ} (R : Type) [Semiring R] : (ones (n := n) R).trace = n := by
+  simp [ones,Matrix.trace,Matrix.diag]
+
 variable {n r : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]
 private abbrev A := G.adjMatrix ℕ
 
@@ -142,13 +145,12 @@ public theorem equations (R : Type) [CommRing R] (order : n = (r+1)*(r^2+r+1)) (
     rw [Matrix.smul_mul,one_mul,sub_self]
   exact ⟨square,ann⟩
 
-/-- A cubic Frobenius trace test for a proposed defect-one order. The
-divisibility can be checked in the small polynomial ring over the prime field. -/
-public theorem upper_of_trace {r p : ℕ} (hr : 2 ≤ r) (prime : Nat.Prime p) (c : ℕ)
-    (divides : (X-(r+1) • 1)*((walkPoly (ZMod p) r)^2-1) ∣
-      X^(p*p)+X^p+X+1 - c • ((walkPoly (ZMod p) r)^2-1))
-    (residue : let n : ℕ := (r+1)*(r^2+r+1)
-      (n : ZMod p) ≠ c • ((n+2) • (n : ZMod p))) :
+/-- To improve the Moore obstruction by one more vertex it suffices to
+exclude a regular graph of the defect-one order. -/
+public theorem upper_of_no_regular {r : ℕ} (hr : 2 ≤ r)
+    (exclude : ∀ (n : ℕ) [Nonempty (Fin n)] (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],
+      n = (r+1)*(r^2+r+1) → (∀ i, G.degree i = r+1) →
+      (∀ i j, ∃ w : G.Walk i j, w.length ≤ 3) → False) :
     DegreeDiameter.UpperBound (r+1) 3 ((r+1)*(r^2+r+1)-1) := by
   intro n G spec
   classical
@@ -169,9 +171,21 @@ public theorem upper_of_trace {r p : ℕ} (hr : 2 ≤ r) (prime : Nat.Prime p) (
     exact (dist_le w).trans hw
   have reg := DegreeDiameterDamerell.degree_eq conn deg diam (by
     simp [order,sum_range_succ]; nlinarith)
+  exact exclude n G order reg spec.2
+
+/-- A cubic Frobenius trace test for a proposed defect-one order. The
+divisibility can be checked in the small polynomial ring over the prime field. -/
+public theorem upper_of_trace {r p : ℕ} (hr : 2 ≤ r) (prime : Nat.Prime p) (c : ℕ)
+    (divides : (X-(r+1) • 1)*((walkPoly (ZMod p) r)^2-1) ∣
+      X^(p*p)+X^p+X+1 - c • ((walkPoly (ZMod p) r)^2-1))
+    (residue : let n : ℕ := (r+1)*(r^2+r+1)
+      (n : ZMod p) ≠ c • ((n+2) • (n : ZMod p))) :
+    DegreeDiameter.UpperBound (r+1) 3 ((r+1)*(r^2+r+1)-1) := by
+  apply upper_of_no_regular hr
+  intro n _ G _ order reg diam
   let f := Nat.castRingHom (ZMod p)
   let B := f.mapMatrix (G.adjMatrix ℕ)
-  obtain ⟨square,ann⟩ := equations G (ZMod p) order reg spec.2
+  obtain ⟨square,ann⟩ := equations G (ZMod p) order reg diam
   obtain ⟨q,hq⟩ := divides
   have h := congrArg (aeval B) hq
   rw [map_mul,ann,zero_mul,map_sub,map_nsmul,square] at h

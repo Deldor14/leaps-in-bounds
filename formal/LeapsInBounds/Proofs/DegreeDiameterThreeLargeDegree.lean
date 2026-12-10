@@ -130,29 +130,12 @@ termination_by H.natDegree
 /-- Beyond degree twelve neither shifted cubic admits a rational root. -/
 public theorem upper {r : ℕ} (hr : 12 ≤ r) :
     DegreeDiameter.UpperBound (r+1) 3 ((r+1)*(r^2+r+1)-1) := by
-  intro n G spec
-  classical
-  by_contra! h
-  have bound := DegreeDiameterThreeIrreducible.upper (d := r+1) (by omega) n G spec
-  simp [sum_range_succ] at bound
-  have order : n = (r+1)*(r^2+r+1) := by
-    have eq : (r+1)*(1+r+r^2) = (r+1)*(r^2+r+1) := by ring
-    omega
-  have hn : 0 < n := by rw [order]; positivity
-  have : Nonempty (Fin n) := ⟨⟨0,hn⟩⟩
-  have deg (i : Fin n) : G.degree i ≤ r+1 := by
-    refine le_trans (le_of_eq ?_) (spec.1 i)
-    rw [← Nat.card_coe_set_eq, Nat.card_eq_fintype_card, card_neighborSet_eq_degree]
-  have conn : G.Connected := ⟨fun u v => (spec.2 u v).choose.reachable⟩
-  have diam (u v : Fin n) : G.dist u v ≤ 3 := by
-    obtain ⟨w,hw⟩ := spec.2 u v
-    exact (dist_le w).trans hw
-  have reg := DegreeDiameterDamerell.degree_eq conn deg diam (by
-    simp [order,sum_range_succ]; nlinarith)
+  apply upper_of_no_regular (by omega)
+  intro n _ G _ order reg diam
   let A := G.adjMatrix ℚ
   have test (f : ℚ[X]) (mon : f.Monic) (irr : Irreducible f) (dvd : f ∣ A.charpoly) :
       f = X-C ((r:ℚ)+1) ∨ (f.natDegree = 3 ∧ f.nextCoeff = 1) := by
-    have factors := forced_factor G order reg spec.2 irr dvd
+    have factors := forced_factor G order reg diam irr dvd
     rcases irr.prime.dvd_mul.mp factors with h | h
     · exact Or.inl (eq_of_monic_of_associated mon (monic_X_sub_C _)
         (irr.associated_of_dvd (irreducible_X_sub_C _) h))
