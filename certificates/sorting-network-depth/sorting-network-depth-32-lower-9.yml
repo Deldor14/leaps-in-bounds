@@ -1,0 +1,12 @@
+constant: sorting-network-depth-32
+bound: lower
+value: 9
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.SortingNetworkLayerCapacity
+  theorem: LeapsInBounds.Proofs.SortingNetworkLayerCapacity.lower_32
+submitted_by: Deldor14
+date: 2026-12-10
+notes: >-
+  Eight layers on 32 wires can contain at most 128 comparators.
+  The certified size bound is 131. Formalized with OpenAI Codex.

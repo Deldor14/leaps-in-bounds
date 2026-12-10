@@ -1,0 +1,16 @@
+constant: cage-20-5
+bound: lower
+value: 403
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CageBrown
+  theorem: LeapsInBounds.Proofs.CageBrown.lower_20_5
+submitted_by: Deldor14
+date: 2026-12-10
+source: brown-1967
+notes: >-
+  Brown's excess-one theorem excludes 402 vertices. On the two nonconstant
+  antipodal subspaces, nonzero rational traces force the discriminants
+  4d+1 and 4d-7 to be squares, with a separate check for d=4.
+  The existing strict diameter-two bound excludes 401 vertices.
+  Formalized with OpenAI Codex.

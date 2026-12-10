@@ -1,0 +1,665 @@
+module
+
+public import LeapsInBounds.Proofs.AffineGeneralSeven.Witness
+import Mathlib.Tactic
+
+/-! # Relabeling certificates for six-line prefixes
+
+Each entry records the fifteen new signs, the index of a representative
+and the signed permutation carrying it to the full word. Lean checks
+all relabelings as well as equality with the admissible suffix spectrum. -/
+
+namespace LeapsInBounds.Proofs.AffineGeneralSeven
+
+private theorem row0 : Complete 0 :=
+  complete_of_check 0 32
+    0xfffe0063fff0034fff80143fee006cfff00223fec00a4ff300303ecc00dcffe003e3fe80114ff2004c3ec8014cfe2005a3e880184f220068348801bcffc00693fe00188ff0005b3ec00150fe0004d3e800118f20003f348000e0fc000313e0000a8f00002334000070e0000153000003880000070000001a (by decide +kernel)
+
+private theorem row524288 : Complete 524288 :=
+  complete_of_check 524288 29
+    0x3fff801efffc132bffe0498ffb811f3ffc0460ffb01113fcc0428fb301033ff803f0ffa00f53fc803b8fb200e73f880380fa200d93c880348ffc00cb3fe00310ff000bd3ec002d8fe000af3e8002a0f2000a13f000268f8000933c000230e000085180001f82000077000001c0 (by decide +kernel)
+
+private theorem row786432 : Complete 786432 :=
+  complete_of_check 786432 29
+    0x3fff803afffc12bbffe0786ffb81d53ffc0738ffb01c73fcc0700fb301b93ff806c8ffa01ab3fc80690fb2019d3f880658fa2018f3ff005beff8017dbfc0062efb001813f8005e8fa001733f0005b07c001653e00057878001571a000540280014918000508200013b000004d0 (by decide +kernel)
+
+private theorem row917504 : Complete 917504 :=
+  complete_of_check 917504 22
+    0xfffe015bfff0492fff81dabfee090efff02373fec08c0ff302293ff80888ffa021b3fc80850fe2020d3ff00276ff800b2bfc00302fe000c7bf00033a7c002060f0007fc2c001f80a0007c420001ea0000078c (by decide +kernel)
+
+private theorem row851968 : Complete 851968 :=
+  complete_of_check 851968 31
+    0x3fff8072fffc11dbffe074effb823cbffc0baeffb02df3fcc0b60fb302d13ff80b28ffa02c33fc80af0fb202b53ff005867fc02ae3fe005da7f802a73fc006127f002a03ec00a727b002921f400a2c79002841a4009f429002761f0009bc78002681a000984280025a1800094c200024c00000914 (by decide +kernel)
+
+private theorem row983040 : Complete 983040 :=
+  complete_of_check 983040 26
+    0xfffe023bfff045afff81ccbfee08d6fff02e4bfec0da6ff3035d3ff80d58ffa034f3fc80d20ffc00969ff00d04ff800ab9fe00ce8ff000b99fc00ccc7d0032c0f400c942d0031e0a400c5c7c003100f000c242c003020a000bec20002f400000bb4 (by decide +kernel)
+
+private theorem row1015808 : Complete 1015808 :=
+  complete_of_check 1015808 24
+    0xfffe02abfff043efff81c5bfee08bafff02ddbfec0d8affe03d43fe80f34ffc008f9ff00f183fc03bf3fe002927f803b80fe00ec43d803aa0b600e8c3d0039c0b400e54290038e0f000e1c2c003800a000de4200037200000dac (by decide +kernel)
+
+private theorem row1032192 : Complete 1032192 :=
+  complete_of_check 1032192 17
+    0x3fff80c6fffc108bffe06fafff02d6bff810a0ffc00889ff010843fc041a0bf0104c2dc040c0b6010142d003fe0a400fdc2c003f00a000fa420003e200000f6c (by decide +kernel)
+
+private theorem row860160 : Complete 860160 :=
+  complete_of_check 860160 39
+    0x3fff80e27ffe06ebfff04067ffc0d0bffe06de7ff816dffee089e7fb809bfffc0b3e7ff015fffec0d6e7fb0094ffcc0f667f3008dfecc10b67b30086dff40ace7f903469fc40f2e7b104269f440f12791041f9a44106229104119ff0125a7f8048a1fc0120c7b0047c1f4011d4790046e1a40119c29004601f00116478004521a00112c2800444180010f42000436000010bc (by decide +kernel)
+
+private theorem row991232 : Complete 991232 :=
+  complete_of_check 991232 34
+    0xfffe03f9fff819efffc0fa9fff0326fff81b09ffe05efffb82209fee02c3fff02c89ffc05d3ffb03549fec02a7ff303d29fcc028b7fd02ac9fe40cfe7f103bd9f440eda3d103af8b440ea2291040a9ff0123e7f804ea9fc013787d004d70f4013402d004c90a4013087c004bb0f0012d02c004ad0a001298200049f00001260 (by decide +kernel)
+
+private theorem row1024000 : Complete 1024000 :=
+  complete_of_check 1024000 35
+    0x3fff811a7ffe060bfff03ce7ffc0c2bffe06a67ff818dbfee08667fb80befffc0b067ff0182ffec0d367fb00b7dff40a963fd02909fe40ce23f903318f640caa2d903238f440e862d1039a8a44100e7fc04888ff011ea7f804e38fe013723d804d58b60133a3d005228b40146e290050f0f0014202c005010a0013e820004f3000013b0 (by decide +kernel)
+
+private theorem row1040384 : Complete 1040384 :=
+  complete_of_check 1040384 26
+    0xfffe04d9fff8166fffc0ec9fff02eefff81a29ffe061afff02ba9ffc0a7a7fd02978ff40a262fd02828b7409ee2d9031c8b440e4e29103fc9ff012063fc04738bf011b22dc04658b60131e2d005148a4015162c005390a0014c8200052b00001490 (by decide +kernel)
+
+private theorem row1028096 : Complete 1028096 :=
+  complete_of_check 1028096 35
+    0x3fff81527ffe0528fff80dafffc0e59fff02d23ffc09fbffe066e7ff817f8ffe05c6ffb82129fee03173fb80cccff605aa3f9820b8f6608122d981fd8ff409d23f903158f640c3a2d903078f440e322d103858a440fd63fc045e8fe013023d804b98b6012ca3d0050d8b40141a290053e8f0015a22c005618a001554200054e0000151c (by decide +kernel)
+
+private theorem row1044480 : Complete 1044480 :=
+  complete_of_check 1044480 29
+    0x3fff816e7ffe04b8fff80befffc0de9fff02b63ffc098bffe06527ff81788ffe058e3fd815c8bf605562dd814e8b6607da3fd026d8bf4099a2dd025f8b640c022d1037e8a440fba3fc04578bf011422dc04498b6012ae2d004ff8a4014de2c0055a8a0015f62000571000015a8 (by decide +kernel)
+
+private theorem row1046528 : Complete 1046528 :=
+  complete_of_check 1046528 27
+    0x3fff818a7ffe0448fff80a22ffe01abfff035e7ffc0a68fff02462ffc08a8bf7020e2ddc07c8bf6051e2dd81408b6607be2fd02588b7409462d902f98b440dde29103e78bf0110a2dc043b8b6012922d004f88a4014c22c005538a0015da200058b800015fc (by decide +kernel)
+
+private theorem row1047552 : Complete 1047552 :=
+  complete_of_check 1047552 21
+    0x3fff81a67ffe03d8fff80862ffe0138b7f80322dde0058b7701d62dd81398b6607a22dd024a8b640bca2d103708a440f822dc04348b6012762d004f18a4014a62c0054c8a0015be20005848000164a (by decide +kernel)
+
+public theorem class0 : ∀ b ∈ extensions 10 10 0, Complete b := by
+  have known : extensions 10 10 0 = [0,524288,786432,917504,851968,983040,1015808,1032192,860160,991232,1024000,1040384,1028096,1044480,1046528,1047552] := by decide +kernel
+  intro b hb
+  rw [known] at hb
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at hb
+  rcases hb with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact row0
+  · exact row524288
+  · exact row786432
+  · exact row917504
+  · exact row851968
+  · exact row983040
+  · exact row1015808
+  · exact row1032192
+  · exact row860160
+  · exact row991232
+  · exact row1024000
+  · exact row1040384
+  · exact row1028096
+  · exact row1044480
+  · exact row1046528
+  · exact row1047552
+
+private theorem row512 : Complete 512 :=
+  complete_of_check 512 28
+    0xfffe070bfff1928fff86433fee18f0fff06353fec18b8ff306273ff81880ffa06193fc81848fe2060b37881810d6205fd348817d8ffc05ef3fe017a0ff005e13f801768de005d335801730d2005c53f0016f8dc005b7350016c0d0005a930001688800059b0000166a (by decide +kernel)
+
+private theorem row131584 : Complete 131584 :=
+  complete_of_check 131584 28
+    0xfffe077bfff1be4fff86f23fee1bacfff06e43fec1b74ff306d63ff81b3cffa06c83fc81b04fe206ba37881accd6206ac3ff01a32ff806a1bfc01aa2fe0069e37801a5cd6006903f001a24dc00682270019ecd400674250019b484006660100197c800065800001944 (by decide +kernel)
+
+private theorem row393728 : Complete 393728 :=
+  complete_of_check 393728 24
+    0xfffe07ebfff1ddcfff87703fee1da4fff07623fec1d6cff307543ff81d34ffa07463fc81cfcfe2073837881cc4ffc05c1bfe01776ff005e4bf8017aede0072a3f0017cadc0072327001c701c0071503001c38040070700001c00 (by decide +kernel)
+
+private theorem row918016 : Complete 918016 :=
+  complete_of_check 918016 23
+    0x3fff8216fffc42efffe0b4effb82b7bffc06eeffb019fbfcc0646ffe0105bfe803a6ff200dbbf880352ffc0034bfe00142ff0005ebf800196fc0006c9f0017e23c007a107001e682c0079303001e30040078500001df8 (by decide +kernel)
+
+private theorem row983552 : Complete 983552 :=
+  complete_of_check 983552 26
+    0xfffe08cbfff0f6bfff82dabfee0afafff01c2bfec069aff30198bff80432ffa00f0bfc8038affc002d9ff018a6ff800499fe01852ff000579fc018367d006068f401f642d007d21f0017fe3c007cb07001f102c007bd03001ed804007af00001ea0 (by decide +kernel)
+
+private theorem row1016320 : Complete 1016320 :=
+  complete_of_check 1016320 24
+    0xfffe093bfff0d73fff82e1bfee0b16fff01c9bfec06b6ffe0113bfe803deffc00269ff018c23fc082d3fe0010a7f8061b8fe020983d8081f0b6020603d008110b4020283c0080307001ff02c007f503001fb804007e700001f80 (by decide +kernel)
+
+private theorem row1032704 : Complete 1032704 :=
+  complete_of_check 1032704 16
+    0xfffe09abfff08a3fff823dfffc075effe0121bff000627fc063e8ff021b02fc08650b7021782d808570b4021402c0084903002108040083b000020d0 (by decide +kernel)
+
+private theorem row991744 : Complete 991744 :=
+  complete_of_check 991744 33
+    0x3fff82867ffe0d2bfff0f4f7ffc20efffe0d7e7ff8197ffee0d2a7fb80e1fffc08ae7ff0190ffec085a7fb00daffcc083e7f300d3dff41d5a7f907419fc41cea7d107338f4422c82d108ab1ff01b627f806c39fc01af27d006b58f4022902d0089d1f001aba3c008960700223c2c0088803002204040087a000021cc (by decide +kernel)
+
+private theorem row1024512 : Complete 1024512 :=
+  complete_of_check 1024512 34
+    0xfffe0a89fff8366fffc355dfff0857fff836adffe0697ffb83519fee03bffff02329ffc067bffb021d9fec03a37fd075d8ff424c07f907488fe424a43d909220b64246c3d109140b4424347fc06df8ff024187f806ca8fe023fc3d808f80b6023c43d008ea0b40238c3c008dc070023542c008ce0300231c04008c0000022e4 (by decide +kernel)
+
+private theorem row1040896 : Complete 1040896 :=
+  complete_of_check 1040896 24
+    0xfffe0af9fff8382fffc221dfff0d27fff8236dffe0af7fff0244dffc0adb7fd076b8ff426482fd098b0b7426102d9097d0b4425d87fc06ed8ff025bc2fc09680b7025842d8095a0b40254c2c0094c03002514040093e000024dc (by decide +kernel)
+
+private theorem row1028608 : Complete 1028608 :=
+  complete_of_check 1028608 34
+    0xfffe0b69fff839e3ffe103bfff0d3b7ffc21ccfff088ffff8363dffe06b33ff81b3ffee0f3e7fb80f6cfee03f73fd8a2c0fe628943d98a1e0b66285c3fd0a100fe428243d90a020b6427ec3d109f40b4427b43fc09e60fe0277c3d809d80b6027443d009ca0b40270c3c009bc070026d42c009ae0300269c04009a000002664 (by decide +kernel)
+
+private theorem row1044992 : Complete 1044992 :=
+  complete_of_check 1044992 27
+    0x3fff82f67ffe0ee8fff842afffc21adfff0d433ffc357fffe08bf7ff82c4cffe0b2f3fd8aaa0bf62a8c2dd8a9c0b662a543fd0a8e0bf42a1c2dd0a800b6429e42d10a720ff029ac2fc0a640b7029742d80a560b40293c2c00a48030029040400a3a000028cc (by decide +kernel)
+
+private theorem row1047040 : Complete 1047040 :=
+  complete_of_check 1047040 25
+    0x3fff83127ffe0f58fff84462ffe11fbfff084f7ffc3cecfff0f572ffc429cbf71df02ddc6fe0bf62c4c2dd8b0c0b662c142fd0afe0b742bdc2d90af00b442ba42fc0ae20b702b6c2d80ad40b402b342c00ac603002afc0400ab800002ac4 (by decide +kernel)
+
+private theorem row1048064 : Complete 1048064 :=
+  complete_of_check 1048064 19
+    0x3fff832e7ffe0fc8fff84622ffe1268b7f84c82dde0080b77193c2dd8b670b662d802dd0b590b642d482d10b4b0b702d102d80b3d0b402cd82c00b2f03002ca00400b2100002c68 (by decide +kernel)
+
+public theorem class512 : ∀ b ∈ extensions 10 10 512, Complete b := by
+  have known : extensions 10 10 512 = [512,131584,393728,918016,983552,1016320,1032704,991744,1024512,1040896,1028608,1044992,1047040,1048064] := by decide +kernel
+  intro b hb
+  rw [known] at hb
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at hb
+  rcases hb with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact row512
+  · exact row131584
+  · exact row393728
+  · exact row918016
+  · exact row983552
+  · exact row1016320
+  · exact row1032704
+  · exact row991744
+  · exact row1024512
+  · exact row1040896
+  · exact row1028608
+  · exact row1044992
+  · exact row1047040
+  · exact row1048064
+
+private theorem row768 : Complete 768 :=
+  complete_of_check 768 30
+    0xfffe134bfff2db0fff8bd73fee21b5fff0bd03fec20b9ffe0bc937f82f08ffa082777e82081dea081275a82011de207da75881f31d2207a27ff01c9adfc0bbb3fe01cb6df80bb437a02eb4d680ba637802e7cd600b9834802e44dc00b8a35002e0cd000b7c30002dd48000b6e0000195e (by decide +kernel)
+
+private theorem row131840 : Complete 131840 :=
+  complete_of_check 131840 30
+    0xfffe13bbfff2c44fff8c473fee25c1fff0c403fec241dffe0c3937f830c8ffa090077e823e5dea08eb75a82375de208a57588225dffc0685b7f0304aff8069ab7e03082de80c2eb5a03090de00c1d35803058dc00c0f27003020d400c0125002fe88400bf301002fb08000be500002f92 (by decide +kernel)
+
+private theorem row393984 : Complete 393984 :=
+  complete_of_check 393984 24
+    0xfffe142bfff2c60fff8c863fee264dfff0c7f3fec24c5ffe0c7837f831c4ffa092a77e8248ddea0915778822cdffc05bab7f02e36ff805d6b7e02e8ade80bb0b7802ededc00bbea70031a81c00c63030031700400c5500003138 (by decide +kernel)
+
+private theorem row164608 : Complete 164608 :=
+  complete_of_check 164608 32
+    0xfffe149bfff2a84fff8d0b3fee29b1fff0d043fec279dffe0cfd37f833d8ffa09e077e82765dea09cb75a826f5ffc0677b7f030129fc0cef3fe01a4edf80c19a7e033a0de80c27a7a03384d680cdda5a0334c9c80ccc252033148480cbe012032dc9c00cb0250032a48400ca20100326c8000c940000324e (by decide +kernel)
+
+private theorem row426752 : Complete 426752 :=
+  complete_of_check 426752 28
+    0xfffe150bfff2aa0fff8d7b3fee2a3dfff0d743fec2845ffe0d6d37f83598ffa0a0a77e8280ddea09f57ff016cedfc0b86a7f0357cff805cfb7e02e6e9f80d5837a02ea69e80d51272035281c80d43032034f00480d35270034b81c00d27030034800400d1900003448 (by decide +kernel)
+
+private theorem row492288 : Complete 492288 :=
+  complete_of_check 492288 27
+    0x3fff855efffcaaf3ffe37d9ffb8aab7ffc37acffb0a2d7ff83790dfe0ddd3fe82899dfa0a1f7ff016b2dfc0b7fa7f037581fc0dcf3fe01722df80b94a7e037201f80dc1076036e80d80db3072036b00c80da5012036781c00d97030036400400d8900003608 (by decide +kernel)
+
+private theorem row1016576 : Complete 1016576 :=
+  complete_of_check 1016576 27
+    0x3fff857afffc2d0fffe0bb3ffb82ccbffc0742ffb01b4bff8046affa00febff0007e7fc06378ff02f4a1fc0e463fe000ee7f806228fe02f2e1f80e3f0f602f121d80e380b6038c40d80e2a0720388c0c80e1c012038541c00e0e0300381c0400e00000037e4 (by decide +kernel)
+
+private theorem row508672 : Complete 508672 :=
+  complete_of_check 508672 18
+    0xfffe165bfff28c4fff8def7ffc3a95ffe0e9a37f83a4cffc05a5b7f02de29fc0e8c07f03a140fc0e7e037039dc0d80e70032039a40480e620300396c0400e5400003934 (by decide +kernel)
+
+private theorem row1032960 : Complete 1032960 :=
+  complete_of_check 1032960 20
+    0xfffe16cbfff06e3fff81d4fffc078bffe0128bff000467fc06458ff02f661fc0ef50bf03bb80fc0ee70b703b800dc0ed90b603b480d80ecb03203b100480ebd03003ad80400eaf00003aa0 (by decide +kernel)
+
+private theorem row1024768 : Complete 1024768 :=
+  complete_of_check 1024768 35
+    0x3fff85ce7ffe18fbfff0b277ffc22afffe0b977ff81c1ffee0d627fb810bfffc08e67ff01baffec08927fb0104dff41d923fd0c819fe41d3e3f90c7a8f6431ce2d90f501ff01b9a3fc0c4287f03d247f806d18fe030ee1f80f420f6030d21d80f3b0b603cd00d80f2d07203c980c80f1f01203c601c00f1103003c280400f0300003bf0 (by decide +kernel)
+
+private theorem row1041152 : Complete 1041152 :=
+  complete_of_check 1041152 27
+    0x3fff85ea7ffe196bfff06c77ffc35efffe07377ff82d9fffc076f7ff02d2dff41dca3fd0c888bf43ee42dd0fb20b643eac7fc06f48ff031261fc0fa40bf03e740fc0f960b703e3c0dc0f880b603e040d80f7a03203dcc0480f6c03003d940400f5e00003d5c (by decide +kernel)
+
+private theorem row1028864 : Complete 1028864 :=
+  complete_of_check 1028864 35
+    0x3fff86067ffe19d8fff86e6fffc2c2dfff08c73ffc238fffe0b7b7ff81c8cffe073fffb83d69fee044b3fb8119cff637b63f98de68f66377e2d9901b0ff435da3f90d6f8f6435a22d910140ff0341a1fc100d0fe033fe1f810060f6033e21d80fff0b603fe00d80ff107203fa80c80fe301203f701c00fd503003f380400fc700003f00 (by decide +kernel)
+
+private theorem row1045248 : Complete 1045248 :=
+  complete_of_check 1045248 30
+    0xfffe18edfff86923ffe1c0bfff06ab7ffc3684fff0b8dfff81c6dffe0b833ff82ea4ff637dc2fd8d800b7634402d990674ff435f62fd106e4b7441812d910594ff034361fc10610bf041680fc10530b7041490dc104b4b6041140d81044432040f50481036430040c0040102f400040a1 (by decide +kernel)
+
+private theorem row1047296 : Complete 1047296 :=
+  complete_of_check 1047296 27
+    0x3fff86037ffe1ab8fff871e2ffe1d5bfff06737ffc3614fff0b712ffc2d54bf71dd42ddc6f70bf6322c2dd8c4c0b663ea92fd0fbf4b743e8d2d90f9c4bf03ee10fc0fb14b703e550dc0f874b603e390d80f8043203de50480f6b43003dc90400f6440003d75 (by decide +kernel)
+
+private theorem row1048320 : Complete 1048320 :=
+  complete_of_check 1048320 20
+    0xfffe172dfff86ca3ffe1ce8bff87842dfe12b0b77803c2ddc6480b762f702d98efb4b743bd12d90eed4b703b990dc0ed84b603b7d0d80ed143203b290480ebc43003b0d0400eb540003ab9 (by decide +kernel)
+
+public theorem class768 : ∀ b ∈ extensions 10 10 768, Complete b := by
+  have known : extensions 10 10 768 = [768,131840,393984,164608,426752,492288,1016576,508672,1032960,1024768,1041152,1028864,1045248,1047296,1048320] := by decide +kernel
+  intro b hb
+  rw [known] at hb
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at hb
+  rcases hb with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact row768
+  · exact row131840
+  · exact row393984
+  · exact row164608
+  · exact row426752
+  · exact row492288
+  · exact row1016576
+  · exact row508672
+  · exact row1032960
+  · exact row1024768
+  · exact row1041152
+  · exact row1028864
+  · exact row1045248
+  · exact row1047296
+  · exact row1048320
+
+private theorem row896 : Complete 896 :=
+  complete_of_check 896 23
+    0x3fff878efffcb653ffe3bd9fff0e477ff83901dfe0e3975f83891d6e0e0f75a81ff5d6207c574881e6dffc071fb7f031b6d7c0d31b5b03536d680d54b580356ed200dcbb500358ad000dd9b0003a3e800106f00001c1a (by decide +kernel)
+
+private theorem row131968 : Complete 131968 :=
+  complete_of_check 131968 22
+    0xfffe1eabfff2c28fff8fa57ffc3d29ffe0f4377f83cf1d7e0f2775b83c49d6a08d675882241ffc067eb7f0302ed7c0cb3b5b0333ed680ce4b58033aed400cf2a500422c8401084010041f4800107600003152 (by decide +kernel)
+
+private theorem row164736 : Complete 164736 :=
+  complete_of_check 164736 26
+    0xfffe1f1bfff2a68fff90627ffc4039ffe100777f84001d7e0feb75b83f59d6a09b67ff019c2dfc0bfda7f0423ad7c0caca5f042aad6c0cc8a5b042fed680cd6a5a0431a94810bc212042d404810ae2500429c84010a001004264800109200003462 (by decide +kernel)
+
+private theorem row181120 : Complete 181120 :=
+  complete_of_check 181120 25
+    0x3fff87e2fffca1c3ffe4080fff11173ff84440dfe110935f84408d6e10fb3ff019a6dfc0bf6a7f0421ed7c0ca5a5f0428e87c10dbb5b0330696c10b8a1b043a684c10f7813043b484810e60120437c84010d80100434480010ca00003622 (by decide +kernel)
+
+private theorem row246656 : Complete 246656 :=
+  complete_of_check 246656 19
+    0x3fff87fefffca233ffe3785fff0e977ff8453cdfe114c75f84515ffc065bb7f02fa29fc1079b5f0325e97c1095a1f0433607c113a017044cc04c112c01204494040111e0000394e (by decide +kernel)
+
+private theorem row508800 : Complete 508800 :=
+  complete_of_check 508800 18
+    0xfffe206bfff28a8fff8de87ffc3a79ffe119977f8454dffc059eb7f02dc69fc107287f046380fc118701f046000dc1179017045c804c116b01204590040115d00004572 (by decide +kernel)
+
+private theorem row1033088 : Complete 1033088 :=
+  complete_of_check 1033088 19
+    0x3fff8347fffc102fffe047bfff012cfff804cfffc000a9ff019323fc0b6d47f02d992fc0b5f43f02d6107c0b514b702d290dc0b4341702cf104c0b3541202cb90400b2740002c81 (by decide +kernel)
+
+private theorem row1041280 : Complete 1041280 :=
+  complete_of_check 1041280 25
+    0x3fff832b7ffe20dbfff03ef7ffc3d17ffe045f7ff83d87ffc04977ff042c5ff41de63fd0b194bf42c112dd0ae85ff01bee3fc0b1247f02c2d2fc0afd43f02bd907c0aef4b702b850dc0ada41702b4d04c0acc41202b150400abe40002add (by decide +kernel)
+
+private theorem row1045376 : Complete 1045376 :=
+  complete_of_check 1045376 27
+    0x3fff830f7ffe2148fff88a6fffc0f4dfff0d4d3ffc2c77ffe04437ff835a4ffe0b393fd8ab04bf62a512dd8a714ff42aa52fd0a8d4b7429a93fc0aa247f02a6d2fc0a8643f029fd07c0a784b70298d0dc0a5c4170295504c0a4e4120291d0400a40400028e5 (by decide +kernel)
+
+private theorem row1047424 : Complete 1047424 :=
+  complete_of_check 1047424 24
+    0xfffe0b5dfff886e3ffe2308bff890cfffc0e6dfff0d313ffc2c04bff0ae52fdc76e0b771bc02fd89984b7625d52fd09914b7425b92fc098a43f0260d07c097c4b70259d0dc09604170256504c09524120252d0400944400024f5 (by decide +kernel)
+
+private theorem row1048448 : Complete 1048448 :=
+  complete_of_check 1048448 16
+    0xfffe0a0dfff888a3ffe2378bff87682dfe1240b7780582ddc6410b7621c92dd086b4b7021910dc085d4170215904c084f412021210400841400020e9 (by decide +kernel)
+
+public theorem class896 : ∀ b ∈ extensions 10 10 896, Complete b := by
+  have known : extensions 10 10 896 = [896,131968,164736,181120,246656,508800,1033088,1041280,1045376,1047424,1048448] := by decide +kernel
+  intro b hb
+  rw [known] at hb
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at hb
+  rcases hb with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact row896
+  · exact row131968
+  · exact row164736
+  · exact row181120
+  · exact row246656
+  · exact row508800
+  · exact row1033088
+  · exact row1041280
+  · exact row1045376
+  · exact row1047424
+  · exact row1048448
+
+private theorem row832 : Complete 832 :=
+  complete_of_check 832 32
+    0xfffe245b7ff90befffcb5e37ff2d24fff8eef77fe3b85ffb886677ee217ddfe8ed377ea2161dea885175aa2129dfe0e3277e82065dea080b75a81fd9de207d375881ef9d22079477f047a4df811e237a0476cd6811d437804734d6011c6348046fcdc011b8350046c4d0011aa3000468c800119c00001996 (by decide +kernel)
+
+private theorem row131904 : Complete 131904 :=
+  complete_of_check 131904 32
+    0xfffe24cb7ff90dafffcafc37ff2b80fff8f9e77fe3e41ffb896977ee2589dfe8f8277ea256ddea895475aa2535dfe0f3577e823c9dea08e475a8233dde2089e75882225dfc121db7e048aede81239b5a048bcde0122835804884dc0121a2700484cd40120c2500481484011fe010047f680011f000002fca (by decide +kernel)
+
+private theorem row394048 : Complete 394048 :=
+  complete_of_check 394048 25
+    0x3fff894edffe43dbfff2c0cdffcae73ffe3ee9dff8fb37fee2631dfb898577fa3eb1dfa897e77aa25dddfe0f5177e82471dea090e778822b1dfc11bbb7e04742de811deb7804796dc011eca70049481c0124b03004910040123d0000420e (by decide +kernel)
+
+private theorem row164672 : Complete 164672 :=
+  complete_of_check 164672 34
+    0xfffe25ab7ff9112fffca8537ff2988fff905b77fe4144ffb8a6577ee2979dfe904677ea295ddea8a5075aa2925dfe0ff977e82749dea09c475a826bddfc120fa7f04ad0df81224a7e04ab4de81232a7a04a98d6812a2a5a04a609c8129125204a288481283012049f09c01275250049b884012670100499a800125900003286 (by decide +kernel)
+
+private theorem row426816 : Complete 426816 :=
+  complete_of_check 426816 29
+    0x3fff8986dffe44bbfff2a30dffca693ffe41b4dff905f3fee2a21dfb8a8177fa4160dfa8a7a77aa29cddfe101577e827f1dea09ee77f046d29fc130137e047269f812fa37a0475e9e812f327204bb01c812e503204b7804812d727004b401c012c903004b0804012bb0000427e (by decide +kernel)
+
+private theorem row492352 : Complete 492352 :=
+  complete_of_check 492352 27
+    0x3fff89a2dffe452bfff2a4cdffca703ffe35fddff8d0f7fee2a91dfb8a9d77fa4198dfa8a9677f84071dfa0a1877f046b69fc135507f04d38df811c2a7e04d1c1f8134007604ce40d8133207204cac0c8132401204c741c0131603004c3c04013080000435e (by decide +kernel)
+
+private theorem row508736 : Complete 508736 :=
+  complete_of_check 508736 19
+    0x3fff89bedffe459bfff2854dffc9eb3ffe35e1dff8d0877fa4048dfe111b77f0469a9fc139407f04e340fc138603704dfc0d8137803204dc4048136a03004d8c040135c00004492 (by decide +kernel)
+
+private theorem row168768 : Complete 168768 :=
+  complete_of_check 168768 42
+    0xfffe276b7ff91829ffe4113fff2624dffc96627ff218cfff8fb737fe3e509ff8ee53fee2b8ddfb8adc67ee2d15dfe8f8d27fa3b78dfa8ad567ea2cf9dea8ace67aa2cddd6a8ac765aa2cc19fc8e7c27e245f89e8917725a245c09c89138252244c484890f2012243e49fc138427e04f849e813da25a04f4c9c813cc25204f1484813be01204ef69c013b025004ea484013a201004a0a800139b000032f6 (by decide +kernel)
+
+private theorem row430912 : Complete 430912 :=
+  complete_of_check 430912 37
+    0x3fff89f6dffe467a7ff9060fffc99037ff25b49ffc86a3ffe3ef8dff8fa227fe3bccffb8aff77ee2be19fb8b5a77fa3e6c9fe8eec37ea2bc59fa8b5377aa2ba99ea8b4c67f23a0c9f8918c27a246149c8913f072243310c890da412243a19fc138b27e0509c9e81420272050641c814120320502c048140427004ff41c013f603004fbc04013e8000042d2 (by decide +kernel)
+
+private theorem row496448 : Complete 496448 :=
+  complete_of_check 496448 38
+    0xfffe284b7ff91ba9ffe41f3fff265cdffc97427ff21c4fff8c8a77fe312d9ff8bdb7fee2c51dfb8b0d67ee2da1dfe8fa927fa3be8dfa8b0667ea2d859fc8e8a07f23a449f8919307e241c51d89078436242191c890944322428904890b767f04e481fc139927e051b41f814660760517c0d81458072051440c8144a0120510c1c0143c030050d4040142e00004396 (by decide +kernel)
+
+private theorem row512832 : Complete 512832 :=
+  complete_of_check 512832 28
+    0xfffe28bb7ff91d69ffe3c43fff24d4dffc90b27ff20c8fff8c8377fe31119ff8bd477fa3d389fe8e4b27f237501fc8ddb03f235900dc8cf4036242350c890a9412242f99fc135307f04d680fc130603704ae40d81490032052240481482030051ec0401474000044ae (by decide +kernel)
+
+private theorem row504640 : Complete 504640 :=
+  complete_of_check 504640 38
+    0xfffe292b7ff91f29ffe42607ff821dfffc76d77ff1bbd9ffc64047ff005dfff877477fe1bd99ff864747fe0041ffb877b77ee1bf59fb864e47ee00251fd85a447e616751d9865a436619a11fc8b7747e22dc11d88be743622fd51c88c96432232910488cc047f046951f8119e476047c90d812004720496d0c8126941204a151c0139d43004e9104013c0400043ce (by decide +kernel)
+
+private theorem row1028928 : Complete 1028928 :=
+  complete_of_check 1028928 42
+    0xfffe29fdfff8ad63ffe2d187ff90b4fffc2bbdfff09093ffc1d947ff048dfff82d7dffe075b3ff81e047fe04a9ffb842a9fee04833fb8127c7ee04c53fd8ea607f63a7c3f98e9c87e646683d98e95876645502d9911c036644541fc8e9807e245461d8914d036244381c891460322441c048910007f044661f811128760442e0d814b9472044120c814b2412052ad1c010fd8300529404014a440005275 (by decide +kernel)
+
+private theorem row521024 : Complete 521024 :=
+  complete_of_check 521024 31
+    0x3fff8a82dffe483a7ff8f2c1ffe08e7fff1d7ddffc6e167ff18c91ffc0257ffe1d99dff86e867fe18e51ff801e47f616ad0fd85b2437619d90d9866f47f22df90fc8b854372300d0d88bfc432232ad0488cc747f046b10fc11b3437048390d81207432049c1048128c43004ead04013c7400044ca (by decide +kernel)
+
+private theorem row1045312 : Complete 1045312 :=
+  complete_of_check 1045312 35
+    0x3fff861f7ffe2bc8fff8b621ffe3d93fff068f7ffc2344fff072d1ffc1157ffe06ff7ff823b4ffe07491ff811c4ff637c01fd8de90bf635e40fd8d720b7634240dd8d020b66404d0d9900c47f237880fc8d6b037233ec0d8900543223fc10488fdb47f040850fc101a43703ff90d80ff743203fa50480fd443003f890400fcd40003f19 (by decide +kernel)
+
+private theorem row523072 : Complete 523072 :=
+  complete_of_check 523072 28
+    0xfffe2a7b7ff922a9ffe34607ff82550ffe09c7fff1d61dffc6da67ff18ad1ffc02c43ff00cd0fdc5c043771a2d0fd85b943761a110d9867d43f22e310dc8c11436230290c88cb2412233390fc11ba437048710d81215432049dd048129343004ec904013ce400044e6 (by decide +kernel)
+
+private theorem row1047360 : Complete 1047360 :=
+  complete_of_check 1047360 35
+    0x3fff85e77ffe2c38fff8b7e1ffe35b0bff88f00ffe2273fff06577ffc22d4fff07111ffc10e4bff06f50ffc1074bf71d9c0fdc7520b771ba40ddc6d40bf632100fd8c7d0b7631140dd8c3e0b663d3d0d98f4843f231d80dc8c3703623d050c88f2c41223c5d0fc0f5643703ce90d80f3343203c950480f1043003c790400f0940003c09 (by decide +kernel)
+
+private theorem row524096 : Complete 524096 :=
+  complete_of_check 524096 21
+    0x3fff8abadffe49627ff8acc1ffe16043ff85b90dfe0d0037781b80ddc5f403761c950d9871e43722f000d88c6c432234c10488d4c437047b80d8125443204b4904812ee43004ffd040141b40004502 (by decide +kernel)
+
+private theorem row1048384 : Complete 1048384 :=
+  complete_of_check 1048384 27
+    0x3fff85937ffe2ca8fff8bac1ffe2cf0bff874c0ffe1b70b7f84740dfe1010b7780740dde0390b7718e80ddc6250b762f540dd8bce0b6639310d98e4543722f1c0d88e3e432238a50488e14437038dd0d80e30432038890480e0d4300386d0400e06400037fd (by decide +kernel)
+
+public theorem class832 : ∀ b ∈ extensions 10 10 832, Complete b := by
+  have known : extensions 10 10 832 = [832,131904,394048,164672,426816,492352,508736,168768,430912,496448,512832,504640,1028928,521024,1045312,523072,1047360,524096,1048384] := by decide +kernel
+  intro b hb
+  rw [known] at hb
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at hb
+  rcases hb with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact row832
+  · exact row131904
+  · exact row394048
+  · exact row164672
+  · exact row426816
+  · exact row492352
+  · exact row508736
+  · exact row168768
+  · exact row430912
+  · exact row496448
+  · exact row512832
+  · exact row504640
+  · exact row1028928
+  · exact row521024
+  · exact row1045312
+  · exact row523072
+  · exact row1047360
+  · exact row524096
+  · exact row1048384
+
+private theorem row960 : Complete 960 :=
+  complete_of_check 960 27
+    0x3fff8bb6dffe498bfff2d5cdffcb423ffe3ba1dff8eda77fa3b31d7e8ec575ba3addd6a884377f838add7e0e1d75b83821d6a07ef75881eddd22078d77f04956d7c12d3b5b04bbed6812f6b5804bf6d20134ab5004c12d001358b0004e5e800146780001c36 (by decide +kernel)
+
+private theorem row132032 : Complete 132032 :=
+  complete_of_check 132032 26
+    0xfffe2f4b7ff927efffcaf537ff2b64fff8f9777fe3e25dfe8f7b75fa3dd1d6e8f6675aa2519dfe0f2e75f83c81d6e0f0b75a82321d62088277f0485ad7c1278b5b04a52d6812a9b5804ac2d4012b7a500524684014598100490e80014608000316e (by decide +kernel)
+
+private theorem row164800 : Complete 164800 :=
+  complete_of_check 164800 30
+    0xfffe2fbb7ff929afffca7e37ff296cfff905477fe4128dfe904335fa40f0d6e903175aa2909dfe0ff275f83f91d6e0fcf75a826a1dfc1208a7f05254d7c1271a5f05238d6c128da5b0521cd68129ba5a052f69481483a120511204813eea500522a840144b81004b0680014528000347e (by decide +kernel)
+
+private theorem row181184 : Complete 181184 :=
+  complete_of_check 181184 28
+    0xfffe302b7ff92b6fffca0037ff2758fff901937fe3ff4dfe8ff635fa3fa0d6e8fe137f852e0d7e14b135b85299dfc1201a7f05174d7c126aa5f0513c87c141035b04a1a96c144821b0502484c13bc01304f0c8481405812050d2840140c81004c3a80014138000363e (by decide +kernel)
+
+private theorem row246720 : Complete 246720 :=
+  complete_of_check 246720 21
+    0x3fff8c26dffe4b4bfff281cdffc9dd3ffe35a9dff8cfa77fa4010d7e8fef37f84435d7e110677f047ce9fc146435f0497297c145621f0505c07c141e01704f4404c13ca012051ea04013628000396a (by decide +kernel)
+
+private theorem row508864 : Complete 508864 :=
+  complete_of_check 508864 19
+    0x3fff8c42dffe4bbbfff2838dffc9e43ffe35c5dff8d0177fa402cdfe111477f0467e9fc146b07f051c80fc142c01f050940dc13e601704f7c04c13d80120532004014c78000458e (by decide +kernel)
+
+private theorem row168896 : Complete 168896 :=
+  complete_of_check 168896 36
+    0xfffe317b7ff930a9ffe40a3fff2608dffc95f27ff2170fff8fb037fe3e189ff8ed737fa3dfc9fe8ed035fa3de097e8ec935ba3dc496e8ec235aa2b0196a8b2967f239d497c8e6e25b2399c9689169252244a884890e4012243ac9fc137d25f04dd896c136f25a053349481475a12050be048140aa50051f2840143681004b76800143d800034ee (by decide +kernel)
+
+private theorem row185280 : Complete 185280 :=
+  complete_of_check 185280 37
+    0x3fff8c7adffe4c9a7ff8ea0fffc92037ff23d89ffc81d3ffe3d54dff8f3927fe38d8dfe8f3227fa38bcd7e8f2425fa3884d6e8f1d25ba38689fc8db825f236a887c8d4125b2368c86c8d3a213232f004c8cc3212242cc04890ba27f04cdc97c132921f04b8c96c132221b04b7084c128101304a2084813e98120512684013f081004c8e80013f780003692 (by decide +kernel)
+
+private theorem row250816 : Complete 250816 :=
+  complete_of_check 250816 29
+    0x3fff8c96dffe4d0a7ff8ebcfffc92737ff23f49ffc8243ffe31d5dff8c3667fe2f19dfe8f4027fa38f4d7e8f2b25fa38a09fc8dbf25f236c487c8d4801f2353c05c8cd10132332804890c127f04cf897c133021f04ba807c12f101704a5804c128f012052220401370800039a2 (by decide +kernel)
+
+private theorem row512960 : Complete 512960 :=
+  complete_of_check 512960 29
+    0x3fff8cb2dffe4d7a7ff8ed8fffc92e37ff24109ffc82b3ffe31f1dff8c3d67fe2f35dfe8f4727fa39109fc8dc607f237340fc8d5d01f235580dc8ced0172339804c8cd8012243209fc134507f04d300fc12ff01f04be00dc12b201704aac04c129d012052fc04014ce800045aa (by decide +kernel)
+
+private theorem row521152 : Complete 521152 :=
+  complete_of_check 521152 31
+    0x3fff8ccedffe4dea7ff8ef41ffe0a37fff1d29dffc6cc67ff18751ffc0417ffe1d45dff86d367fe18911ff803a47f6171d0fd85ce43761a491fc8b9343f22e6907c8ba84372306105c8c264132337c0488cd547f047050fc11c841f047590dc1223417048c504c12a401204a6904013d5400045c6 (by decide +kernel)
+
+private theorem row1045440 : Complete 1045440 :=
+  complete_of_check 1045440 34
+    0xfffe0bcdfff8d223ffe35d87ff8f48fffc0eddfff087d3ffc1af47ff03e5fff8109dffe08993ff81b647fe04013fd8a3247f628ad2fd8a1643f6283d2dd89ec437627951fc8a2443f2282107c89fa4372277905c89d04132270904889bb47f028750fc0a0141f027cd0dc09d74170272504c09b4412026b504009a64000267d (by decide +kernel)
+
+private theorem row523200 : Complete 523200 :=
+  complete_of_check 523200 28
+    0xfffe33ab7ff93a89ffe33f07ff82a90ffe0b17fff1d0ddffc6c567ff18591ffc04843ff013d0fdc5dc43771a810fd85d543761a650fc8ba141f22ebd0dc8c1f417230c004c8c290122338d0fc11cf41f047750dc122a417048ec04c123401204aa104013dc400045e2 (by decide +kernel)
+
+private theorem row1047488 : Complete 1047488 :=
+  complete_of_check 1047488 34
+    0xfffe0aedfff8d3e3ffe36907ff8d502ffe23503ff8880fffc0dfdfff08613ffc1a847ff03c92ffc1a143ff03ad2fdc76003f71d2c2ddc6e203771b342fd893643f624bd2dd890c437624150fc892841f224690dc88fe417223c104c88e24122236d0fc092141f0244d0dc08f7417023a504c08d44120233504008c6400022fd (by decide +kernel)
+
+private theorem row524224 : Complete 524224 :=
+  complete_of_check 524224 19
+    0x3fff8d06dffe48f27ff8ab01ffe17543ff85f10dfe0c90377819c0ddc5ed03761cb10dc8bb901722ec804c8bab0122354d0dc11e70170478004c11d901204bd504014224000461a (by decide +kernel)
+
+private theorem row1048512 : Complete 1048512 :=
+  complete_of_check 1048512 24
+    0xfffe099dfff8d5a3ffe2e407ff8b202ffe1cc03ff86c02dfe116037f83e82dde024037781002ddc633037718782dd8833437620b10dc88254172205d04c8809412220090dc081e4170204104c07fb41201fd104007ed40001f99 (by decide +kernel)
+
+public theorem class960 : ∀ b ∈ extensions 10 10 960, Complete b := by
+  have known : extensions 10 10 960 = [960,132032,164800,181184,246720,508864,168896,185280,250816,512960,521152,1045440,523200,1047488,524224,1048512] := by decide +kernel
+  intro b hb
+  rw [known] at hb
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at hb
+  rcases hb with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact row960
+  · exact row132032
+  · exact row164800
+  · exact row181184
+  · exact row246720
+  · exact row508864
+  · exact row168896
+  · exact row185280
+  · exact row250816
+  · exact row512960
+  · exact row521152
+  · exact row1045440
+  · exact row523200
+  · exact row1047488
+  · exact row524224
+  · exact row1048512
+
+private theorem row992 : Complete 992 :=
+  complete_of_check 992 26
+    0xfffe36bb7ff93b2d7fe547bfff2d40dffcb3b35ff2cd0d7ecb2d35bb2c98d7e8ebe75ba3ac1d6a883c75f83859d6e0e0175a81fa1d6207b074881e19d7c1400b5b05072d681423b58050aad201470b5004e1ed00138eb0004d3e800134180001c52 (by decide +kernel)
+
+private theorem row132064 : Complete 132064 :=
+  complete_of_check 132064 25
+    0x3fff8dcadffe4f3b5ff953afffcaee37ff2b48d7fcacb35fb2b10d6ecabd35fa3db5d6e8f5f75aa24fdd7e0f1975b83c11d6a08c1758821edd7c13b3b5b04f3ed6813ddb5804f92d401380a5004de684013338100492a800133a8000318a (by decide +kernel)
+
+private theorem row164832 : Complete 164832 :=
+  complete_of_check 164832 28
+    0xfffe379b7ff93ead7fe555bfff29dcdffca5435ff2934d7eca4635bb28fcd7e903535ba40b8d6a8a3b75f83f75d6e0fc875a82685d7c13aca5f05200d6c13c8a5b051e4d6813d6a5a05326948136ba1204c7a04813f5a5004dca840132581004b22800132c8000349a (by decide +kernel)
+
+private theorem row181216 : Complete 181216 :=
+  complete_of_check 181216 26
+    0xfffe380b7ff9406d7fe5613fff27c8dffc9c835ff26ccd7ec9ac35bb2694d7e8fd335ba3f30d7e14aa35b8528cd7c13a5a5f050e887c13f435b04f0696c143321b04fb484c127d81304e9c84812d8812050ee84012df81004c5680012e68000365a (by decide +kernel)
+
+private theorem row246752 : Complete 246752 :=
+  complete_of_check 246752 18
+    0xfffe387b7ff9422d7fe5683fff27e4dffc9cf35ff2704d7ec9ba35fa3f68d7e10ff75f04e7a97c144121f04fec07c140201704ed404c13ae01205206040136980003986 (by decide +kernel)
+
+private theorem row168928 : Complete 168928 :=
+  complete_of_check 168928 37
+    0x3fff8e3adffe50fa7ff900cd7fe53e25ff8fd4fffc97b37ff25609ffc85535ff254497fc84e35fb252897ec84735bb250c96ec84035fa3da897e8ebb35ba3d8c96e8eb435aa2ae596a8b2265f2398096c8e5925a2458894891232122435804890dd25f04da096c136125a05318948135da1204c260481411a5004d92840131081004b9280013178000350a (by decide +kernel)
+
+private theorem row185312 : Complete 185312 :=
+  complete_of_check 185312 38
+    0xfffe395b7ff946c9ffe39a35ff941897fe3853fff2448dffc8e827ff203cd7fc8d325ff1fe8d7ec8cc25fb1fccd6ec8c525bb1fb0d7e8f0f25fa3830d6e8f0825ba381497c8d9521f2349496c8d8e21b2347884c8ca00132329c848909e0122429497c131421f04b1c96c130d21b04b0084c1265013049b084812bc8120514284012c381004caa80012ca800036ae (by decide +kernel)
+
+private theorem row250848 : Complete 250848 :=
+  complete_of_check 250848 28
+    0xfffe39cb7ff94889ffe3a135ff943497fe38c3fff2464dffc8ef27ff2058d7fc8e125ff2020d7ec8da25fb2004d7e8f1625fa384c97c8d9c21f234b007c8d33017232d404c8cae012242b097c131b21f04b3807c12d5017049e804c12730120523e0401377800039be (by decide +kernel)
+
+private theorem row187360 : Complete 187360 :=
+  complete_of_check 187360 38
+    0xfffe3a3b7ff93389ffe32335ff92c897fe30721ff87f4fffc8b037ff22889ffc7d735ff223497fc7c221ff1e60d7ec88625fb1eec87ec79135bb21fc96ec7b421bb1e2887cc71321b31c3084cc664013319ac87c8c6121b2316884c8bf101322fe084890820122422487c124921b0490884c11fc0130480c848123e8120517a840124581004ce2800124c800036e6 (by decide +kernel)
+
+private theorem row252896 : Complete 252896 :=
+  complete_of_check 252896 31
+    0x3fff8eaadffe4d527ff8ca8d7fe4b925ff8c3887fe2043fff22dcdffc8a927ff1f78d7fc89b25ff1f4087fc7a635fb225097ec7c921fb1e7c87cc71a01f31c8405cc680013319c887c8c6801f231bc05c8c0d01322ffc048909021f0494007c12570170486004c120a0120525a040137e800039da (by decide +kernel)
+
+private theorem row261088 : Complete 261088 :=
+  complete_of_check 261088 29
+    0x3fff8ec6dffe4dc27ff8cc4d7fe4c025ff8c5487fe20b01ff8335fffc73577ff1add9ffc60875ff1ac197fc60161ff17e907fc06b41f717c505dc68e01f31ca005cc687013319e407c8bbd4172305004c8c06012233c507c11eb4170487c04c121101204ad90401385800039f6 (by decide +kernel)
+
+private theorem row523232 : Complete 523232 :=
+  complete_of_check 523232 29
+    0x3fff8ee2dffe4e327ff8ce01ffe0b843ff82fd07fe0c67fff1cf1dffc6be67ff183d1ffc05643ff017507fc06443f7178d07dc5ea43771aa805dc6a301f31cbc05cc69c01331a5407c8bb64172308804c8c1b012233a907c11e4417048b404c122601204abd04013e3400045fe (by decide +kernel)
+
+private theorem row1047520 : Complete 1047520 :=
+  complete_of_check 1047520 33
+    0x3fff829f7ffe3cd8fff8d881ffe34d0bff88b80ffe21901ff8848fffc0d8dfff08453ffc19a47ff03912ffc19343ff037507fc0d64bf71d640fdc74401f71cf42ddc6db03771b1805dc6bf01f31cd805cc6b801331ac407c88b8417222a904c889c4122225507c08b14170228d04c088e4120221d0400880400021e5 (by decide +kernel)
+
+private theorem row262112 : Complete 262112 :=
+  complete_of_check 262112 20
+    0xfffe3bfb7ff91e89ffe29035ff917897fe27421ff85a807fe171017f827c05de0360177170c05cc5bc013316d405c8b8f01322e200488d61417046f404c11b601204c0d040138c80003a12 (by decide +kernel)
+
+private theorem row524256 : Complete 524256 :=
+  complete_of_check 524256 22
+    0xfffe3c6b7ff92209ffe2a507ff860d0ffe18d01ff85fc0dfe0c2017f82d00dde060017781480ddc5e60177177c05cc5d80133174405c8ba401322e740488d5a4170474804c11cb01204bf1040142940004636 (by decide +kernel)
+
+private theorem row1048544 : Complete 1048544 :=
+  complete_of_check 1048544 26
+    0xfffe092dfff8f523ffe2dd07ff8b042ffe1c503ff86a407fe19b0b7f843c0dfe0f3017f83942dde02b0377811c05de0550b7718b00ddc6170177184005cc6090133180805c87df41321f4504887ca41701f6104c07c341201ef104007b540001eb9 (by decide +kernel)
+
+public theorem class992 : ∀ b ∈ extensions 10 10 992, Complete b := by
+  have known : extensions 10 10 992 = [992,132064,164832,181216,246752,168928,185312,250848,187360,252896,261088,523232,1047520,262112,524256,1048544] := by decide +kernel
+  intro b hb
+  rw [known] at hb
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at hb
+  rcases hb with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact row992
+  · exact row132064
+  · exact row164832
+  · exact row181216
+  · exact row246752
+  · exact row168928
+  · exact row185312
+  · exact row250848
+  · exact row187360
+  · exact row252896
+  · exact row261088
+  · exact row523232
+  · exact row1047520
+  · exact row262112
+  · exact row524256
+  · exact row1048544
+
+private theorem row1008 : Complete 1008 :=
+  complete_of_check 1008 21
+    0x3fff8f6edffe524b5ff95aad6fe57fb5bb9648d6ecb1f35ba3aa5d6a883575b837e9d6a07e175881ea5d22077f75b044eed681181b5804622d20118fb50039fed000e86b00037428000dc280001c6e (by decide +kernel)
+
+private theorem row132080 : Complete 132080 :=
+  complete_of_check 132080 20
+    0xfffe3e2b7ff94aed7fe571b5bf962cd6ee58435bb2ad8d6e8f5875aa24e1d6e0efd75a822e9d62087475b044d2d681173b58045ead400e78a50039c68400db4810049468000dbb800031a6 (by decide +kernel)
+
+private theorem row164848 : Complete 164848 :=
+  complete_of_check 164848 22
+    0xfffe3e9b7ff94cad7fe57d35bf95d8d6ee56f35bb28e0d6e902735aa28d1d6e0fc175a82669d6c112da5b0449ad68116ca5a045969480e63a120367e04813fca50039aa8400da681004b3e8000dad800034b6 (by decide +kernel)
+
+private theorem row181232 : Complete 181232 :=
+  complete_of_check 181232 19
+    0x3fff8fc2dffe539b5ff9568d6fe55335bb9530d6ec99e35ba3f14d6e149c35b043ba96c10e0a1b042be84c0cb881304e808480d368120510a8400d3d81004c728000d4480003676 (by decide +kernel)
+
+private theorem row168944 : Complete 168944 :=
+  complete_of_check 168944 30
+    0xfffe3f7b7ff95149ffe3fc35ff94dc97fe3ee35bf94c096fe3e735bb94a496ee3e035bb24f096ec83935ba3d7096e8ead35aa2ac996a8b1b65b23948968915b2522393a8488d838122433c96c111fa5a0457a9480e55a120362a0481418a50039728400d9181004bae8000d9880003526 (by decide +kernel)
+
+private theorem row185328 : Complete 185328 :=
+  complete_of_check 185328 29
+    0x3fff8ffadffe51427ff8e4cd7fe4ff25ff8df8d6fe4f825bf8ddcd6ee4f125bb8dc0d6ec8be25bb1f94d6e8f0125ba37f896c8d8721b2345c84c8c92013232648488d138122425c96c10d2a1b0426a84c0c9c813049788480d1a8120515e8400d2181004cc68000d28800036ca (by decide +kernel)
+
+private theorem row187376 : Complete 187376 :=
+  complete_of_check 187376 32
+    0xfffe405b7ff931c9ffe31c35ff92ac97fe30021ff87d8d6fe4a425bf8be486fe1ef35bb927496ee2f221bb87a0d6ec87825bb1eb486ec78321b31c1484cc6560133197486c8c5321322f8c04c8bea2122313e048907b21b041fa84c0bed813047d48480c56812051968400c5d81004cfe8000c6480003702 (by decide +kernel)
+
+private theorem row188400 : Complete 188400 :=
+  complete_of_check 188400 30
+    0xfffe40cb7ff91949ffe27b35ff912497fe25f21ff8538d6fe43b25bf894486fe140213f81f0d6ee43425bb892886ee139213b81d484ce0050133803084cc5990133168084c865281322dcc8488701812241d084c0660813046848480708812051b2840070f81004d1a80007168000371e (by decide +kernel)
+
+private theorem row196592 : Complete 196592 :=
+  complete_of_check 196592 20
+    0xfffe413b7ff91b09ffe28235ff914097fe26621ff8554d6fe44225bf896086fe147213f820c04fe08a0137806804ce0130133169c04c8b7a01223a3904c11a801204e59040135480003756 (by decide +kernel)
+
+private theorem row262128 : Complete 262128 :=
+  complete_of_check 262128 19
+    0x3fff906adffe47327ff8a24d7fe45725ff89b487fe15c01ff858c05fe098013f824405de02f013780a004ce021013316b804c8b810122376104c11af01204d5d040139380003a2e (by decide +kernel)
+
+private theorem row524272 : Complete 524272 :=
+  complete_of_check 524272 20
+    0xfffe421b7ff92049ffe29707ff8a780ffe18601ff85e00dfe0bb017f82b404fe0a60377816405de04b0137811004ce03d0133172804c8b960122372904c11c401204d25040146f40004652 (by decide +kernel)
+
+private theorem row1048560 : Complete 1048560 :=
+  complete_of_check 1048560 23
+    0x3fff822f7ffe4288fff8b581ffe2ba0bff86f80ffe1a201ff86502dfe108037f83b005fe0de013f835c2dde0320377813805de05c0137818c04ce06a013317ec04c87a741221e8104c079941201e49040078b40001e11 (by decide +kernel)
+
+public theorem class1008 : ∀ b ∈ extensions 10 10 1008, Complete b := by
+  have known : extensions 10 10 1008 = [1008,132080,164848,181232,168944,185328,187376,188400,196592,262128,524272,1048560] := by decide +kernel
+  intro b hb
+  rw [known] at hb
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at hb
+  rcases hb with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact row1008
+  · exact row132080
+  · exact row164848
+  · exact row181232
+  · exact row168944
+  · exact row185328
+  · exact row187376
+  · exact row188400
+  · exact row196592
+  · exact row262128
+  · exact row524272
+  · exact row1048560
+
+end LeapsInBounds.Proofs.AffineGeneralSeven
