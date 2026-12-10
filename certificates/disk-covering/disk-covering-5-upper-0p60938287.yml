@@ -1,0 +1,16 @@
+constant: disk-covering-5
+bound: upper
+value: '0.60938287'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.DiskCoveringFive
+  theorem: LeapsInBounds.Proofs.DiskCoveringFive.upper
+submitted_by: Deldor14
+date: 2026-12-10
+source: neville-1915
+notes: >-
+  Rational centers reconstructed from the contact pattern of Neville's
+  five-disk covering. The certified radius is rounded upward. An affine
+  score bounds the region in which the unit disk could be uncovered.
+  The clipped nearest-site polygons are covered by exact rational
+  triangles. Formalized with OpenAI Codex.
