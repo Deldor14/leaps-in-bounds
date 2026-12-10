@@ -1,6 +1,7 @@
 module
 
 public import LeapsInBounds.Proofs.AffineGeneralFive.Relabel
+public import LeapsInBounds.Proofs.AffineSimple.Bits
 import Mathlib.Tactic
 
 /-! # The six classes of five lines in general position
@@ -14,7 +15,7 @@ signed relabeling below is checked against its full coefficient matrix.
 
 namespace LeapsInBounds.Proofs.AffineGeneralFive
 
-def fromMask (n : ℕ) (i : Fin 10) : Bool := n.testBit i.val
+export AffineSimple (fromMask pack reconstruct)
 
 def representatives : Fin 6 → Word :=
   ![fromMask 0,fromMask 512,fromMask 768,fromMask 64,fromMask 192,fromMask 200]
@@ -281,16 +282,8 @@ private def masks : List ℕ :=
 private instance (a b c d : Bool) : Decidable (steps a b c d) := by unfold steps; infer_instance
 private instance (w : Word) : Decidable (consistent w) := by unfold consistent; infer_instance
 
-private def pack (a b c d e f g h i j : Bool) : ℕ :=
-  1*a.toNat+2*b.toNat+4*c.toNat+8*d.toNat+16*e.toNat+32*f.toNat+64*g.toNat+128*h.toNat+256*i.toNat+512*j.toNat
-
 private theorem exhaustive (a b c d e f g h i j : Bool) :
     consistent ![a,b,c,d,e,f,g,h,i,j] → pack a b c d e f g h i j ∈ masks := by
-  revert a b c d e f g h i j
-  decide +kernel
-
-private theorem reconstruct (a b c d e f g h i j : Bool) :
-    ∀ q, fromMask (pack a b c d e f g h i j) q = (![a,b,c,d,e,f,g,h,i,j] : Word) q := by
   revert a b c d e f g h i j
   decide +kernel
 
