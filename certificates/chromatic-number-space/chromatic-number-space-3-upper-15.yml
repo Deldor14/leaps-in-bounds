@@ -1,0 +1,15 @@
+constant: chromatic-number-space-3
+bound: upper
+value: 15
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CoulsonFifteen
+  theorem: LeapsInBounds.Proofs.CoulsonFifteen.upper
+submitted_by: Deldor14
+date: 2026-12-10
+source: coulson-2002
+notes: >-
+  Formalizes Coulson's lattice coloring (Discrete Mathematics 256, section 5).
+  Voronoi facet inequalities bound the cell radius. The index-15 color
+  classes exclude the rational distance 47/10 before rescaling to unit
+  distance. Formalized with OpenAI Codex.
