@@ -22,7 +22,7 @@ namespace LeapsInBounds.Proofs.CageEvenTwo
 open SimpleGraph Finset Matrix Polynomial DegreeDiameterDamerell CageEvenExcess
 variable {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]
 
-private lemma forest_four (girth : G.egirth = 10) (S : Finset (Fin n)) (cs : #S = 4) :
+private lemma forest_four {k : ℕ} (hk : 2 ≤ k) (girth : G.egirth = 2*((k+1 : ℕ) : ℕ∞)) (S : Finset (Fin n)) (cs : #S = 4) :
     ∑ u ∈ S, nb G u S ≤ 6 := by
   classical
   let H := G.induce (↑S : Set (Fin n))
@@ -35,7 +35,7 @@ private lemma forest_four (girth : G.egirth = 10) (S : Finset (Fin n)) (cs : #S 
     have emb : H ⊑ G := ⟨(SimpleGraph.Embedding.induce (G := G) (↑S : Set (Fin n))).toCopy⟩
     have l := emb.egirth_le.trans hp.egirth_le_length
     rw [girth] at l
-    have : 10 ≤ p.length := by exact_mod_cast l
+    have : 2*(k+1) ≤ p.length := by exact_mod_cast l
     omega
   have bound := ac.ncard_edgeSet_add_one_le_card
   rw [Set.ncard_eq_toFinset_card',Nat.card_eq_fintype_card,card] at bound
@@ -53,7 +53,7 @@ private lemma forest_four (girth : G.egirth = 10) (S : Finset (Fin n)) (cs : #S 
   rw [equiv] at sum
   omega
 
-private lemma intersecting {degree : ℕ} (minDeg : 4 ≤ degree) (girth : G.egirth = 10) (F : Finset (Fin n))
+private lemma intersecting {degree : ℕ} (minDeg : 4 ≤ degree) {k : ℕ} (hk : 2 ≤ k) (girth : G.egirth = 2*((k+1 : ℕ) : ℕ∞)) (F : Finset (Fin n))
     (total : ∑ u ∈ F, nb G u F = 2*degree)
     (weight : ∀ a ∈ F, ∀ b ∈ F, G.Adj a b → degree ≤ nb G a F+nb G b F)
     {a b c d : Fin n} (ha : a ∈ F) (hb : b ∈ F) (hc : c ∈ F) (hd : d ∈ F)
@@ -84,10 +84,10 @@ private lemma intersecting {degree : ℕ} (minDeg : 4 ≤ degree) (girth : G.egi
   have cross := CageEvenExcess.cross G S T
   have inner : (∑ w ∈ S, nb G w S)+(∑ w ∈ S, nb G w T) = ∑ w ∈ S, nb G w F := by
     rw [←sum_add_distrib]; exact sum_congr rfl fun w _ => nod w
-  have := forest_four G girth S cs
+  have := forest_four G hk girth S cs
   omega
 
-private lemma star {degree : ℕ} (minDeg : 4 ≤ degree) (girth : G.egirth = 10) (F : Finset (Fin n)) (total : ∑ u ∈ F, nb G u F = 2*degree)
+private lemma star {degree : ℕ} (minDeg : 4 ≤ degree) {k : ℕ} (hk : 2 ≤ k) (girth : G.egirth = 2*((k+1 : ℕ) : ℕ∞)) (F : Finset (Fin n)) (total : ∑ u ∈ F, nb G u F = 2*degree)
     (weight : ∀ a ∈ F, ∀ b ∈ F, G.Adj a b → degree ≤ nb G a F+nb G b F) :
     ∃ a ∈ F, nb G a F = degree ∧ (∀ w ∈ F, w ≠ a → nb G w F ≤ 1) ∧
       ∀ u ∈ F, ∀ v ∈ F, G.Adj u v → u = a ∨ v = a := by
@@ -111,12 +111,12 @@ private lemma star {degree : ℕ} (minDeg : 4 ≤ degree) (girth : G.egirth = 10
   have no : ¬ G.Adj b c := by
     intro e
     have p : (Walk.cons ab.symm (Walk.cons ac Walk.nil)).IsPath := by simp [bc,ab.ne.symm,ac.ne]
-    have geod := CageEvenLayers.geodesic _ p (k := 5) girth (by simp)
+    have geod := CageEvenLayers.geodesic _ p (k := k+1) girth (by simp; omega)
     rw [dist_eq_one_iff_adj.mpr e] at geod
     simp at geod
   have all_inc (u : Fin n) (hu : u ∈ F) (v : Fin n) (hv : v ∈ F) (uv : G.Adj u v) : u = a ∨ v = a := by
-    have e1 := intersecting G minDeg girth F total weight hu hv ha hb uv ab
-    have e2 := intersecting G minDeg girth F total weight hu hv ha hc uv ac
+    have e1 := intersecting G minDeg hk girth F total weight hu hv ha hb uv ab
+    have e2 := intersecting G minDeg hk girth F total weight hu hv ha hc uv ac
     have no' : ¬ G.Adj c b := fun h => no h.symm
     grind
   have tail (w : Fin n) (hw : w ∈ F) (wa : w ≠ a) : nb G w F = A G w a := by
@@ -147,40 +147,40 @@ private lemma pos_neighbor {F : Finset (Fin n)} {u : Fin n} (pos : 0 < nb G u F)
   have zero : nb G u F = 0 := sum_eq_zero fun w hw => by simp [A,adjMatrix_apply,h w hw]
   omega
 
-private lemma layers {q : ℕ} (hq : 3 ≤ q) (conn : G.Connected) (reg : ∀ i, G.degree i = q+1) (girth : G.egirth = 10)
-    (ord : n = 2*(1+q*∑ j ∈ range 4, q^j)+2) (x : Fin n) :
-    ∃ a : Fin n, G.dist a x = 6 ∧ (∀ w, w ≠ a → G.dist w x ≤ 5) ∧
+private lemma layers_general {q k : ℕ} (hq : 3 ≤ q) (hk : 2 ≤ k) (conn : G.Connected) (reg : ∀ i, G.degree i = q+1) (girth : G.egirth = 2*((k+1 : ℕ) : ℕ∞))
+    (ord : n = 2*(1+q*∑ j ∈ range k, q^j)+2) (x : Fin n) :
+    ∃ a : Fin n, G.dist a x = k+2 ∧ (∀ w, w ≠ a → G.dist w x ≤ k+1) ∧
       ∀ u v, G.Adj u v → G.dist u x ≠ G.dist v x := by
   classical
-  let F := outside (k := 4) G x
+  let F := outside (k := k) G x
   have total : ∑ u ∈ F, nb G u F = 2*(q+1) :=
-    internal G (d := q) (k := 4) (e := 2) conn reg (by decide) girth ord x
+    internal G (d := q) (k := k) (e := 2) conn reg hk girth ord x
   have weight (u : Fin n) (hu : u ∈ F) (v : Fin n) (hv : v ∈ F) (e : G.Adj u v) :=
-    endpoint_degrees G (d := q) (k := 4) conn reg (by decide) girth x u v
+    endpoint_degrees G (d := q) (k := k) conn reg hk girth x u v
       (mem_filter.mp hu).2 (mem_filter.mp hv).2 e
-  obtain ⟨a,ha,adeg,other,all_inc⟩ := star G (by omega : 4 ≤ q+1) girth F total weight
-  have radius (w : Fin n) (wa : w ≠ a) : G.dist w x ≤ 5 := by
+  obtain ⟨a,ha,adeg,other,all_inc⟩ := star G (by omega : 4 ≤ q+1) hk girth F total weight
+  have radius (w : Fin n) (wa : w ≠ a) : G.dist w x ≤ k+1 := by
     by_cases wf : w ∈ F
     · have h := partition G w F
       rw [reg] at h
       have := other w wf wa
       obtain ⟨z,hz,wz⟩ := pos_neighbor G (show 0 < nb G w Fᶜ by omega)
-      have dz : G.dist z x ≤ 4 := by simpa [F,outside] using hz
+      have dz : G.dist z x ≤ k := by simpa [F,outside] using hz
       have tri := conn.dist_triangle (u := w) (v := z) (w := x)
       rw [dist_eq_one_iff_adj.mpr wz] at tri
       omega
-    · have : G.dist w x ≤ 4 := by simpa [F,outside] using wf
+    · have : G.dist w x ≤ k := by simpa [F,outside] using wf
       omega
   have acount := partition G a F
   rw [reg,adeg] at acount
-  have aoutside : 4 < G.dist a x := (mem_filter.mp ha).2
-  have da : G.dist a x = 6 := by
+  have aoutside : k < G.dist a x := (mem_filter.mp ha).2
+  have da : G.dist a x = k+2 := by
     obtain ⟨w,hw,aw⟩ := pos_neighbor G (show 0 < nb G a F by omega)
     have rw' := radius _ aw.ne.symm
     have tri := conn.dist_triangle (u := a) (v := w) (w := x)
     rw [dist_eq_one_iff_adj.mpr aw] at tri
     by_contra h
-    obtain ⟨b,ab,db⟩ := exists_down conn (show G.dist a x = 4+1 by omega)
+    obtain ⟨b,ab,db⟩ := exists_down conn (show G.dist a x = k+1 by omega)
     have bin : b ∈ Fᶜ := by simp [F,outside,db]
     have one : A G a b ≤ nb G a Fᶜ := single_le_sum (fun _ _ => Nat.zero_le _) bin
     rw [show A G a b = 1 by simp [A,adjMatrix_apply,ab]] at one
@@ -192,16 +192,22 @@ private lemma layers {q : ℕ} (hq : 3 ≤ q) (conn : G.Connected) (reg : ∀ i,
     rcases all_inc u uf v vf e with rfl | rfl
     · have := radius v e.ne.symm; omega
     · have := radius u e.ne; omega
-  · have lim : G.dist u x ≤ 4 := by simpa [F,outside] using uf
+  · have lim : G.dist u x ≤ k := by simpa [F,outside] using uf
     by_cases ux : u = x
     · subst u; simp [dist_eq_one_iff_adj.mpr e.symm] at duv
     · have pos : 0 < G.dist u x := by
         by_contra! h; exact ux (conn.dist_eq_zero_iff.mp (by omega))
       obtain ⟨j,dj⟩ : ∃ j, G.dist u x = j+1 := ⟨G.dist u x-1,by omega⟩
-      obtain ⟨b,eb,db,rest⟩ := branches G (k := 4) conn girth dj (by omega)
+      obtain ⟨b,eb,db,rest⟩ := branches G (k := k) conn girth dj (by omega)
       by_cases vb : v = b
       · subst v; omega
       · have := rest _ e vb; omega
+
+private lemma layers {q : ℕ} (hq : 3 ≤ q) (conn : G.Connected) (reg : ∀ i, G.degree i = q+1) (girth : G.egirth = 10)
+    (ord : n = 2*(1+q*∑ j ∈ range 4, q^j)+2) (x : Fin n) :
+    ∃ a : Fin n, G.dist a x = 6 ∧ (∀ w, w ≠ a → G.dist w x ≤ 5) ∧
+      ∀ u v, G.Adj u v → G.dist u x ≠ G.dist v x :=
+  layers_general G hq (by decide : 2 ≤ 4) conn reg girth ord x
 
 private abbrev Z := ZMod 7
 private abbrev Mat (n : ℕ) := Matrix (Fin n) (Fin n) Z
