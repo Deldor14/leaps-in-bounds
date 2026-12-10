@@ -23,13 +23,11 @@ private lemma side_path {x u v : V} {h : ℕ} (hm : x ∈ starts G u {v} h) :
   obtain ⟨⟨w, p⟩, ⟨i, hi, hl, hp, hv⟩, rfl⟩ := hm
   exact ⟨p, hp, hv v (by simp), by dsimp at hl; omega⟩
 
-/-- At equality every vertex belongs to precisely one of the two rooted
-trees of depth `k-1` based at the ends of a given edge. -/
-theorem edge_cover (reg : ∀ w, G.degree w = d) (hk : 2 ≤ k)
-    (hg : G.egirth = 2 * (k : ℕ∞))
-    (ord : Fintype.card V = 2 * (1 + (d - 1) * ∑ j ∈ range (k - 1), (d - 1) ^ j))
-    {u v : V} (uv : G.Adj u v) :
-    starts G u {v} (k-1) ∪ starts G v {u} (k-1) = univ := by
+/-- The two trees rooted at the ends of an edge contain at least the Moore order. -/
+theorem edge_tree_lower (reg : ∀ w, G.degree w = d) (hk : 2 ≤ k)
+    (hg : G.egirth = 2 * (k : ℕ∞)) {u v : V} (uv : G.Adj u v) :
+    2 * (1 + (d - 1) * ∑ j ∈ range (k - 1), (d - 1) ^ j) ≤
+      #(starts G u {v} (k-1) ∪ starts G v {u} (k-1)) := by
   have hg1 : (((k - 1) + 1 : ℕ) : ℕ∞) < G.egirth := by rw [hg]; norm_cast; omega
   have hg2 : ((2 * (k - 1) : ℕ) : ℕ∞) < G.egirth := by rw [hg]; norm_cast; omega
   have hu := sum_card_paths reg (v := u) (F := {v}) (by simpa using uv.symm)
@@ -46,10 +44,19 @@ theorem edge_cover (reg : ∀ w, G.degree w = d) (hk : 2 ≤ k)
     have eq := eq_of_isPath (n := 2*k-1) (by rw [hg]; norm_cast; omega) hp
       (hq.concat hnu uv.symm) (by simp; omega)
     exact hnv (by rw [eq]; simp)
+  rw [card_union_of_disjoint dis]
+  omega
+
+/-- At equality every vertex belongs to precisely one of the two rooted
+trees of depth `k-1` based at the ends of a given edge. -/
+theorem edge_cover (reg : ∀ w, G.degree w = d) (hk : 2 ≤ k)
+    (hg : G.egirth = 2 * (k : ℕ∞))
+    (ord : Fintype.card V = 2 * (1 + (d - 1) * ∑ j ∈ range (k - 1), (d - 1) ^ j))
+    {u v : V} (uv : G.Adj u v) :
+    starts G u {v} (k-1) ∪ starts G v {u} (k-1) = univ := by
   apply eq_univ_of_card
-  rw [card_union_of_disjoint dis, ord]
-  have h := card_le_univ (starts G u {v} (k-1) ∪ starts G v {u} (k-1))
-  rw [card_union_of_disjoint dis, ord] at h
+  have lo := edge_tree_lower reg hk hg uv
+  have hi := card_le_univ (starts G u {v} (k-1) ∪ starts G v {u} (k-1))
   omega
 
 omit [Fintype V] [DecidableRel G.Adj] in
