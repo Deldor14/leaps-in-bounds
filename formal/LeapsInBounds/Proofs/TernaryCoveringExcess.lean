@@ -363,4 +363,164 @@ public theorem lower_8_1 : LowerBound 8 1 397 := by
   norm_num at h
   omega
 
+private abbrev splitWord {n : ℕ} (f : W (n+1) → ℤ) (i : Fin 3) (x : W n) :=
+  f (Fin.cons i x)
+
+private theorem split_sum {n : ℕ} (f : W (n+1) → ℤ) :
+    ∑ w, f w = ∑ x, (splitWord f 0 x + splitWord f 1 x + splitWord f 2 x) := by
+  let e := Fin.consEquiv (fun _ : Fin (n+1) => Fin 3)
+  rw [← e.sum_comp f,Fintype.sum_prod_type,Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ]
+  simp [e,Fin.consEquiv,splitWord,sum_add_distrib,add_assoc]
+
+private theorem split_shell {n : ℕ} (f : W (n+1) → ℤ) (i : Fin 3) (x : W n) :
+    sh 1 f (Fin.cons i x) = sh 1 (splitWord f i) x +
+      (splitWord f 0 x + splitWord f 1 x + splitWord f 2 x) - splitWord f i x := by
+  have kk (i j : Fin 3) (y : W n) : K 1 (Fin.cons i x) (Fin.cons j y) =
+      if i = j then K 1 x y else K 0 x y := by
+    unfold K; rw [TernaryCoveringSphere.hammingDist_eq_tail]; simp only [Fin.cons_zero,Fin.tail_cons]
+    split_ifs <;> omega
+  unfold sh; rw [split_sum]; unfold splitWord
+  fin_cases i <;>
+    simp [kk,sum_add_distrib,show ∀ (g : W n → ℤ), ∑ y, K 0 x y * g y = g x from fun g => sh0 g x] <;> ring
+
+private def op {n : ℕ} (k : ℤ) (f : W n → ℤ) (x : W n) :=
+  sh 1 f x - (2*(n:ℤ)+3*k)*f x
+private def energy {n : ℕ} (k : ℤ) (f : W n → ℤ) := ∑ x, op k f x * op (k+1) f x
+private def average {n : ℕ} (f : W (n+1) → ℤ) (x : W n) := splitWord f 0 x + splitWord f 1 x + splitWord f 2 x
+private def contrast₁ {n : ℕ} (f : W (n+1) → ℤ) (x : W n) := splitWord f 0 x - splitWord f 1 x
+private def contrast₂ {n : ℕ} (f : W (n+1) → ℤ) (x : W n) := splitWord f 0 x + splitWord f 1 x - 2*splitWord f 2 x
+
+private theorem modes {n : ℕ} (k : ℤ) (f : W (n+1) → ℤ) (x : W n) :
+    average (op k f) x = op k (average f) x ∧
+    contrast₁ (op k f) x = op (k+1) (contrast₁ f) x ∧
+    contrast₂ (op k f) x = op (k+1) (contrast₂ f) x := by
+  have av : sh 1 (average f) x = sh 1 (splitWord f 0) x + sh 1 (splitWord f 1) x + sh 1 (splitWord f 2) x := by
+    simp [sh,average,mul_add,sum_add_distrib]
+  have c₁ : sh 1 (contrast₁ f) x = sh 1 (splitWord f 0) x - sh 1 (splitWord f 1) x := by
+    simp [sh,contrast₁,mul_sub,sum_sub_distrib]
+  have c₂ : sh 1 (contrast₂ f) x = sh 1 (splitWord f 0) x + sh 1 (splitWord f 1) x - 2*sh 1 (splitWord f 2) x := by
+    simp only [sh,contrast₂,mul_sub,mul_add,mul_left_comm (K _ _ _) 2,sum_sub_distrib,sum_add_distrib,← mul_sum]
+  have U (i : Fin 3) : splitWord (op k f) i x =
+      sh 1 (splitWord f i) x + average f x - (2*(n:ℤ)+3*k+3)*splitWord f i x := by
+    simp only [splitWord,op,split_shell,average,Nat.cast_add,Nat.cast_one]; ring
+  constructor
+  · change splitWord (op k f) 0 x + splitWord (op k f) 1 x + splitWord (op k f) 2 x = _
+    simp only [U,op,av,average]; ring
+  constructor
+  · change splitWord (op k f) 0 x - splitWord (op k f) 1 x = _
+    simp only [U,op,c₁,contrast₁]; ring
+  · change splitWord (op k f) 0 x + splitWord (op k f) 1 x - 2*splitWord (op k f) 2 x = _
+    simp only [U,op,c₂,contrast₂]; ring
+
+private theorem split_energy {n : ℕ} (k : ℤ) (f : W (n+1) → ℤ) :
+    6*energy k f = 2*energy k (average f) + 3*energy (k+1) (contrast₁ f) +
+      energy (k+1) (contrast₂ f) := by
+  unfold energy; rw [split_sum]; simp only [mul_sum,← sum_add_distrib]
+  refine sum_congr rfl fun x _ => ?_
+  obtain ⟨a,b,c⟩ := modes k f x
+  obtain ⟨d,e,g⟩ := modes (k+1) f x
+  rw [← a,← b,← c,← d,← e,← g]
+  unfold average contrast₁ contrast₂ splitWord
+  ring
+
+/-- Keeping the constant mode and discarding the two nonnegative contrast
+energies in each coordinate gives a spectral inequality over the integers. -/
+private theorem spectral {n : ℕ} (k : ℤ) (f : W n → ℤ) :
+    (3*k)*(3*(k+1))*(∑ x, f x)^2 ≤ (3:ℤ)^n * energy k f := by
+  induction n generalizing k with
+  | zero =>
+    let z : W 0 := Fin.elim0
+    have single (g : W 0 → ℤ) : ∑ x, g x = g z := by
+      exact Fintype.sum_subsingleton g z
+    have s : sh 1 f z = 0 := by rw [sh,single]; simp [K]
+    simp only [energy,single,op,s,Nat.cast_zero,pow_zero,one_mul]; ring_nf; rfl
+  | succ n ih =>
+    have prod_pos (j : ℤ) : 0 ≤ (3*j)*(3*(j+1)) := by
+      by_cases h : 0 ≤ j
+      · positivity
+      · have : j+1 ≤ 0 := by omega
+        exact mul_nonneg_of_nonpos_of_nonpos (by omega) (by omega)
+    have nonneg (g : W n → ℤ) : 0 ≤ energy (k+1) g := by
+      have h := ih (k+1) g
+      have h₀ := mul_nonneg (prod_pos (k+1)) (sq_nonneg (∑ x, g x))
+      exact nonneg_of_mul_nonneg_right (h₀.trans h) (by positivity : 0 < (3:ℤ)^n)
+    have step : energy k (average f) ≤ 3*energy k f := by
+      linarith only [split_energy k f,nonneg (contrast₁ f),nonneg (contrast₂ f)]
+    have base := ih k (average f)
+    rw [split_sum f,pow_succ (3:ℤ) n]
+    change (3*k)*(3*(k+1))*(∑ x, average f x)^2 ≤ _
+    exact base.trans (by simpa only [mul_assoc] using mul_le_mul_of_nonneg_left step (by positivity : 0 ≤ (3:ℤ)^n))
+
+/-- A distance-three ternary packing at a length congruent to two modulo
+three satisfies the two-eigenvalue ratio bound. The proof splits off one
+coordinate into the constant mode and two orthogonal contrasts. -/
+public theorem packing_ratio {n : ℕ} (hm : n % 3 = 2) (C : Finset (Word3 n))
+    (sep : ∀ x ∈ C, ∀ y ∈ C, x ≠ y → 3 ≤ hammingDist x y) :
+    (2*(n:ℤ)+2)*(2*n-1)*C.card ≤ (3:ℤ)^n*(2*n-2) := by
+  classical
+  let a := ind C
+  let b := sh 1 a
+  let k : ℤ := -2*(↑(n/3 : ℕ):ℤ)-2
+  have hn : (n:ℤ) = 3*↑(n/3:ℕ)+2 := by exact_mod_cast (show n = 3*(n/3)+2 by omega)
+  have hk : 2*(n:ℤ)+3*k = -2 := by dsimp [k]; omega
+  have next : 2*(n:ℤ)+3*(k+1) = 1 := by omega
+  have val (x : W n) : (b x + 2*a x)*(b x-a x) = b x - 2*a x := by
+    let N := C.filter fun y => hammingDist x y = 1
+    have pt (y : W n) : K 1 x y * ind C y = ind N y := by
+      by_cases h : y ∈ C <;> by_cases d : hammingDist x y = 1 <;> simp [N,ind,K,h,d]
+    have bx : b x = (N.card:ℤ) := by
+      change ∑ y, K 1 x y * ind C y = _
+      simp only [pt]; simp [ind]
+    have unique : N.card ≤ 1 := card_le_one.mpr (by
+      intro y hy z hz
+      obtain ⟨my,dy⟩ := mem_filter.mp hy
+      obtain ⟨mz,dz⟩ := mem_filter.mp hz
+      by_contra ne
+      have far := sep y my z mz ne
+      have tri := hammingDist_triangle y x z
+      rw [hammingDist_comm y x,dy,dz] at tri
+      omega)
+    by_cases hx : x ∈ C
+    · have ax : a x = 1 := by simp [a,ind,hx]
+      have empty : N = ∅ := by
+        apply eq_empty_iff_forall_notMem.mpr
+        intro y hy
+        obtain ⟨hy,hd⟩ := mem_filter.mp hy
+        have ne : x ≠ y := by intro H; subst y; simp at hd
+        have := sep x hx y hy ne; omega
+      simp [bx,empty,ax]
+    · have ax : a x = 0 := by simp [a,ind,hx]
+      rcases (show N.card = 0 ∨ N.card = 1 by omega) with hz | hz <;> simp [bx,hz,ax]
+  have sum_a : ∑ x, a x = (C.card:ℤ) := by simp [a,ind]
+  have sum_b : ∑ x, b x = 2*(n:ℤ)*C.card := by
+    rw [show (∑ x, b x) = _ from sum_sh 1 a,sum_a,(volumes (n:=n) (by omega)).1]
+  have E : energy k a = (2*(n:ℤ)-2)*C.card := by
+    have c0 (x : W n) : op k a x = b x+2*a x := by unfold op; rw [hk]; dsimp [b]; ring
+    have c1 (x : W n) : op (k+1) a x = b x-a x := by simp [op,next,b]
+    simp only [energy,c0,c1,val,sum_sub_distrib,← mul_sum,sum_a,sum_b]; ring
+  have q := spectral k a
+  rw [E,sum_a,show 3*k = -(2*(n:ℤ)+2) by omega,show 3*(k+1) = -(2*(n:ℤ)-1) by omega] at q
+  by_cases h : C.card = 0
+  · rw [h]; simp only [Nat.cast_zero,mul_zero]
+    exact mul_nonneg (by positivity) (by omega)
+  · have hp : (0:ℤ) < C.card := by exact_mod_cast Nat.pos_of_ne_zero h
+    apply (mul_le_mul_iff_of_pos_right hp).mp
+    nlinarith only [q]
+
+private theorem isolated_ratio {n : ℕ} (hm : n % 3 = 2) (C : Finset (Word3 n)) :
+    (2*(n:ℤ)+2)*(2*n-1)*(isolatedCenters C).card ≤ (3:ℤ)^n*(2*n-2) := by
+  classical
+  apply packing_ratio hm
+  intro x hx y hy hne
+  exact (mem_filter.mp hx).2 y (mem_filter.mp hy).1 hne.symm
+
+/-- At eleven coordinates the spectral packing bound permits at most 7029
+isolated centers, giving the historical covering lower bound of 7822. -/
+public theorem lower_11_1 : LowerBound 11 1 7822 := by
+  intro C hc
+  have p := isolated_ratio (n := 11) (by decide) C
+  have h := habsieger_two_mod_three (n := 11) (by decide) C hc
+  norm_num at p h
+  omega
+
 end LeapsInBounds.Proofs.TernaryCoveringExcess
