@@ -1,0 +1,18 @@
+constant: cage-4-10
+bound: lower
+value: 244
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CageEvenExcess
+  theorem: LeapsInBounds.Proofs.CageEvenExcess.lower_four_ten
+submitted_by: Deldor14
+date: 2026-12-10
+source: biggs-ito-1980
+notes: >-
+  The regular-pentagon obstruction excludes the Moore order 242.
+  At excess one, the vertices outside a rooted Moore ball span four
+  oriented edges. Any adjacent pair there requires total internal
+  degree at least four, which these two undirected edges cannot supply.
+  The excess-one argument applies to every even girth at least six
+  and every regular degree at least three. The literature bound is 245.
+  Formalized with OpenAI Codex.
