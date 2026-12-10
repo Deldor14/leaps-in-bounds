@@ -3,6 +3,7 @@ module
 public import LeapsInBounds.Proofs.DegreeDiameterMooreQuartic
 public import LeapsInBounds.Proofs.CageMooreDiameter
 import all LeapsInBounds.Proofs.MooreBound
+import all LeapsInBounds.Proofs.CagePrimeGirth
 import all LeapsInBounds.Proofs.DegreeDiameterMooreGraph
 import Mathlib.LinearAlgebra.Matrix.Charpoly.FiniteField
 import Mathlib.Tactic
@@ -23,79 +24,10 @@ open MooreBound (starts paths card_starts sum_card_paths mem_paths eq_of_isPath 
 
 variable {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]
 
-private lemma cover (reg : ∀ i, G.degree i = 4) (girth : G.egirth = 9) (v : Fin n) :
-    161 ≤ #(starts G v ∅ 4) := by
-  have hc := sum_card_paths reg (v := v) (F := ∅) (by simp) (by simp) (D := 4)
-    (by rw [girth]; decide)
-  rw [← card_starts (by rw [girth]; decide)] at hc
-  norm_num [sum_range_succ] at hc
-  exact hc
-
 private lemma connected [Nonempty (Fin n)] (reg : ∀ i, G.degree i = 4)
     (girth : G.egirth = 9) (order : n = 162) : G.Connected := by
-  constructor
-  intro u v
-  have mem {a b : Fin n} (h : a ∈ starts G b ∅ 4) : G.Reachable a b := by
-    simp only [starts,mem_image,mem_biUnion,mem_range] at h
-    obtain ⟨⟨w,p⟩,-,rfl⟩ := h
-    exact p.reachable
-  by_contra h
-  have dis : Disjoint (starts G u ∅ 4) (starts G v ∅ 4) :=
-    Finset.disjoint_left.mpr fun _ hu hv => h ((mem hu).symm.trans (mem hv))
-  have le := card_le_univ (starts G u ∅ 4 ∪ starts G v ∅ 4)
-  rw [card_union_of_disjoint dis,Fintype.card_fin] at le
-  have := cover G reg girth u
-  have := cover G reg girth v
-  omega
-
-omit [DecidableRel G.Adj] in
-private lemma short_path {u v : Fin n} (girth : G.egirth = 9) (p : G.Walk u v)
-    (hp : p.IsPath) (len : p.length ≤ 4) : G.dist u v = p.length := by
-  obtain ⟨s,hs,eq⟩ := p.reachable.exists_path_of_dist
-  have le := dist_le p
-  have same := eq_of_isPath (n := 8) (by rw [girth]; decide) hp hs (by omega)
-  simpa [same] using eq.symm
-
-omit [DecidableRel G.Adj] in
-private lemma parent {u v : Fin n} (conn : G.Connected) (girth : G.egirth = 9)
-    {j : ℕ} (dist : G.dist u v = j+1) (hj : j ≤ 3) :
-    ∃ a, G.Adj u a ∧ G.dist a v = j ∧
-      ∀ w, G.Adj u w → G.dist w v = j → w = a := by
-  obtain ⟨a,ha,da⟩ := exists_down conn dist
-  obtain ⟨pa,hpa,la⟩ := conn.exists_path_of_dist a v
-  refine ⟨a,ha,da,?_⟩
-  intro w hw dw
-  obtain ⟨pw,hpw,lw⟩ := conn.exists_path_of_dist w v
-  have aw : (pw.cons hw).length = G.dist u v := by simp [lw,dw,dist]
-  have aa : (pa.cons ha).length = G.dist u v := by simp [la,da,dist]
-  have same := eq_of_isPath (n := 8) (by rw [girth]; decide)
-    ((pw.cons hw).isPath_of_length_eq_dist aw) ((pa.cons ha).isPath_of_length_eq_dist aa) (by omega)
-  simpa using congrArg Walk.snd same
-
-omit [DecidableRel G.Adj] in
-private lemma branches {u v : Fin n} (conn : G.Connected) (girth : G.egirth = 9)
-    {j : ℕ} (dist : G.dist u v = j+1) (hj : j ≤ 2) :
-    ∃ a, G.Adj u a ∧ G.dist a v = j ∧
-      ∀ w, G.Adj u w → w ≠ a → G.dist w v = j+2 := by
-  obtain ⟨p,hp,len⟩ := conn.exists_path_of_dist u v
-  cases p with
-  | nil => simp at dist
-  | @cons _ a _ ha p =>
-    have lp : p.length = j := by simp at len; omega
-    have da : G.dist a v = j := by
-      have := short_path G girth p ((Walk.cons_isPath_iff _ _).mp hp).1 (by omega)
-      omega
-    refine ⟨a,ha,da,?_⟩
-    intro w hw hwa
-    have miss : w ∉ (p.cons ha).support := by
-      intro hw'
-      have eq := eq_snd (F := (∅ : Finset (Fin n))) (fun _ h => by simp at h)
-        (i := j+1) (by rw [girth]; norm_cast; omega) (p.cons ha) hp (by simp [lp])
-        (by omega) (fun _ h => by simp at h) hw (Or.inl hw')
-      exact hwa (by simpa using eq)
-    have ext := short_path G girth ((p.cons ha).cons hw.symm)
-      ((Walk.cons_isPath_iff _ _).mpr ⟨hp,miss⟩) (by simp [lp]; omega)
-    simpa [lp,Nat.add_assoc] using ext
+  apply CagePrimeGirth.connected G (k := 4) (by decide) reg girth
+  rw [order]; decide
 
 private lemma profile (conn : G.Connected) (reg : ∀ i, G.degree i = 4) (girth : G.egirth = 9)
     (u v : Fin n) {i : ℕ} (lo : 1 ≤ i) (hi : i ≤ 3) :
@@ -103,7 +35,7 @@ private lemma profile (conn : G.Connected) (reg : ∀ i, G.degree i = 4) (girth 
       (if G.dist u v + 1 = i then (if i=1 then 4 else 3) else 0) := by
   classical
   by_cases down : G.dist u v = i+1
-  · obtain ⟨a,ha,da,uniq⟩ := parent G conn girth down hi
+  · obtain ⟨a,ha,da,uniq⟩ := CagePrimeGirth.parent G (k := 4) conn girth down (by omega)
     have eq : nbrIn (G := G) u v i = {a} := by
       ext w
       simp only [mem_nbrIn,mem_singleton]
@@ -122,7 +54,7 @@ private lemma profile (conn : G.Connected) (reg : ∀ i, G.degree i = 4) (girth 
         by_contra! h
         exact start (conn.dist_eq_zero_iff.mp (by omega))
       obtain ⟨j,dj⟩ : ∃ j, G.dist u v = j+1 := ⟨G.dist u v-1,by omega⟩
-      obtain ⟨a,ha,da,rest⟩ := branches G conn girth dj (by omega)
+      obtain ⟨a,ha,da,rest⟩ := CagePrimeGirth.branches G (k := 4) conn girth dj (by omega)
       have eq : nbrIn (G := G) u v i = (G.neighborFinset u).erase a := by
         ext w
         simp only [mem_nbrIn,mem_erase,mem_neighborFinset]
@@ -136,7 +68,7 @@ private lemma profile (conn : G.Connected) (reg : ∀ i, G.degree i = 4) (girth 
     intro hw dw
     have poss := nbr_dist u v w hw
     have same : G.dist u v = i := by omega
-    obtain ⟨a,ha,da,rest⟩ := branches G conn girth (j := i-1) (by omega : G.dist u v = i-1+1) (by omega)
+    obtain ⟨a,ha,da,rest⟩ := CagePrimeGirth.branches G (k := 4) conn girth (j := i-1) (by omega : G.dist u v = i-1+1) (by omega)
     by_cases wa : w = a
     · subst w; omega
     · have := rest _ hw wa; omega
@@ -163,41 +95,11 @@ private noncomputable def far (u : Fin n) : Finset (Fin n) :=
 
 private lemma one_far (reg : ∀ i, G.degree i = 4) (girth : G.egirth = 9)
     (order : n = 162) (conn : G.Connected) (v : Fin n) : #(far G v) = 1 := by
-  classical
-  let B := univ.filter fun u => G.dist u v ≤ 4
-  have sub : starts G v ∅ 4 ⊆ B := by
-    intro w hw
-    simp only [starts,mem_image,mem_biUnion,mem_range,mem_paths] at hw
-    obtain ⟨⟨u,p⟩,⟨j,hj,len,-,-⟩,rfl⟩ := hw
-    have := dist_le p
-    change p.length = j at len
-    exact mem_filter.mpr ⟨mem_univ _,show G.dist u v ≤ 4 by omega⟩
-  have blo := (cover G reg girth v).trans (card_le_card sub)
-  have fbr : #B = ∑ i ∈ range 5, #(layer G v i) := by
-    rw [card_eq_sum_card_fiberwise (f := fun u => G.dist u v) (s := B) (t := range 5)
-      (by intro u hu; have h : G.dist u v ≤ 4 := (mem_filter.mp hu).2; exact mem_range.mpr (show G.dist u v < 5 by omega))]
-    apply sum_congr rfl
-    intro i hi
-    have eq : B.filter (fun u => G.dist u v = i) = layer G v i := by
-      ext u
-      simp only [B,mem_filter,mem_univ,true_and,mem_layer]
-      have := mem_range.mp hi
-      constructor
-      · exact And.right
-      · intro h; exact ⟨by omega,h⟩
-    rw [eq]
-  have bound (j : ℕ) := card_layer_le conn (fun u => (reg u).le) v j
-  simp only [reg] at bound
-  have b1 := bound 0
-  have b2 := bound 1
-  have b3 := bound 2
-  have b4 := bound 3
-  norm_num [sum_range_succ,layer_zero conn] at fbr b1 b2 b3 b4
-  have split := card_filter_add_card_filter_not (s := (univ : Finset (Fin n))) (fun u => G.dist u v ≤ 4)
-  have flip : univ.filter (fun u => ¬ G.dist u v ≤ 4) = far G v := by
-    ext w; simp [far,dist_comm (u := w) (v := v)]
-  rw [flip,card_univ,Fintype.card_fin] at split
-  change #B + _ = n at split
+  have h := CagePrimeGirth.outside_size G (k := 4) conn reg girth v
+  have eq : far G v = CagePrimeGirth.outside (k := 4) G v := by
+    ext w; simp [far,CagePrimeGirth.outside,dist_comm (u := w) (v := v)]
+  rw [eq]
+  rw [show CagePrimeGirth.moore 4 4 = 161 by decide] at h
   omega
 
 private abbrev Z := ZMod 11
