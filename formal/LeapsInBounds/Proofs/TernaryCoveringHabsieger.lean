@@ -80,6 +80,31 @@ public theorem three_coordinate_counts {k : ℕ} (C : Finset (Fin (k+3) → Fin 
         if prefixDistance x y = 1 then 1 else 0) * N y :=
   ⟨counts C,sum_counts C,prefix_cover C hC⟩
 
+/-- The three-coordinate capacity inequality for arbitrary ternary covering
+radius. A prefix at distance d leaves a suffix ball of radius R-d. -/
+public theorem three_coordinate_ball_counts {k R : ℕ} (C : Finset (Fin (k+3) → Fin 3))
+    (hC : IsCovering R C) :
+    ∃ N : (Fin 3 × Fin 3 × Fin 3) → ℕ, (∑ x, N x) = C.card ∧ ∀ x,
+      3^k ≤ ∑ y, (if prefixDistance x y ≤ R then volume k (R-prefixDistance x y) else 0)*N y := by
+  classical
+  refine ⟨counts C,sum_counts C,fun x => ?_⟩
+  let weight (y : P) := if dist x y ≤ R then volume k (R-dist x y) else 0
+  let region (c : W (k+3)) := if dist x (head c) ≤ R then ball (tail c) (R-dist x (head c)) else ∅
+  have cap (c : W (k+3)) : (region c).card = weight (head c) := by
+    unfold region weight; split_ifs <;> simp [card_ball]
+  have sub : (univ : Finset (W k)) ⊆ C.biUnion region := by
+    intro y _
+    obtain ⟨c,hc,hd⟩ := hC (glue x y)
+    rw [glue_dist] at hd
+    refine mem_biUnion.mpr ⟨c,hc,?_⟩
+    have le : dist x (head c) ≤ R := by omega
+    simp only [region,ite_eq_left le,mem_ball]; omega
+  calc
+    3^k = (univ : Finset (W k)).card := by simp [W]
+    _ ≤ (C.biUnion region).card := card_le_card sub
+    _ ≤ ∑ c ∈ C, (region c).card := card_biUnion_le
+    _ = dot weight (counts C) := by simp only [cap,dot_counts]
+
 /-- The same projection inequality for an indexed family of distinct centers.
 This form keeps the connection to the original coordinates and their marginals. -/
 public theorem indexed_prefix_capacity {k : ℕ} {I : Type*} [Fintype I]
@@ -299,6 +324,15 @@ private theorem impossible (d : P → ℕ) (valid : Valid d) : False := by
     · exact Or.inr hh)
   have val : 6*(∑ x, weightsB x) + (∑ x, bonus x) = 164 := by decide +kernel
   omega
+
+/-- A nonnegative assignment to the 27 ternary triples cannot have total
+at most seventeen when every unoccupied triple has at least six units in
+its six neighbors. Giving the center weight six encodes this condition. -/
+public theorem no_small_residual_cover (d : (Fin 3 × Fin 3 × Fin 3) → ℕ)
+    (small : (∑ x, d x) ≤ 17)
+    (covered : ∀ x, 6 ≤ ∑ y, (if prefixDistance x y = 0 then 6 else
+      if prefixDistance x y = 1 then 1 else 0)*d y) : False :=
+  impossible d ⟨small,covered⟩
 
 /-- Laurent Habsieger's 1996 lower bound for seven ternary matches. -/
 public theorem lower_7_1 : LowerBound 7 1 153 := by
