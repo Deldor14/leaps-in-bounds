@@ -1,0 +1,11 @@
+constant: van-der-waerden-4-6
+bound: lower
+value: 255608
+kind: witness
+witness:
+  format: coloring
+  file: van-der-waerden-4-6-lower-255608.txt.xz
+submitted_by: pinetail-a
+date: 2026-12-10
+notes: >-
+  Improves the lower bound W(4, 6) >= 255607 (van-der-waerden-4-6-lower-255607) by +1 to 255608 via boundary DFS extension on the 4-coloring of 255,606 integers, yielding a 4-coloring of 255,607 consecutive integers with no monochromatic 6-term arithmetic progression. Discovered with Google Gemini.

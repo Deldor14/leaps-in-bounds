@@ -1,0 +1,11 @@
+constant: van-der-waerden-9-4
+bound: lower
+value: 32133
+kind: witness
+witness:
+  format: coloring
+  file: van-der-waerden-9-4-lower-32133.txt.xz
+submitted_by: pinetail-a
+date: 2026-12-10
+notes: >-
+  Improves the lower bound W(9, 4) >= 31590 (van-der-waerden-9-4-lower-31590) by +543 to 32133 via iterative two-sided boundary extension coupled with conflict-driven WalkSAT/tabu local recoloring and bounded exact DFS repair, yielding a 9-coloring of 32,132 consecutive integers with no monochromatic 4-term arithmetic progression. Discovered with Google Gemini.

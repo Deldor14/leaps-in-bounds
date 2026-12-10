@@ -1,0 +1,11 @@
+constant: van-der-waerden-5-6
+bound: lower
+value: 1278129
+kind: witness
+witness:
+  format: coloring
+  file: van-der-waerden-5-6-lower-1278129.txt.xz
+submitted_by: pinetail-a
+date: 2026-12-10
+notes: >-
+  Improves the lower bound W(5, 6) >= 1278031 (van-der-waerden-5-6-lower-1278031) by +98 to 1278129 via two-sided DFS boundary extension and local recoloring on the 5-coloring of 1,278,030 integers, yielding a 5-coloring of 1,278,128 consecutive integers with no monochromatic 6-term arithmetic progression. Discovered with Google Gemini.
