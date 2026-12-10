@@ -1,0 +1,14 @@
+constant: binary-nonoverlapping-code-17
+bound: upper
+value: 1705
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.NonOverlappingExactUpper
+  theorem: LeapsInBounds.Proofs.NonOverlappingExactUpper.upperBound_17
+submitted_by: pinetail-a
+date: 2026-12-10
+source: stanovnik-moskon-mraz-2023
+notes: >-
+  Formalized with Google Gemini using the Fimmel et al. (2019) / Stanovnik-Moskon-Mraz (2024) /
+  Blackburn (2026) decomposition (NonOverlappingDecomposition) combined with a half-length
+  linearity backward DP and exhaustive prefix verification in the Lean kernel.
