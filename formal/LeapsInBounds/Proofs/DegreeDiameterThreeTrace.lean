@@ -21,16 +21,18 @@ namespace LeapsInBounds.Proofs.DegreeDiameterThreeTrace
 
 open Matrix Finset SimpleGraph Polynomial
 private abbrev Mat (n : ℕ) (R : Type) := Matrix (Fin n) (Fin n) R
-public def ones {n : ℕ} (R : Type) [One R] : Matrix (Fin n) (Fin n) R := .of fun _ _ => 1
+@[expose] public def ones {n : ℕ} (R : Type) [One R] : Matrix (Fin n) (Fin n) R := .of fun _ _ => 1
 public theorem trace_ones {n : ℕ} (R : Type) [Semiring R] : (ones (n := n) R).trace = n := by
   simp [ones,Matrix.trace,Matrix.diag]
 
 variable {n r : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]
 private abbrev A := G.adjMatrix ℕ
 
-private lemma cover (reg : ∀ i, G.degree i = r+1)
-    (diam : ∀ i j, ∃ p : G.Walk i j, p.length ≤ 3) (i j : Fin n) :
-    (2*r) * A G i j + r * (1 : Mat n ℕ) i j + 1 ≤ (A G ^ 3) i j + (A G ^ 2) i j := by
+public theorem cover_entry (reg : ∀ i, G.degree i = r+1) (i j : Fin n)
+    (near : ∃ p : G.Walk i j, p.length ≤ 3) :
+    (2*r) * G.adjMatrix ℕ i j + r * (1 : Matrix (Fin n) (Fin n) ℕ) i j + 1 ≤
+      (G.adjMatrix ℕ ^ 3) i j + (G.adjMatrix ℕ ^ 2) i j := by
+  change (2*r) * A G i j + r * (1 : Mat n ℕ) i j + 1 ≤ (A G ^ 3) i j + (A G ^ 2) i j
   have sq (v : Fin n) : (A G ^ 2) v v = r+1 := by
     rw [pow_two, G.adjMatrix_mul_self_apply_self, reg]; rfl
   by_cases same : i = j
@@ -54,7 +56,7 @@ private lemma cover (reg : ∀ i, G.degree i = r+1)
     have aij : A G i j = 1 := by simp [A,edge]
     rw [aij,mul_one]
     omega
-  · obtain ⟨p,hp⟩ := diam i j
+  · obtain ⟨p,hp⟩ := near
     have hw : 0 < (A G ^ p.length) i j := by
       rw [G.adjMatrix_pow_apply_eq_card_walk]; exact Fintype.card_pos_iff.mpr ⟨⟨p,rfl⟩⟩
     generalize hl : p.length = l at hp hw
@@ -67,7 +69,7 @@ private lemma base (reg : ∀ i, G.degree i = r+1)
     (diam : ∀ i j, ∃ p : G.Walk i j, p.length ≤ 3) :
     A G ^ 3 + A G ^ 2 = (2*r) • A G + r • (1 : Mat n ℕ) + ones ℕ + excess G r := by
   ext i j
-  exact (Nat.add_sub_of_le (cover G reg diam i j)).symm
+  exact (Nat.add_sub_of_le (cover_entry G reg i j (diam i j))).symm
 
 private lemma symm_excess (r : ℕ) (i j : Fin n) : excess G r i j = excess G r j i := by
   have h := G.isSymm_adjMatrix (α := ℕ)
@@ -93,6 +95,33 @@ private lemma row_excess (order : n = (r+1)*(r^2+r+1)) (reg : ∀ i, G.degree i 
 @[expose] public noncomputable def walkPoly (R : Type) [CommRing R] (r : ℕ) : R[X] :=
   X^3 + X^2 - (2*r) • X - r • 1
 
+/-- A symmetric natural matrix with row sums one acts as an involution
+and fixes the all-ones matrix on either side. -/
+public theorem permutation (R : Type) [CommRing R] (M : Matrix (Fin n) (Fin n) ℕ)
+    (sym : ∀ i j, M i j = M j i) (rows : ∀ i, ∑ j, M i j = 1) :
+    let Q := (Nat.castRingHom R).mapMatrix M
+    Q^2 = 1 ∧ Q * ones R = ones R ∧ ones R * Q = ones R := by
+  let f := Nat.castRingHom R
+  let Q := f.mapMatrix M
+  let U := ones (n := n) R
+  have mapJ : f.mapMatrix (ones ℕ) = U := by ext i j; exact f.map_one
+  have Q2 : Q^2 = 1 := by
+    have h := DegreeDiameterSmallDefect.matching M sym
+      (e := 1) (by decide) rows
+    change (f.mapMatrix M)^2 = 1
+    rw [← map_pow, h,one_smul,map_one]
+  have QU : Q * U = U := by
+    have h : M * ones ℕ = ones ℕ := by
+      ext i j; simpa [Matrix.mul_apply, ones] using rows i
+    simpa only [map_mul,mapJ] using congrArg f.mapMatrix h
+  have UQ : U * Q = U := by
+    have h : ones ℕ * M = ones ℕ := by
+      ext i j
+      simp only [Matrix.mul_apply, ones, Matrix.of_apply,one_mul]
+      exact (sum_congr rfl fun k _ => sym k j).trans (rows j)
+    simpa only [map_mul,mapJ] using congrArg f.mapMatrix h
+  exact ⟨Q2,QU,UQ⟩
+
 /-- At defect one, the square of the walk polynomial differs from the identity
 by a multiple of the all-ones matrix. The adjacency matrix annihilates this
 term after subtracting its row degree. -/
@@ -113,21 +142,7 @@ public theorem equations (R : Type) [CommRing R] (order : n = (r+1)*(r^2+r+1)) (
     simp only [walkPoly,map_sub,map_add,map_pow,aeval_X,map_nsmul,map_one]
     rw [h]
     abel
-  have Q2 : Q^2 = 1 := by
-    have h := DegreeDiameterSmallDefect.matching (excess G r) (symm_excess G r)
-      (e := 1) (by decide) (row_excess G order reg diam)
-    change (f.mapMatrix (excess G r))^2 = 1
-    rw [← map_pow, h,one_smul,map_one]
-  have QU : Q * U = U := by
-    have h : excess G r * ones ℕ = ones ℕ := by
-      ext i j; simpa [Matrix.mul_apply, ones] using row_excess G order reg diam i
-    simpa only [map_mul,mapJ] using congrArg f.mapMatrix h
-  have UQ : U * Q = U := by
-    have h : ones ℕ * excess G r = ones ℕ := by
-      ext i j
-      simp only [Matrix.mul_apply, ones, Matrix.of_apply,one_mul]
-      exact (sum_congr rfl fun k _ => symm_excess G r k j).trans (row_excess G order reg diam j)
-    simpa only [map_mul,mapJ] using congrArg f.mapMatrix h
+  obtain ⟨Q2,QU,UQ⟩ := permutation R (excess G r) (symm_excess G r) (row_excess G order reg diam)
   have U2 : U*U = n • U := by
     ext i j
     simp [U,ones,Matrix.mul_apply]

@@ -42,16 +42,16 @@ private noncomputable def den (p r : ℕ) : (ZMod p)[X] :=
 private noncomputable def lhs (p r a b c j : ℕ) (terms : List (ℕ × ℕ)) : (ZMod p)[X] :=
   jumps p terms + a • 1 + b • X + c • X^2 + j • ((walkPoly (ZMod p) r)^2-1)
 
-private theorem test {r p : ℕ} (hr : 2 ≤ r) (prime : Nat.Prime p) (a b c j : ℕ)
+private theorem trace_test {n r p k : ℕ} (prime : Nat.Prime p) (a b c j : ℕ)
     (terms : List (ℕ × ℕ)) (divides : den p r ∣ lhs p r a b c j terms)
-    (residue : let n : ℕ := (r+1)*(r^2+r+1)
-      a • (n : ZMod p) + c • ((n*(r+1) : ℕ) : ZMod p) + j • ((n+2) • (n : ZMod p)) ≠ 0) :
-    DegreeDiameter.UpperBound (r+1) 3 ((r+1)*(r^2+r+1)-1) := by
-  apply upper_of_no_regular hr
-  intro n _ G _ order reg diam
+    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (reg : ∀ i, G.degree i = r+1)
+    (identities : let B := (Nat.castRingHom (ZMod p)).mapMatrix (G.adjMatrix ℕ)
+      aeval B ((walkPoly (ZMod p) r)^2-1) = k • ones (ZMod p) ∧ aeval B (den p r) = 0)
+    (residue : a • (n : ZMod p) + c • ((n*(r+1) : ℕ) : ZMod p) +
+      j • (k • (n : ZMod p)) ≠ 0) : False := by
   let f := Nat.castRingHom (ZMod p)
   let B := f.mapMatrix (G.adjMatrix ℕ)
-  obtain ⟨square,ann⟩ := equations G (ZMod p) order reg diam
+  obtain ⟨square,ann⟩ := identities
   obtain ⟨q,hq⟩ := divides
   have h := congrArg (aeval B) hq
   rw [map_mul,show aeval B (den p r) = 0 from ann, zero_mul] at h
@@ -70,7 +70,16 @@ private theorem test {r p : ℕ} (hr : 2 ≤ r) (prime : Nat.Prime p) (a b c j :
   have trU := trace_ones (n := n) (ZMod p)
   simp only [Matrix.trace_add,Matrix.trace_one,Matrix.trace_smul,Fintype.card_fin,
     jumps_trace prime,trB,smul_zero,zero_add,add_zero,tr2,trU,Matrix.trace_zero] at tr
-  exact residue (order ▸ tr)
+  exact residue tr
+
+private theorem test {r p : ℕ} (hr : 2 ≤ r) (prime : Nat.Prime p) (a b c j : ℕ)
+    (terms : List (ℕ × ℕ)) (divides : den p r ∣ lhs p r a b c j terms)
+    (residue : let n : ℕ := (r+1)*(r^2+r+1)
+      a • (n : ZMod p) + c • ((n*(r+1) : ℕ) : ZMod p) + j • ((n+2) • (n : ZMod p)) ≠ 0) :
+    DegreeDiameter.UpperBound (r+1) 3 ((r+1)*(r^2+r+1)-1) := by
+  apply upper_of_no_regular hr
+  intro n _ G _ order reg diam
+  exact trace_test prime a b c j terms divides G reg (equations G (ZMod p) order reg diam) (order ▸ residue)
 
 /-- Dense coefficient lists, in ascending degree, keep the four polynomial
 quotients small. Equality of polynomials is checked by normalization. -/
@@ -78,19 +87,21 @@ private noncomputable def dense (p : ℕ) : List ℕ → (ZMod p)[X]
   | [] => 0
   | c::tail => (c : (ZMod p)[X]) + X * dense p tail
 
+private lemma certificate_6 : den 5 5 ∣ lhs 5 5 4 2 0 3 [(3,1),(1,2),(1,4)] := by
+  refine ⟨dense 5 [1,0,4,4,2,2,3,0,2,3,3,2,4,1],?_⟩
+  have : CharP (ZMod 5)[X] 5 := inferInstance
+  simp only [lhs,den,jumps,walkPoly,dense,nsmul_eq_mul]
+  norm_num1
+  ring_nf
+  reduce_mod_char!
+  ring_nf
+  reduce_mod_char!
+
 private lemma small_6 : DegreeDiameter.UpperBound 6 3 185 := by
-  apply test (r := 5) (p := 5) (by decide) (by decide) 4 2 0 3 [(3,1),(1,2),(1,4)]
-  · refine ⟨dense 5 [1,0,4,4,2,2,3,0,2,3,3,2,4,1],?_⟩
-    have : CharP (ZMod 5)[X] 5 := inferInstance
-    simp only [lhs,den,jumps,walkPoly,dense,nsmul_eq_mul]
-    norm_num1
-    ring_nf
-    reduce_mod_char!
-    ring_nf
-    reduce_mod_char!
-  · dsimp only
-    simp only [nsmul_eq_mul]
-    decide
+  apply test (r := 5) (p := 5) (by decide) (by decide) 4 2 0 3 _ certificate_6
+  dsimp only
+  simp only [nsmul_eq_mul]
+  decide
 
 private lemma small_8 : DegreeDiameter.UpperBound 8 3 455 := by
   apply test (r := 7) (p := 5) (by decide) (by decide) 0 2 3 4 [(4,1),(1,4)]
