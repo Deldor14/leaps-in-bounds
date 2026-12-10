@@ -1,0 +1,202 @@
+module
+
+public import LeapsInBounds.Proofs.TernaryCoveringShellCG
+import Mathlib.Tactic
+
+/-! Local excess bounds for ternary coverings, following the counting method of
+G. J. M. van Wee (1991). On a multiply covered word we also count, with
+multiplicity, the neighbours closer to each covering centre. This suffices
+for several numerical lower bounds of W. Chen and I. S. Honkala (1990). -/
+namespace LeapsInBounds.Proofs.TernaryCoveringVanWee
+open Finset TernaryCoveringShellCG TernaryCoveringCode TernaryCoveringSphere
+private abbrev W := Word3
+private def hit {n : ℕ} (r : ℕ) (x c : W n) : ℤ := if hammingDist x c ≤ r then 1 else 0
+private def hits {n : ℕ} (C : Finset (W n)) (r : ℕ) (x : W n) := ∑ c ∈ C, hit r x c
+private def near {n : ℕ} (C : Finset (W n)) (s : ℕ) (x : W n) : ℤ :=
+  if ∃ c ∈ C, hammingDist x c ≤ s then 1 else 0
+private def sh {n : ℕ} (f : W n → ℤ) (x : W n) := ∑ y ∈ sphere3 x 1, f y
+/-- Number of neighbours lying in a radius-r ball at centre distance d. -/
+@[expose] public def cap (n d r : ℕ) : ℕ := ∑ j ∈ range (r+1), shellInterVol3 n d 1 j
+
+private theorem hit_pos {n r} (x c : W n) : 0 ≤ hit r x c := by unfold hit; split <;> decide
+private theorem hit_le {n r} {C : Finset (W n)} (x : W n) {c : W n} (hc : c ∈ C) :
+    hit r x c ≤ hits C r x := single_le_sum (f:=hit r x) (fun i _ => hit_pos x i) hc
+private theorem hits_mono {n r s} (C : Finset (W n)) (x : W n) (h : r ≤ s) :
+    hits C r x ≤ hits C s x := by
+  apply sum_le_sum; intro c _; unfold hit; split_ifs <;> omega
+private theorem hits_cover {n r} {C : Finset (W n)} (h : IsCovering r C) (x : W n) :
+    1 ≤ hits C r x := by
+  obtain ⟨c,hc,hd⟩ := h x
+  simpa [hit,hd] using hit_le (r:=r) x hc
+
+private theorem mass {n r} (C : Finset (W n)) :
+    ∑ x, hits C r x = (C.card : ℤ)*volume n r := by
+  unfold hits
+  rw [sum_comm]
+  have h (c : W n) : ∑ x, hit r x c = (volume n r : ℤ) := by
+    have H := card_ball c r
+    rw [ball,card_filter] at H
+    unfold hit
+    exact_mod_cast H
+  simp [h]
+
+private theorem sh_add {n} (f g : W n → ℤ) (x : W n) :
+    sh (fun y => f y + g y) x = sh f x + sh g x := sum_add_distrib
+private theorem deg {n} (x : W n) : sh (fun _ => 1) x = 2*(n:ℤ) := by
+  simp [sh,card_sphere3,sphereVol3,mul_comm]
+private theorem symm_sum {n} (f g : W n → ℤ) :
+    ∑ x, f x * sh g x = ∑ x, g x * sh f x := by
+  simp only [sh,sphere3,sum_filter,mul_sum]
+  rw [sum_comm]
+  refine sum_congr rfl fun x _ => sum_congr rfl fun y _ => ?_
+  rw [hammingDist_comm x y]
+  split <;> simp_all [mul_comm]
+private theorem sh_mono {n} {f g : W n → ℤ} (h : ∀ y, f y ≤ g y) (x : W n) :
+    sh f x ≤ sh g x := sum_le_sum fun y _ => h y
+
+private theorem cap_eq {n} (r : ℕ) (x c : W n) :
+    sh (fun y => hit r y c) x = (cap n (hammingDist x c) r : ℤ) := by
+  have splitHit (y : W n) : hit r y c = ∑ i ∈ range (r+1),
+      (if hammingDist y c = i then (1:ℤ) else 0) := by
+    simp [hit]
+  unfold sh cap
+  simp_rw [splitHit]
+  rw [sum_comm, Nat.cast_sum]
+  refine sum_congr rfl fun j _ => ?_
+  have h := card_sphere3_inter x c 1 j
+  have hh : sphere3 x 1 ∩ sphere3 c j = (sphere3 x 1).filter (fun y => hammingDist y c = j) := by
+    ext y; simp [mem_sphere3]
+  rw [hh,card_filter] at h
+  exact_mod_cast h
+private theorem cap_sum {n} (C : Finset (W n)) (r : ℕ) (x : W n) :
+    sh (hits C r) x = ∑ c ∈ C, (cap n (hammingDist x c) r : ℤ) := by
+  unfold sh hits
+  rw [sum_comm]
+  exact sum_congr rfl fun c _ => cap_eq r x c
+
+/-- The arithmetic needed from the intersection table. The last condition is
+the residue obstruction for a deepest word covered exactly once. -/
+private structure Rows (n r e : ℕ) : Prop where
+  inward : ∀ i : Fin (n+1), i.val ≤ r → r ≤ cap n i.val (r-1)
+  outward : ∀ i : Fin (n+1), r ≤ i.val → cap n i.val r =
+    (if i.val = r then 2*r else 0) + (if i.val = r+1 then r+1 else 0)
+  gap : ∀ k : ℤ, 0 ≤ 2*(r:ℤ)+((r:ℤ)+1)*k-2*n →
+    (e:ℤ) ≤ 2*r+((r:ℤ)+1)*k-2*n
+
+private theorem near_le_hits {n r} (C : Finset (W n)) (x : W n) :
+    near C r x ≤ hits C r x := by
+  unfold near; split
+  · next h => obtain ⟨c,hc,hd⟩ := h; simpa [hit,hd] using hit_le (r:=r) x hc
+  · exact sum_nonneg fun c _ => hit_pos x c
+
+private theorem local_excess {n r e : ℕ} (hr : 0 < r) (he : e ≤ r) (rows : Rows n r e)
+    (C : Finset (W n)) (cover : IsCovering r C) (x : W n) :
+    let t := near C (r-1)
+    let δ := fun y => hits C r y - 1
+    (e:ℤ)*(1-t x) ≤ (1-t x)*sh δ x + (sh t x-r)*δ x := by
+  let t := near C (r-1)
+  let δ := fun y => hits C r y - 1
+  change (e:ℤ)*(1-t x) ≤ (1-t x)*sh δ x + (sh t x-r)*δ x
+  have pos (y) : 0 ≤ δ y := by dsimp [δ]; have := hits_cover cover y; omega
+  have ineq (c : W n) (hd : hammingDist x c ≤ r) : (r:ℤ) ≤ sh (fun y => hit (r-1) y c) x := by
+    have dn : hammingDist x c ≤ n := by simpa using hammingDist_le_card_fintype (x:=x) (y:=c)
+    rw [cap_eq]; exact_mod_cast rows.inward ⟨_,Nat.lt_succ_of_le dn⟩ hd
+  have inner (y) : hits C (r-1) y ≤ δ y + t y := by
+    dsimp [δ,t,near]; split
+    · have h := hits_mono C y (show r-1 ≤ r by omega); omega
+    · next no =>
+        have z : hits C (r-1) y = 0 := by
+          apply sum_eq_zero; intro c hc; exact ite_eq_right (fun hd => no ⟨c,hc,hd⟩)
+        rw [z]; have := hits_cover cover y; omega
+  have ge (y : W n) : (r:ℤ) ≤ sh t y := by
+    obtain ⟨c,hc,hd⟩ := cover y
+    have dn : hammingDist y c ≤ n := by simpa using hammingDist_le_card_fintype (x:=y) (y:=c)
+    have h : (r:ℤ) ≤ sh (fun z => hit (r-1) z c) y := by
+      rw [cap_eq]; exact_mod_cast rows.inward ⟨_,Nat.lt_succ_of_le dn⟩ hd
+    refine h.trans (sh_mono (fun z => ?_) y)
+    dsimp [t,near,hit]; split_ifs <;> first | omega | grind
+  by_cases ne : ∃ c ∈ C, hammingDist x c ≤ r-1
+  · have ht : t x = 1 := ite_eq_left ne
+    rw [ht]; have := mul_nonneg (sub_nonneg.mpr (ge x)) (pos x); linarith
+  have ht : t x = 0 := ite_eq_right ne
+  rw [ht]; simp only [sub_zero,mul_one,one_mul]
+  by_cases z : δ x = 0
+  · rw [z,mul_zero,add_zero]
+    let k : ℤ := ∑ c ∈ C, if hammingDist x c = r+1 then (1:ℤ) else 0
+    have eq : sh (hits C r) x = 2*(r:ℤ)*hits C r x+((r:ℤ)+1)*k := by
+      rw [cap_sum]; unfold hits k; rw [mul_sum,mul_sum,← sum_add_distrib]
+      refine sum_congr rfl fun c hc => ?_
+      have dn : hammingDist x c ≤ n := by simpa using hammingDist_le_card_fintype (x:=x) (y:=c)
+      have hd : r ≤ hammingDist x c := by have H : ¬ hammingDist x c ≤ r-1 := fun h => ne ⟨c,hc,h⟩; omega
+      rw [rows.outward ⟨hammingDist x c,Nat.lt_succ_of_le dn⟩ hd]; unfold hit
+      push_cast; split_ifs <;> simp_all; omega
+    have diff : sh δ x = sh (hits C r) x - 2*n := by
+      change ∑ y ∈ sphere3 x 1, (hits C r y - 1) = _
+      rw [sum_sub_distrib]; change sh (hits C r) x - sh (fun _ => 1) x = _; rw [deg]
+    have one : hits C r x = 1 := sub_eq_zero.mp z
+    rw [eq,one,mul_one] at diff
+    have nonneg : 0 ≤ sh δ x := sum_nonneg fun y _ => pos y
+    rw [diff] at nonneg ⊢
+    exact rows.gap k nonneg
+  have inward : (r:ℤ)*hits C r x ≤ sh (hits C (r-1)) x := by
+    rw [cap_sum]; unfold hits; rw [mul_sum]
+    refine sum_le_sum fun c hc => ?_
+    by_cases h : hammingDist x c ≤ r
+    · simp only [hit,ite_eq_left h,mul_one]; simpa only [cap_eq] using ineq c h
+    · simp [hit,h]
+  have upper := sh_mono inner x
+  rw [sh_add] at upper
+  have h := inward.trans upper
+  have hδ : 1 ≤ δ x := by have := pos x; omega
+  have hprod := mul_nonneg (show 0 ≤ sh t x by exact (Int.natCast_nonneg r).trans (ge x)) (sub_nonneg.mpr hδ)
+  have he' : (e:ℤ) ≤ r := by exact_mod_cast he
+  dsimp [δ] at hδ ⊢ hprod
+  nlinarith
+
+/-- The charge from the deepest words is at most `(2n-r)` times the
+total covering excess. Neighbour symmetry cancels the near-word charges. -/
+private theorem total_excess {n r e : ℕ} (hr : 0 < r) (he : e ≤ r) (rows : Rows n r e)
+    (C : Finset (W n)) (cover : IsCovering r C) :
+    (e:ℤ)*((3:ℤ)^n-C.card*volume n (r-1)) ≤
+      (2*(n:ℤ)-r)*(C.card*volume n r-(3:ℤ)^n) := by
+  let t := near C (r-1)
+  let δ := fun y => hits C r y - 1
+  have P := sum_le_sum (s:=univ) (fun x _ => local_excess hr he rows C cover x)
+  change ∑ x, (e:ℤ)*(1-t x) ≤ ∑ x, ((1-t x)*sh δ x + (sh t x-r)*δ x) at P
+  have st : ∑ x, t x ≤ C.card*(volume n (r-1):ℤ) := by
+    rw [← mass]; exact sum_le_sum fun x _ => near_le_hits C x
+  have size : (∑ _ : W n, (1:ℤ)) = 3^n := by simp
+  have sd : ∑ x, δ x = C.card*(volume n r:ℤ)-3^n := by
+    dsimp only [δ]; rw [sum_sub_distrib,mass,size]
+  have rev := symm_sum (fun x => 1-t x) δ
+  have comp (x : W n) : sh (fun y => 1-t y) x = 2*(n:ℤ)-sh t x := by
+    unfold sh; rw [sum_sub_distrib]; change sh (fun _ => 1) x - sh t x = 2*(n:ℤ)-sh t x; rw [deg]
+  simp_rw [comp] at rev
+  rw [← mul_sum,sum_sub_distrib,size,sum_add_distrib,rev,← sum_add_distrib] at P
+  have H (x : W n) : δ x*(2*n-sh t x)+(sh t x-r)*δ x = (2*(n:ℤ)-r)*δ x := by ring
+  simp_rw [H] at P
+  rw [← mul_sum,sd] at P
+  exact (mul_le_mul_of_nonneg_left (sub_le_sub_left st _) (by positivity)).trans P
+
+/-- A numerical test of the inward and boundary intersection numbers suffices
+for an integer lower bound on every code covering with radius at most r. -/
+public theorem lower_of_excess {n r e m : ℕ} (hr : 0 < r) (he : e ≤ r)
+    (hin : ∀ i : Fin (n+1), i.val ≤ r → r ≤ cap n i.val (r-1))
+    (hout : ∀ i : Fin (n+1), r ≤ i.val → cap n i.val r =
+      (if i.val = r then 2*r else 0) + (if i.val = r+1 then r+1 else 0))
+    (gap : ∀ k : ℤ, 0 ≤ 2*(r:ℤ)+((r:ℤ)+1)*k-2*n →
+      (e:ℤ) ≤ 2*r+((r:ℤ)+1)*k-2*n)
+    (rounding : ∀ M : ℤ, 0 ≤ M → (e:ℤ)*(3^n-M*volume n (r-1)) ≤
+      (2*(n:ℤ)-r)*(M*volume n r-3^n) → (m:ℤ) ≤ M) :
+    LowerBound n r m := by
+  intro C hc
+  exact_mod_cast rounding C.card (by positivity) (total_excess hr he ⟨hin,hout,gap⟩ C hc)
+
+/-- The lower bound of 5062 of Chen and Honkala for radius two. -/
+public theorem lower_13_2 : LowerBound 13 2 5062 := by
+  apply lower_of_excess (e:=2) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+  · omega
+  · have h : volume 13 (2-1) = 27 ∧ volume 13 2 = 339 := by decide
+    rw [h.1,h.2]; norm_num; omega
+
+end LeapsInBounds.Proofs.TernaryCoveringVanWee
