@@ -117,4 +117,12 @@ public theorem ring_upper {m : ℕ} (hm : 4 ≤ m) :
     (sub_nonpos.mpr ht1)
   nlinarith only [lower, product, congrArg (t * ·) scale₁]
 
+/-- A rounded outer radius preserves the regular-ring covering. -/
+public theorem ring_upper_of_le {m : ℕ} (hm : 4 ≤ m) {b : ℝ}
+    (hb : 1 / (1 + 2 * cos (2 * (π / m))) ≤ b) : UpperBound (m + 1) b := by
+  obtain ⟨c, hc⟩ := ring_upper hm
+  refine ⟨c, fun p hp => ?_⟩
+  obtain ⟨i, hi⟩ := Set.mem_iUnion.mp (hc hp)
+  exact Set.mem_iUnion.mpr ⟨i, Metric.mem_closedBall.mpr ((Metric.mem_closedBall.mp hi).trans hb)⟩
+
 end LeapsInBounds.Proofs.DiskCoveringRing

@@ -46,11 +46,7 @@ private theorem radius_le : 1 / (1 + 2*cos (2*(π/7))) ≤ (111260467:ℝ)/25000
 
 /-- Outward rational bound for the regular seven-site ring and central disk. -/
 public theorem upper : RadicalUpperBound 8 [(111260467,1)] 250000000 := by
-  obtain ⟨c, hc⟩ := ring_upper (m := 7) (by decide)
-  refine ⟨c, fun p hp => ?_⟩
-  obtain ⟨i, hi⟩ := Set.mem_iUnion.mp (hc hp)
-  apply Set.mem_iUnion.mpr
-  refine ⟨i, Metric.mem_closedBall.mpr ((Metric.mem_closedBall.mp hi).trans ?_)⟩
+  apply ring_upper_of_le (m := 7) (by decide)
   simpa [radical] using radius_le
 
 end LeapsInBounds.Proofs.DiskCoveringEight
