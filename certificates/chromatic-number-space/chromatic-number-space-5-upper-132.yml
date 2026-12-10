@@ -1,0 +1,17 @@
+constant: chromatic-number-space-5
+bound: upper
+value: 132
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.ChromaticNumberFive132
+  theorem: LeapsInBounds.Proofs.ChromaticNumberFive132.upper
+submitted_by: Deldor14
+date: 2026-12-10
+source: ivanov-glushkova-2026
+notes: >-
+  Formalizes a 132-color construction after Ivanov and Glushkova,
+  Theorem 3.2. An integral approximation to the lattice uses the
+  published index-132 color congruence. A partition into 120 simplices
+  certifies a covering radius of 8800. Separating normals exclude all
+  38 short nonzero same-color translations at the chosen distance
+  of 17655 before scaling. Formalized with OpenAI Codex.
