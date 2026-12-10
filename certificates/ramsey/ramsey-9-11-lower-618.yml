@@ -1,0 +1,32 @@
+constant: ramsey-9-11
+bound: lower
+value: 618
+kind: witness
+witness:
+  format: graph6
+  file: ramsey-9-11-lower-618.g6
+submitted_by:
+  github: l4rp7
+  name: Shlok Bendkule
+date: 2026-12-09
+notes: >-
+  A graph on 617 vertices (85,656 edges; degrees 38 to 323) with no 9-clique and no independent set of size 11,
+  improving the literature lower bound of 617 by +1 and the certified lower bound of 593 by +25. Built via
+  Xu-Xie-Radziszowski Construction 1 (k = 9, p = 3, q = 9, m = 18; 564 + 18 + 35 = 617) gluing the 564-vertex
+  (9,9)-graph H from ramsey-9-9-lower-565.g6 and the 35-vertex (9,3)-graph G = complement(ramsey-3-9-lower-36)
+  along an isomorphic 18-vertex K_8-free common induced subgraph M (vertices [69, 346, 13, 18, 230, 29, 437,
+  422, 194, 519, 185, 34, 36, 98, 154, 315, 201, 199] in H matched to [6, 23, 14, 32, 15, 28, 2, 1, 26, 4, 27,
+  18, 8, 33, 11, 16, 7, 10] in G). Found via AI-assisted computational search (Gemini) and dual-verified with
+  both an independent C++17 exact Tomita/BBMC verifier and a Python verifier importing scripts/certificates/graphs.py
+  (SHA-256 ee5b027ab795073f62511d50fd2965af3e132cd92d803da44706e684c93d4a00).
+attestation:
+  by: l4rp7
+  checker: https://github.com/l4rp7/formal-conjectures-proofs/blob/471f3942f628423ba0b57d353ef1532e23f16421/ramsey_dec2026_batch2/verify_ramsey_batch2.cpp
+  evidence: https://github.com/l4rp7/formal-conjectures-proofs/blob/471f3942f628423ba0b57d353ef1532e23f16421/ramsey_dec2026_batch2/verification_log.txt
+  command: g++ -O3 -std=c++17 -march=native -o verify_ramsey_batch2 verify_ramsey_batch2.cpp && ./verify_ramsey_batch2 .
+  notes: >-
+    The evidence graph ramsey-9-11-lower-618.g6 (SHA-256 ee5b027ab795073f62511d50fd2965af3e132cd92d803da44706e684c93d4a00)
+    is byte-for-byte identical to the certificate here. verify_ramsey_batch2.cpp verifies all Xu-Xie-Radziszowski
+    Construction 1 edge invariants (564 + 18 + 35 = 617) plus exact C++17 Tomita/BBMC checks confirming M (18v) is K_8-free
+    (10 nodes), G (35v) is K_9-free (1,042 nodes) and I_3-free (20 nodes), and concrete K_8 and I_10 tightness witnesses,
+    printing OVERALL STATUS (R(9,11) >= 618): VERIFIED_PASS.
