@@ -55,6 +55,27 @@ theorem turn_swap (a b p : Point) : turn b a p = -turn a b p := by
 def Cell {n : ℕ} (site : Fin n → Point) (r : ℝ) (i : Fin n) (p : Point) : Prop :=
   (∀ j,score (site j) p ≤ 1-r^2) ∧ ∀ j,score (site j) p ≤ score (site i) p
 
+def mirror (p : Point) : Point := (p.1,-p.2)
+
+/-- In a reflection-symmetric configuration, reflection preserves the clipped cells. -/
+theorem reflect_cell {n : ℕ} {site : Fin n → Point} {flip : Fin n → Fin n} {r : ℝ}
+    (invol : ∀ i,flip (flip i)=i) (sites : ∀ i,site (flip i)=mirror (site i))
+    {i p} (h : Cell site r i p) : Cell site r (flip i) (mirror p) := by
+  have eq (j) : score (site j) (mirror p) = score (site (flip j)) p := by
+    rw [sites]
+    simp only [mirror,score]
+    ring
+  exact ⟨fun j => (eq j) ▸ h.1 (flip j),fun j => by
+    rw [eq,eq,invol]
+    exact h.2 (flip j)⟩
+
+theorem reflect_sqDist {n : ℕ} {site : Fin n → Point} {flip : Fin n → Fin n}
+    (sites : ∀ i,site (flip i)=mirror (site i)) (i : Fin n) (p : Point) :
+    sqDist (mirror p) (site (flip i)) = sqDist p (site i) := by
+  rw [sites]
+  simp only [sqDist,mirror]
+  ring
+
 def asPlane (q : Point) : DiskCovering.Plane := !₂[q.1,q.2]
 
 private theorem dist_sq (p : DiskCovering.Plane) (q : Point) :

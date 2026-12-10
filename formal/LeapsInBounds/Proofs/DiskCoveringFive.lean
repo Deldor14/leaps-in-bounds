@@ -25,30 +25,10 @@ private noncomputable def site : Fin 5 → Point :=
     (-514273286207/1000000000000, -183995267971/500000000000),
     (254422127001/1000000000000, -187736834801/250000000000)]
 
-private def mirror (p : Point) : Point := (p.1,-p.2)
 private def flip : Fin 5 → Fin 5 := ![0,4,3,2,1]
 
 private theorem flip_site (i : Fin 5) : site (flip i) = mirror (site i) := by
   fin_cases i <;> norm_num [site,flip,mirror]
-
-private theorem score_flip (i : Fin 5) (p : Point) :
-    score (site i) (mirror p) = score (site (flip i)) p := by
-  rw [flip_site]
-  simp only [mirror,score]
-  ring
-
-private theorem cell_flip {i : Fin 5} {p : Point} (h : Cell site radius i p) :
-    Cell site radius (flip i) (mirror p) := by
-  have inv : ∀ i,flip (flip i)=i := by decide
-  exact ⟨fun j => (score_flip j p) ▸ h.1 (flip j),fun j => by
-    rw [score_flip,score_flip,inv]
-    exact h.2 (flip j)⟩
-
-private theorem dist_flip (i : Fin 5) (p : Point) :
-    sqDist (mirror p) (site (flip i)) = sqDist p (site i) := by
-  rw [flip_site]
-  simp only [sqDist,mirror]
-  ring
 
 private theorem cell0 (p : Point) (h : Cell site radius 0 p) :
     sqDist p (site 0) ≤ radius^2 := by
@@ -156,11 +136,11 @@ private theorem cells (i : Fin 5) (p : Point) (h : Cell site radius i p) :
   · exact cell1 p h
   · exact cell2 p h
   · change sqDist p (site 3) ≤ radius^2
-    rw [← dist_flip 3 p]
-    exact cell2 (mirror p) (cell_flip (i := 3) h)
+    rw [← reflect_sqDist flip_site 3 p]
+    exact cell2 (mirror p) (reflect_cell (flip := flip) (by decide) flip_site (i := 3) h)
   · change sqDist p (site 4) ≤ radius^2
-    rw [← dist_flip 4 p]
-    exact cell1 (mirror p) (cell_flip (i := 4) h)
+    rw [← reflect_sqDist flip_site 4 p]
+    exact cell1 (mirror p) (reflect_cell (flip := flip) (by decide) flip_site (i := 4) h)
 
 public theorem upper : DiskCovering.RadicalUpperBound 5 [(60938287,1)] 100000000 := by
   simpa [DiskCovering.RadicalUpperBound,radical,radius] using

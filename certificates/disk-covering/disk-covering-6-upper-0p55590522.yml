@@ -1,0 +1,15 @@
+constant: disk-covering-6
+bound: upper
+value: '0.55590522'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.DiskCoveringSix
+  theorem: LeapsInBounds.Proofs.DiskCoveringSix.upper
+submitted_by: Deldor14
+date: 2026-12-10
+source: bezdek-1979
+notes: >-
+  Outward rational approximation to K. Bezdek's six-disk covering.
+  Six independently reconstructed rational centers cover the closed unit
+  disk. The proof checks four clipped nearest-site polygons and uses
+  reflection for the other two. Formalized with OpenAI Codex.
