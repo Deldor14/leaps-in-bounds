@@ -1,0 +1,14 @@
+constant: cage-12-5
+bound: lower
+value: 147
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CageSmallExcessTrace
+  theorem: LeapsInBounds.Proofs.CageSmallExcessTrace.lower_12_5
+submitted_by: Deldor14
+date: 2026-12-10
+source: brown-1967
+notes: >-
+  The diameter bound excludes order 145. At order 146 the seventh
+  adjacency trace has residue three modulo seven, contradicting the
+  prime trace identity. Formalized with OpenAI Codex.

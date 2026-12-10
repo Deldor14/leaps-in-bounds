@@ -1,0 +1,108 @@
+module
+
+public import LeapsInBounds.Proofs.AffineSimple.Triples
+public import Mathlib.Data.Fin.VecNotation
+import Mathlib.Tactic
+
+/-! # The rank-three signotope condition on four ordered directions
+
+The second divided differences of four points, taken three at a time
+in lexicographic order, form a monotone sequence in one direction or
+the other. This forces at most one change of sign.
+-/
+
+@[expose] public noncomputable section
+
+namespace LeapsInBounds.Proofs.AffineSimple
+
+variable {n m : ℕ}
+abbrev Triple (n : ℕ) := Fin n × Fin n × Fin n
+
+def steps (a b c d : Bool) : Prop := (a≤b ∧ b≤c ∧ c≤d) ∨ (d≤c ∧ c≤b ∧ b≤a)
+
+def accepts (triples : Fin m → Triple n) (w : Fin m → Bool) (s : Signs n) : Prop :=
+  ∀ r, clause (w r) (s (triples r).1) (s (triples r).2.1) (s (triples r).2.2)
+
+def word (triples : Fin m → Triple n) (g : AffineLineSweep.Graphs n) : Fin m → Bool :=
+  fun r => decide (0<offset g (triples r).1 (triples r).2.1 (triples r).2.2)
+
+theorem word_patterns (triples : Fin m → Triple n) (hn : 3 ≤ n)
+    (order : ∀ r, (triples r).1 < (triples r).2.1 ∧ (triples r).2.1 < (triples r).2.2)
+    (all : ∀ i j k : Fin n,i<j → j<k → ∃ r,triples r=(i,j,k))
+    (g : AffineLineSweep.Graphs n) (mono : StrictMono (X g))
+    (nz : ∀ i j k,i<j → j<k → offset g i j k≠0) :
+    g.patterns = {s | accepts triples (word triples g) s} := by
+  ext s
+  rw [clauses_iff hn g mono nz]
+  constructor
+  · intro H r
+    exact H _ _ _ (order r).1 (order r).2
+  · intro H i j k ij jk
+    obtain ⟨r,hr⟩ := all i j k ij jk
+    have h := H r
+    simpa [word,hr] using h
+
+def curvature (a b c u v w : ℝ) : ℝ := ((w-v)/(c-b)-(v-u)/(b-a))/(c-a)
+
+private theorem sign_curve (g : AffineLineSweep.Graphs n) (i j k : Fin n) (hi : X g i<X g j) (hj : X g j<X g k) :
+    (0<offset g i j k) ↔ 0<curvature (X g i) (X g j) (X g k) (g.b i) (g.b j) (g.b k) := by
+  have prod : offset g i j k = (X g j-X g i)*(X g k-X g j)*
+      curvature (X g i) (X g j) (X g k) (g.b i) (g.b j) (g.b k) := by
+    unfold offset curvature
+    field_simp [sub_ne_zero.mpr hi.ne',sub_ne_zero.mpr hj.ne',sub_ne_zero.mpr (hi.trans hj).ne']
+    ring
+  rw [prod,mul_pos_iff_of_pos_left (mul_pos (sub_pos.mpr hi) (sub_pos.mpr hj))]
+
+theorem packet_identity (a b c d u v w z : ℝ) (ab : a<b) (bc : b<c) (cd : c<d) :
+    let A := curvature a b c u v w
+    let B := curvature a b d u v z
+    let C := curvature a c d u w z
+    let D := curvature b c d v w z
+    (B-A)*(d-a)=(D-A)*(d-c) ∧ (C-B)*(d-a)=(D-A)*(c-b) ∧ (D-C)*(d-a)=(D-A)*(b-a) := by
+  dsimp only [curvature]
+  have ac := ab.trans bc
+  have bd := bc.trans cd
+  have ad := ac.trans cd
+  constructor
+  · field_simp [sub_ne_zero.mpr ab.ne',sub_ne_zero.mpr bc.ne',sub_ne_zero.mpr cd.ne',
+      sub_ne_zero.mpr ac.ne',sub_ne_zero.mpr bd.ne',sub_ne_zero.mpr ad.ne']
+    ring
+  · constructor <;> field_simp [sub_ne_zero.mpr ab.ne',sub_ne_zero.mpr bc.ne',sub_ne_zero.mpr cd.ne',
+      sub_ne_zero.mpr ac.ne',sub_ne_zero.mpr bd.ne',sub_ne_zero.mpr ad.ne'] <;> ring
+
+private theorem bit_mono {a b : ℝ} (h : a≤b) : decide (0<a) ≤ decide (0<b) := by
+  by_cases ha : 0<a
+  · simp [ha,ha.trans_le h]
+  · simp [ha]
+
+theorem packet (g : AffineLineSweep.Graphs n) (mono : StrictMono (X g)) (i j k l : Fin n)
+    (ij : i<j) (jk : j<k) (kl : k<l) :
+    steps (decide (0<offset g i j k)) (decide (0<offset g i j l))
+      (decide (0<offset g i k l)) (decide (0<offset g j k l)) := by
+  have ab := mono ij
+  have bc := mono jk
+  have cd := mono kl
+  rw [decide_eq_decide.mpr (sign_curve g _ _ _ ab bc),decide_eq_decide.mpr (sign_curve g _ _ _ ab (bc.trans cd)),
+    decide_eq_decide.mpr (sign_curve g _ _ _ (ab.trans bc) cd),decide_eq_decide.mpr (sign_curve g _ _ _ bc cd)]
+  let A := curvature (X g i) (X g j) (X g k) (g.b i) (g.b j) (g.b k)
+  let D := curvature (X g j) (X g k) (X g l) (g.b j) (g.b k) (g.b l)
+  obtain ⟨h₁,h₂,h₃⟩ := packet_identity _ _ _ _ (g.b i) (g.b j) (g.b k) (g.b l) ab bc cd
+  have pos := sub_pos.mpr ((ab.trans bc).trans cd)
+  have f {u v t : ℝ} (h : (v-u)*(X g l-X g i)=(D-A)*t) (ht : 0≤t) (ad : A≤D) : u≤v := by
+    apply sub_nonneg.mp
+    apply (mul_nonneg_iff_of_pos_right pos).mp
+    rw [h]
+    exact mul_nonneg (sub_nonneg.mpr ad) ht
+  have f' {u v t : ℝ} (h : (v-u)*(X g l-X g i)=(D-A)*t) (ht : 0≤t) (ad : D≤A) : v≤u := by
+    apply sub_nonpos.mp
+    by_contra ht'
+    have hp := mul_pos (lt_of_not_ge ht') pos
+    rw [h] at hp
+    exact (not_lt_of_ge (mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr ad) ht)) hp
+  rcases le_total A D with h|h
+  · exact Or.inl ⟨bit_mono (f h₁ (sub_nonneg.mpr cd.le) h),bit_mono (f h₂ (sub_nonneg.mpr bc.le) h),
+      bit_mono (f h₃ (sub_nonneg.mpr ab.le) h)⟩
+  · exact Or.inr ⟨bit_mono (f' h₃ (sub_nonneg.mpr ab.le) h),bit_mono (f' h₂ (sub_nonneg.mpr bc.le) h),
+      bit_mono (f' h₁ (sub_nonneg.mpr cd.le) h)⟩
+
+end LeapsInBounds.Proofs.AffineSimple

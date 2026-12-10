@@ -1,0 +1,16 @@
+constant: affine-line-arrangements-5
+bound: upper
+value: 47
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.AffineLineFiveAll
+  theorem: LeapsInBounds.Proofs.AffineLineFiveAll.upper
+submitted_by: Deldor14
+date: 2026-12-10
+source: finschi-2001
+notes: >-
+  Formalizes the upper bound including parallel lines and concurrent
+  triples. The signs on three lines determine all covectors by Helly's
+  theorem. A shear of the dual points imposes five four-point conditions.
+  The Lean kernel checks 488 admissible words and their signed relabelings
+  to 47 representatives. Formalized with OpenAI Codex.

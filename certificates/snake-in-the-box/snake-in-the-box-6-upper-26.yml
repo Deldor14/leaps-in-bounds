@@ -1,0 +1,14 @@
+constant: snake-in-the-box-6
+bound: upper
+value: 26
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.SnakeSixUpper
+  theorem: LeapsInBounds.Proofs.SnakeSixUpper.snake_six_upper
+submitted_by: pinetail-a
+date: 2026-12-10
+source: davies-1965
+notes: >-
+  Formalized with Google Gemini. Exhaustive symmetry-reduced DFS with first-
+  appearance coordinate canonicalization in Q_6, verified purely in the Lean
+  kernel (decide +kernel), closing s(6) = 26.
