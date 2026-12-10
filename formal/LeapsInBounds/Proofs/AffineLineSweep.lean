@@ -20,12 +20,12 @@ open LineArrangement Finset
 
 private abbrev Pair (n : ℕ) := {ij : Fin n × Fin n // ij.1 < ij.2}
 
-private structure Graphs (n : ℕ) where
+public structure Graphs (n : ℕ) where
   m : Fin n → ℝ
   b : Fin n → ℝ
   sorted : ∀ i j, i < j → m j < m i ∨ (m i = m j ∧ b i < b j)
 
-private def Graphs.y {n} (g : Graphs n) (i : Fin n) (x : ℝ) := g.m i*x + g.b i
+@[expose] public def Graphs.y {n} (g : Graphs n) (i : Fin n) (x : ℝ) := g.m i*x + g.b i
 
 private noncomputable def Graphs.root {n} (g : Graphs n) (p : Pair n) : ℝ :=
   (g.b p.1.2 - g.b p.1.1) / (g.m p.1.1 - g.m p.1.2)
@@ -87,7 +87,7 @@ private theorem match_cut {I : Type*} [Fintype I] (f g : I → ℝ)
   exact ⟨y,fun i => ⟨below i,fun h => (hi i).resolve_right (fun k => (above i k).not_gt h)⟩,
     fun i => ⟨above i,fun h => (hi i).resolve_left (fun k => (below i k).not_gt h)⟩⟩
 
-private noncomputable def Graphs.patterns {n} (g : Graphs n) : Set (Fin n → SignType) :=
+@[expose] public noncomputable def Graphs.patterns {n} (g : Graphs n) : Set (Fin n → SignType) :=
   Set.range fun p : ℝ × ℝ => fun i => SignType.sign (p.2 - g.y i p.1)
 
 private theorem eq_sign {a b : ℝ} (hl : a < 0 ↔ b < 0) (hr : 0 < a ↔ 0 < b) :
@@ -159,11 +159,11 @@ private theorem same_patterns {n} (g h : Graphs n) (hc : g.code = h.code) :
   · simpa only [sub_neg] using (hi i).symm
   · simpa only [sub_pos] using (lo i).symm
 
-private def HasModel {n} (A : Arrangement n) (g : Graphs n) : Prop :=
+@[expose] public def HasModel {n} (A : Arrangement n) (g : Graphs n) : Prop :=
   ∃ (σ : Equiv.Perm (Fin n)) (e : Fin n → SignType), (∀ i, e i ≠ 0) ∧
     A.covectors = (fun (v : Fin n → SignType) i => e i * v (σ i)) '' g.patterns
 
-private theorem model {n} (A : Arrangement n) : ∃ g, HasModel A g := by
+public theorem model {n} (A : Arrangement n) : ∃ g, HasModel A g := by
   classical
   obtain ⟨k,hk⟩ := Infinite.exists_notMem_finset
     (univ.image (fun i => -(A.line i).b/(A.line i).a))
