@@ -1,0 +1,13 @@
+constant: binary-nonoverlapping-code-11
+bound: upper
+value: 44
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.NonOverlappingEleven
+  theorem: LeapsInBounds.Proofs.NonOverlappingEleven.upper
+submitted_by: matchakeki
+date: 2026-12-10
+source: chee-kiah-purkayastha-wang-2012
+notes: >-
+  Formal evidence for the published upper bound, not a new bound.
+  OpenAI agents generated a coloring certificate and checked it with Lean.
