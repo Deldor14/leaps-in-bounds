@@ -372,4 +372,226 @@ public theorem lift_pair {n R m : ℕ} (hm : m ≤ 9) (lower : LowerBound n R m)
 
 public theorem lower_9_4 : LowerBound 9 4 9 := lift_pair (by decide) lower_7_3
 
+private def sectionSize {I : Type*} [Fintype I] (v : I → Digit) (a : Digit) :=
+  (univ.filter fun i => v i = a).card
+
+private def intersectionSize {I : Type*} [Fintype I] (v w : I → Digit) (a b : Digit) :=
+  (univ.filter fun i => v i = a ∧ w i = b).card
+
+private theorem sum_sections {I : Type*} [Fintype I] (v : I → Digit) :
+    sectionSize v 0 + (sectionSize v 1 + sectionSize v 2) = Fintype.card I := by
+  classical
+  simpa [sectionSize,Fin.sum_univ_succ] using
+    (card_eq_sum_card_fiberwise (s := (univ : Finset I)) (t := (univ : Finset Digit))
+      (f := v) (fun _ _ => mem_univ _)).symm
+
+private theorem sum_intersections {I : Type*} [Fintype I] (v w : I → Digit) (a : Digit) :
+    intersectionSize v w a 0 + (intersectionSize v w a 1 + intersectionSize v w a 2) =
+      sectionSize v a := by
+  classical
+  simpa [intersectionSize,sectionSize,Fin.sum_univ_succ,filter_filter] using
+    (card_eq_sum_card_fiberwise (s := (univ : Finset I).filter fun i => v i = a)
+      (t := (univ : Finset Digit)) (f := w) (fun _ _ => mem_univ _)).symm
+
+private theorem short_shell (x : Word 4) :
+    (pool₄.filter (fun t => hammingDist (word t.val) x ≤ 0)).card ≤ 1 := by
+  have hh : ∀ a b c d : Digit, (pool₄.filter (fun t =>
+    hammingDist (word t.val) (![a,b,c,d]) ≤ 0)).card ≤ 1 := by decide +kernel
+  have he : ![x 0,x 1,x 2,x 3] = x := by funext i; fin_cases i <;> rfl
+  simpa only [he] using hh (x 0) (x 1) (x 2) (x 3)
+
+private theorem full_slice (x : Word 4) (r : Fin 2) :
+    ((univ : Finset (Fin 81)).filter (fun t => hammingDist (word t.val) x ≤ r.val)).card ≤
+       1+8*r.val := by
+  have hh : ∀ a b c d : Digit, ∀ k : Fin 2, ((univ : Finset (Fin 81)).filter (fun t =>
+    hammingDist (word t.val) (![a,b,c,d]) ≤ k.val)).card ≤ 1+8*k.val := by decide +kernel
+  have he : ![x 0,x 1,x 2,x 3] = x := by funext i; fin_cases i <;> rfl
+  simpa only [he] using hh (x 0) (x 1) (x 2) (x 3) r
+
+private theorem count_cover {I X : Type*} [Fintype I] [DecidableEq X]
+    (T : Finset X) (p : I → X → Prop) [∀ i, DecidablePred (p i)]
+    (h : ∀ x ∈ T, ∃ i, p i x) : T.card ≤ ∑ i, (T.filter (p i)).card := by
+  have sub : T ⊆ univ.biUnion (fun i => T.filter (p i)) := by
+    intro x hx
+    obtain ⟨i,hi⟩ := h x hx
+    exact mem_biUnion.mpr ⟨i,mem_univ _,mem_filter.mpr ⟨hx,hi⟩⟩
+  exact (card_le_card sub).trans card_biUnion_le
+
+-- A prefix whose marginal counts sum to at most eight must occur twice.
+-- With no such row, the full slice has insufficient covering volume. With
+-- exactly one such row, use the distance-three shell about its tail.
+private theorem front_pair {I : Type*} [Fintype I] (c : I → Word 6)
+    (cover : ∀ w, ∃ i, hammingDist w (c i) ≤ 2) (size : Fintype.card I ≤ 13)
+    (a b : Digit) (few : sectionSize (fun i => c i 0) a +
+      sectionSize (fun i => Fin.tail (c i) 0) b ≤ 8) :
+    2 ≤ intersectionSize (fun i => c i 0) (fun i => Fin.tail (c i) 0) a b := by
+  classical
+  let L (i : I) := c i 0 = a
+  let R (i : I) := Fin.tail (c i) 0 = b
+  let tail (i : I) := Fin.tail (Fin.tail (c i))
+  let rows := (univ : Finset I).filter (fun i => L i ∧ R i)
+  change 2 ≤ rows.card
+  change (univ.filter L).card + (univ.filter R).card ≤ 8 at few
+  by_contra! hsmall
+  have splitdist (i : I) (y : Word 4) :
+      hammingDist (Fin.cons a (Fin.cons b y)) (c i) =
+      (if L i then 0 else 1)+(if R i then 0 else 1)+hammingDist y (tail i) := by
+    rw [hammingDist_eq_tail,Fin.cons_zero,Fin.tail_cons,hammingDist_eq_tail,
+        Fin.cons_zero,Fin.tail_cons]
+    by_cases h : L i <;> by_cases k : R i <;> simp_all [L,R,tail,eq_comm]
+    all_goals omega
+  by_cases empty : rows = ∅
+  · let test (i : I) (t : Fin 81) := hammingDist (Fin.cons a (Fin.cons b (word t.val))) (c i) ≤ 2
+    have cap (i : I) : (univ.filter (test i)).card ≤
+        1 + (if L i then 8 else 0) + (if R i then 8 else 0) := by
+      have ne : ¬(L i ∧ R i) := fun h => by
+        have hi : i ∈ rows := mem_filter.mpr ⟨mem_univ _,h⟩
+        simp_all
+      have bound (k : Fin 2) (hk : ∀ t, test i t → hammingDist (word t.val) (tail i) ≤ k.val) :
+          (univ.filter (test i)).card ≤ 1+8*k.val :=
+        (card_le_card (monotone_filter_right _ (fun t _ => hk t))).trans (full_slice _ k)
+      by_cases hl : L i <;> by_cases hr : R i
+      · exact False.elim (ne ⟨hl,hr⟩)
+      · simp [hl,hr]; exact bound 1 (by intro t h; simp [test,splitdist,hl,hr] at h; change _ ≤ 1; omega)
+      · simp [hl,hr]; exact bound 1 (by intro t h; simp [test,splitdist,hl,hr] at h; change _ ≤ 1; omega)
+      · simp [hl,hr]; exact bound 0 (by intro t h; simpa [test,splitdist,hl,hr] using h)
+    have cov := count_cover univ test (fun t _ => cover _)
+    have weight := sum_le_sum (s := univ) (fun i _ => cap i)
+    simp [sum_add_distrib,Finset.sum_ite] at weight
+    simp at cov
+    dsimp [L,R] at few weight
+    omega
+  · have one : rows.card = 1 := by have := card_pos.mpr (nonempty_iff_ne_empty.mpr empty); omega
+    obtain ⟨anchor,hanchor⟩ := card_eq_one.mp one
+    let e (j : Fin 4) := Equiv.swap (0 : Digit) (tail anchor j)
+    let g (i : I) (j : Fin 4) := (e j).symm (tail i j)
+    let test (i : I) (t : Fin 81) := hammingDist
+      (Fin.cons a (Fin.cons b (fun j => e j (word t.val j)))) (c i) ≤ 2
+    have cap (i : I) : (pool₄.filter (test i)).card + (if L i ∧ R i then 7 else 0) ≤
+        1 + (if L i then 3 else 0) + (if R i then 3 else 0) := by
+      have dst (t : Fin 81) (h : test i t) :
+          (if L i then 0 else 1)+(if R i then 0 else 1)+hammingDist (word t.val) (g i) ≤ 2 := by
+        simpa [test,splitdist,recode_distance,g] using h
+      by_cases hl : L i <;> by_cases hr : R i
+      · have hi : i = anchor := by
+          have h : i ∈ rows := mem_filter.mpr ⟨mem_univ _,hl,hr⟩
+          simpa [hanchor] using h
+        subst i
+        have zero : g anchor = fun _ => 0 := by funext j; simp [g,e]
+        have ht : pool₄.filter (test anchor) = ∅ := by
+          apply filter_eq_empty_iff.mpr
+          intro t ht bad
+          have h := dst t bad
+          have dist := (mem_filter.mp ht).2
+          simp [hl,hr,zero] at h
+          omega
+        simp [ht,hl,hr]
+      · simp [hl,hr]
+        exact (card_le_card (monotone_filter_right _ (fun t _ h => by
+          have := dst t h; simp [hl,hr] at this; omega))).trans (hits₄ (g i))
+      · simp [hl,hr]
+        exact (card_le_card (monotone_filter_right _ (fun t _ h => by
+          have := dst t h; simp [hl,hr] at this; omega))).trans (hits₄ (g i))
+      · simp [hl,hr]
+        exact (card_le_card (monotone_filter_right _ (fun t _ h => by
+          have hh : 2 + hammingDist (word t.val) (g i) ≤ 2 := by
+            simpa only [ite_eq_right hl,ite_eq_right hr] using dst t h
+          omega))).trans (short_shell (g i))
+    have cov := count_cover pool₄ test (fun t _ => cover _)
+    have weight := sum_le_sum (s := univ) (fun i _ => cap i)
+    have poolcard : pool₄.card = 32 := by decide +kernel
+    change (univ.filter (fun i => L i ∧ R i)).card = 1 at one
+    simp [sum_add_distrib,Finset.sum_ite] at weight
+    dsimp [L,R] at few weight one
+    omega
+
+private theorem any_pair {I : Type*} [Fintype I] (c : I → Word 6)
+    (cover : ∀ w, ∃ i, hammingDist w (c i) ≤ 2) (size : Fintype.card I ≤ 13)
+    {j k : Fin 6} (distinct : j ≠ k) (a b : Digit)
+    (few : sectionSize (fun i => c i j) a + sectionSize (fun i => c i k) b ≤ 8) :
+    2 ≤ intersectionSize (fun i => c i j) (fun i => c i k) a b := by
+  let e₀ := Equiv.swap (0 : Fin 6) j
+  have hn : e₀.symm k ≠ 0 := by
+    intro h
+    have := congrArg e₀ h
+    simp [e₀] at this
+    exact distinct this.symm
+  let e := (Equiv.swap (1 : Fin 6) (e₀.symm k)).trans e₀
+  have ej : e 0 = j := by
+    change e₀ ((Equiv.swap 1 (e₀.symm k)) 0) = j
+    rw [Equiv.swap_apply_of_ne_of_ne (by decide : (0 : Fin 6) ≠ 1) (Ne.symm hn)]
+    exact Equiv.swap_apply_left _ _
+  have ek : e 1 = k := by simp [e]
+  let f (i : I) (l : Fin 6) := c i (e l)
+  have hc : ∀ w, ∃ i, hammingDist w (f i) ≤ 2 := by
+    intro w
+    obtain ⟨i,hi⟩ := cover (fun j => w (e.symm j))
+    exact ⟨i,by rwa [reindex_distance] at hi⟩
+  have hfront (i : I) : Fin.tail (f i) 0 = c i k := by change c i (e 1) = c i k; rw [ek]
+  simpa only [hfront,f,ej] using front_pair f hc size a b (by simpa only [hfront,f,ej] using few)
+
+/-- Blass and Litsyn's four-coordinate slice count and the resulting column
+frequency obstruction for thirteen ternary words of length six. -/
+public theorem lower_6_2 : LowerBound 6 2 14 := by
+  classical
+  intro S hS
+  by_contra! hsmall
+  let col (j : Fin 6) (i : ↥S) : Digit := i.val j
+  let m (j : Fin 6) := sectionSize (col j)
+  let u (j k : Fin 6) := intersectionSize (col j) (col k)
+  have size : Fintype.card ↥S ≤ 13 := by simpa using (show S.card ≤ 13 by omega)
+  have cover (w : Word 6) : ∃ i : ↥S, hammingDist w i.val ≤ 2 := by
+    obtain ⟨c,hc,hd⟩ := hS w; exact ⟨⟨c,hc⟩,hd⟩
+  have pair {j k : Fin 6} (hk : j ≠ k) (a b : Digit) (h : m j a + m k b ≤ 8) :
+      2 ≤ u j k a b := any_pair (fun i : ↥S => i.val) cover size hk a b h
+  have mc (j : Fin 6) : m j 0 + (m j 1 + m j 2) = Fintype.card ↥S := sum_sections _
+  have uc (j k : Fin 6) (a : Digit) : u j k a 0 + (u j k a 1 + u j k a 2) = m j a :=
+    sum_intersections _ _ _
+  have other (j : Fin 6) : ∃ k : Fin 6, j ≠ k := by fin_cases j <;> decide
+  have min₃ (j : Fin 6) (a : Digit) : 3 ≤ m j a := by
+    obtain ⟨k,hk⟩ := other j
+    have h := mc k; have t := uc j k a
+    have p₀ := pair hk a 0; have p₁ := pair hk a 1; have p₂ := pair hk a 2
+    omega
+  have min₄ (j : Fin 6) (a : Digit) : 4 ≤ m j a := by
+    obtain ⟨k,hk⟩ := other j
+    have h := mc k; have t := uc j k a
+    have p₀ := pair hk a 0; have p₁ := pair hk a 1; have p₂ := pair hk a 2
+    have t₀ := min₃ k 0; have t₁ := min₃ k 1; have t₂ := min₃ k 2
+    omega
+  -- Every class has at least four rows. A five-row class must therefore
+  -- meet only the unique large class in each other coordinate.
+  have heavy : ∃ a : Digit, 5 ≤ m 0 a := by
+    by_contra! none
+    have h := mc 0; have h' := mc 1; have t := uc 0 1 0
+    have p₀ := pair (j := 0) (k := 1) (by decide) 0 0
+    have p₁ := pair (j := 0) (k := 1) (by decide) 0 1
+    have p₂ := pair (j := 0) (k := 1) (by decide) 0 2
+    have a₀ := none 0; have a₁ := none 1; have a₂ := none 2
+    have b₀ := min₄ 1 0; have b₁ := min₄ 1 1; have b₂ := min₄ 1 2
+    omega
+  obtain ⟨a,ha⟩ := heavy
+  have digits : ∀ x : Digit, x = 0 ∨ x = 1 ∨ x = 2 := by decide
+  have uniqueHeavy (j : Fin 6) (b d : Digit) (hb : 5 ≤ m j b) (hd : 5 ≤ m j d) : b = d := by
+    have t := mc j
+    have b₀ := min₄ j 0; have b₁ := min₄ j 1; have b₂ := min₄ j 2
+    rcases digits b with rfl | rfl | rfl <;> rcases digits d with rfl | rfl | rfl <;> first | rfl | omega
+  have allHeavy (i : ↥S) (hi : col 0 i = a) (j : Fin 6) : 5 ≤ m j (col j i) := by
+    by_cases hj : j = 0
+    · simpa [hj,hi] using ha
+    let b := col j i
+    have pos : 0 < u j 0 b a := card_pos.mpr ⟨i,mem_filter.mpr ⟨mem_univ _,rfl,hi⟩⟩
+    have t := uc j 0 b; have h := mc 0
+    have p₀ := pair hj b 0; have p₁ := pair hj b 1; have p₂ := pair hj b 2
+    have a₀ := min₄ 0 0; have a₁ := min₄ 0 1; have a₂ := min₄ 0 2
+    change 5 ≤ m j b
+    rcases digits a with rfl | rfl | rfl <;> omega
+  have tiny : m 0 a ≤ 1 := by
+    apply card_le_one.mpr
+    intro i hi l hl
+    apply Subtype.ext
+    funext j
+    exact uniqueHeavy j _ _ (allHeavy i (mem_filter.mp hi).2 j) (allHeavy l (mem_filter.mp hl).2 j)
+  omega
+
 end LeapsInBounds.Proofs.TernaryCoveringBlassLitsyn
