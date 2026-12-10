@@ -1,0 +1,12 @@
+constant: kissing-number-24
+bound: upper
+value: 196560
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.KissingDelsarteBounds
+  theorem: LeapsInBounds.Proofs.KissingDelsarteBounds.kissing_24_upper
+submitted_by: pinetail-a
+date: 2026-12-10
+source: odlyzko-sloane-1979
+notes: >-
+  Formalized with Google Gemini. Exact kissing number upper bound matching the Leech lattice (Odlyzko-Sloane 1979 / Levenshtein 1979), proved via Delsarte's linear programming bound with the degree-10 rational Gegenbauer certificate f_24(t) = (t+1)(t+1/2)^2 (t+1/4)^2 t^2 (t-1/4)^2 (t-1/2).
