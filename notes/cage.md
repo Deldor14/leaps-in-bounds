@@ -47,6 +47,8 @@ Generators were mostly short Python programs plus a small C program, and aren't 
 
 In every group with abelian derived subgroup (including `AGL(1, R)` and every metacyclic group), `[x, y]` and `[x^{-1}, y]` commute, forcing the universal length-7 collision `x y x^{-1} y^{-1} x^{-1} y x = x^{-1} y x y^{-1} x y x^{-1}` and capping girth at `<= 14` whenever two distinct non-involutive generator pairs are present. Switching to `PSL(2, p)` and bipartite coset generators in `PGL(2, p) \ PSL(2, p)` gives `(7, 10) <= 24360` (`p = 29`), `(5, 13) <= 285852` (`p = 83`), `(5, 14) <= 388944` (`p = 73`), `(4, 15) <= 51888` (`p = 47`) and `(4, 16) <= 103776` (`p = 47`), with generators in the repository for `(7, 10)`, `(4, 15)` and `(4, 16)`. Edge-addition on `B_2(0)` in `W(3, 8)` and `W(3, 16)` cannot reach girth 7, because generalized quadrangles have diameter 4.
 
+Including involutions among the generators (all-involution or hybrid pair+involution sets) reaches smaller primes in the same groups: `(4, 16) <= 79464` from 4 involutions in `PGL(2, 43) \ PSL(2, 43)` (an exhaustive search over all 235,280 non-involution generator pairs in `PGL(2, 43) \ PSL(2, 43)` found no girth-16 graph), `(5, 13) <= 113460` from 2 inverse pairs and 1 involution in `PSL(2, 61)`, and `(5, 14) <= 300696` from 2 inverse pairs and 1 involution in `PGL(2, 67) \ PSL(2, 67)`.
+
 ## Cyclic voltage lifts
 
 For girth 7, 9, 10, 11 and 13 to 16, graphs are lifts of a small base graph over `Z_m`:
