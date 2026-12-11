@@ -1,0 +1,14 @@
+constant: binary-nonoverlapping-code-19
+bound: upper
+value: 8730
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.NonOverlappingBlackburn
+  theorem: LeapsInBounds.Proofs.NonOverlappingBlackburn.upperBound_19
+submitted_by: pinetail-a
+date: 2026-12-10
+notes: >-
+  Formalized with Google Gemini using Simon R. Blackburn's non-asymptotic upper bound
+  (arXiv:2611.21913v1, Nov 2026, Section 3) built on NonOverlappingDecomposition,
+  with Bernoulli and bivariate monotonicity reducing certification to a single
+  rational check at rho_max = n / (2(n - 1)).

@@ -1,0 +1,14 @@
+constant: chromatic-number-space-12
+bound: upper
+value: 531441
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.ChromaticNumberTwelve
+  theorem: LeapsInBounds.Proofs.ChromaticNumberTwelve.upper
+submitted_by: Deldor14
+date: 2026-12-10
+source: arman-bondarenko-prymak-radchenko-2021
+notes: >-
+  Formal proof of the known bound via an even-sum lattice, its half-shift
+  in all twelve coordinates, and nearest-site residues modulo three.
+  Formalized with OpenAI Codex.

@@ -1,0 +1,10 @@
+constant: matmul-rank-3-6-6
+bound: upper
+value: 80
+kind: witness
+witness:
+  format: matmul
+  file: matmul-rank-3-6-6-upper-80.txt
+submitted_by: daniel-munro
+date: 2026-12-11
+notes: "The scheme for <3x6x6:80> in Sedoglavic's catalog of fast matrix multiplication algorithms (https://fmm.univ-lille.fr/3x6x6.html, tensor representation, retrieved 2026-12-10), built as the tensor product of <3x3x6:40> and <1x2x1:2>. Converted to a certificate by Claude Opus 5.5 (an AI agent)."

@@ -1,0 +1,16 @@
+constant: affine-line-arrangements-4
+bound: upper
+value: 9
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.AffineLineFourAll
+  theorem: LeapsInBounds.Proofs.AffineLineFourAll.upper
+submitted_by: Deldor14
+date: 2026-12-10
+source: finschi-2001
+notes: >-
+  Table 8.1 of Finschi lists eight essential affine arrangements. This
+  proof derives the eight types from five homogeneous sign coordinates,
+  with the line at infinity marked. A rank-two Gale transform reduces
+  equivalence to a finite comparison of directions. Four parallel lines
+  give the ninth type. Formalized with OpenAI Codex.

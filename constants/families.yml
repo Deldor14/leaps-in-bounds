@@ -476,6 +476,24 @@ sorting-network-depth:
   parameter_values: [[[1, 32]]]
   added_by: daniel-munro
 
+matmul-rank:
+  name: "Ranks of small matrix multiplication tensors"
+  description: "The rank $R(\\langle n,m,p \\rangle)$ of the matrix multiplication tensor $\\langle n,m,p \\rangle = \\sum_{i,j,k} a_{ij} \\otimes b_{jk} \\otimes c_{ki}$ over $\\mathbb{C}$ is the fewest multiplications in a bilinear algorithm that multiplies an $n \\times m$ matrix by an $m \\times p$ matrix: one that multiplies $r$ pairs of linear combinations of the entries of each matrix, and gets each entry of the product as a linear combination of those $r$ products. The classical algorithm uses $nmp$, and Strassen found in 1969 that $2 \\times 2$ matrices can be multiplied with 7, which gives faster algorithms for large matrices by recursion. The rank doesn't change when $n$, $m$ and $p$ are permuted, so only $n \\le m \\le p$ are listed."
+  external_ids:
+    msc: 68Q17
+    wikipedia_en: Computational_complexity_of_matrix_multiplication
+  display_type: grid
+  display_rows: [[2, 2], [2, 3], [2, 4], [2, 5], [2, 6], [3, 3], [3, 4], [3, 5], [3, 6], [4, 4], [4, 5], [4, 6], [5, 5], [5, 6], [6, 6]]
+  display_row_label: "{n}×{m}"
+  display_columns: [2, 3, 4, 5, 6]
+  representative_image: matmul-rank-2-2-2
+  id_template: "matmul-rank-{n}-{m}-{p}"
+  name_template: "Rank of matrix multiplication $\\langle {n},{m},{p} \\rangle$"
+  description_template: "The fewest multiplications in a bilinear algorithm that multiplies a ${n} \\times {m}$ matrix by a ${m} \\times {p}$ matrix, or the rank over $\\mathbb{{C}}$ of the matrix multiplication tensor $\\langle {n},{m},{p} \\rangle$."
+  parameters: [n, m, p]
+  parameter_values: [[2, 2, [2, 6]], [2, 3, [3, 6]], [2, 4, [4, 6]], [2, 5, [5, 6]], [2, 6, [6, 6]], [3, 3, [3, 6]], [3, 4, [4, 6]], [3, 5, [5, 6]], [3, 6, [6, 6]], [4, 4, [4, 6]], [4, 5, [5, 6]], [4, 6, [6, 6]], [5, 5, [5, 6]], [5, 6, [6, 6]], [6, 6, [6, 6]]]
+  added_by: daniel-munro
+
 rectilinear-crossing:
   name: "Rectilinear crossing number of the complete graph"
   description: "The rectilinear crossing number $\\overline{\\mathrm{cr}}(K_n)$ is the fewest crossings in a drawing of the complete graph $K_n$ in the plane with straight edges and no three vertices on a line. Two edges cross exactly when their four ends are in convex position, so it is also the fewest convex quadrilaterals spanned by $n$ points in general position."

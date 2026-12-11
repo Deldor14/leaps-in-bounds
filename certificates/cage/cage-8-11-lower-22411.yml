@@ -1,0 +1,16 @@
+constant: cage-8-11
+bound: lower
+value: 22411
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CagePrimeGirth
+  theorem: LeapsInBounds.Proofs.CagePrimeGirth.lower_eight_eleven
+submitted_by: Deldor14
+date: 2026-12-10
+source: bannai-ito-1981
+notes: >-
+  An odd closed walk of length eleven splits at an edge of the
+  distance-five layer. At either candidate order, 22409 or 22410,
+  the resulting trace is nonzero modulo eleven. The finite-field
+  trace identity excludes both cases, reaching the literature lower bound.
+  Formalized with OpenAI Codex.

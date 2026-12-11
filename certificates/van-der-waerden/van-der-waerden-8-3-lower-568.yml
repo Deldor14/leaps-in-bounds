@@ -1,0 +1,20 @@
+constant: van-der-waerden-8-3
+bound: lower
+value: 568
+kind: witness
+witness:
+  format: coloring
+  file: van-der-waerden-8-3-lower-568.txt
+submitted_by: Gusanidas
+date: 2026-12-10
+notes: >-
+  An 8-coloring of 567 consecutive integers with no monochromatic 3-term arithmetic progression, improving
+  W(8,3) >= 535 (van-der-waerden-8-3-lower-535) by 33. It is built in three layers modulo 273 = 3*7*13 and does not
+  start from an earlier certificate. Take the orbits of 1, 6, 19, 34, 64, 91, 111, 114, 144 under multiplication by 191
+  modulo 273 and multiply by 8: the resulting 38-point set S has no 3-term progression modulo 273. Off the multiples
+  of 13, a shifted position x gets the color c with x in S + 39c; multiples of 13 get c = 2x mod 7. The only
+  monochromatic progressions left have step 273 or lie on the multiples of 13. One of the seven colors is then released,
+  and it and the eighth color repair those progressions, chosen by a SAT search (CaDiCaL) independently on each
+  layer. Parameters: multiplier 191, unit 8, shift 104. The coloring can't be extended by one integer at either end,
+  even after recoloring the 340 integers nearest that end (CaDiCaL reports UNSAT; no proof log). Found by AI agents
+  (Claude and Astra), directed by Gusanidas.

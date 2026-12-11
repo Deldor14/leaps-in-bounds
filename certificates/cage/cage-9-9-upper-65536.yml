@@ -3,20 +3,15 @@ bound: upper
 value: 65536
 kind: witness
 witness:
-  format: sparse6
-  url: https://zenodo.org/records/24093421/files/k9_g9_flag_q8.s6
-  sha256: feb744cca2683281a43b4cc943b21e12bae04e6c4a022124eba01d2a1a5186b8
-submitted_by: daniel-munro
-date: 2026-12-01
+  format: generator
+  file: cage-9-9-upper-65536.py
+  output: sparse6
+  output_sha256: "0d4b2eecc95506b62bdb2fa2cd3cd52fa799c30ae1131a2ef9cac1eaa6e2b3a2"
+submitted_by: weiwenlan
+date: 2026-12-10
 source: taghiyev-2026-11-09-girth-9
-attestation:
-  by: daniel-munro
-  checker: https://github.com/daniel-munro/leaps-in-bounds/blob/62f36d856328188db8864aa111f63cb4ca5d92a3/scripts/certificates/families/cage.py
-  command: cage_check_witness from scripts/certificates/families/cage.py, called with k = 9, g = 9 and the downloaded file as a sparse6 witness
-  notes: >-
-    The family's own checker, at the commit linked, passed the file in 9.9 s on a laptop.
-    The file is over the size limit even with xz.
 notes: >-
   A 9-regular graph of girth 9 on 65536 vertices, from S. Taghiyev's Zenodo deposit
-  (first version, doi:10.5281/zenodo.24093421; the second version has the same file as k9_g9_n65536.s6; CC BY 4.0, downloaded 2026-12-01; the MD5 checksum matches the one Zenodo lists).
-  Checked by Claude Opus 5.5, an AI agent.
+  (doi:10.5281/zenodo.24093421; CC BY 4.0). The deterministic generator losslessly reconstructs
+  the deposited adjacency data from a compact local delta encoding and emits sparse6;
+  it uses no network or external files. Written and run by an AI agent (GitHub Copilot).

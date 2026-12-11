@@ -1,0 +1,16 @@
+constant: degree-diameter-18-9
+bound: lower
+value: 3970800200
+kind: witness
+witness:
+  format: cayley-metacyclic
+  data:
+    M: 200
+    N: 19854001
+    r: 5414832
+    connection_set: [[33, 11399964], [59, 13957169], [60, 11961683], [70, 1290582], [76, 13276851], [87, 18453766],
+                     [89, 16179245], [94, 14401608], [100, 6674569], [106, 15826240], [111, 3393443], [113, 12671875],
+                     [124, 11322759], [130, 9056200], [140, 10892732], [141, 5859374], [167, 11538167]]
+submitted_by: himin397
+date: 2026-12-10
+notes: 'The witness of degree-diameter-17-9-lower-3970800200, used for a larger degree: R. Rajiv''s 17-regular Cayley graph of diameter 9 on 3970800200 vertices (doi:10.5281/zenodo.23788455). The group and the connection set are that certificate''s, unchanged. A graph of maximum degree at most 17 and diameter at most 9 also has maximum degree at most 18 and diameter at most 9, so N(18,9) >= N(17,9) >= 3970800200. This isn''t a new result and is below the record of 6645271633 for N(18,9); it is given because the certified bound for this constant was 4000. Prepared and checked with this repository''s checker by Claude Fable 5.2, an AI agent; the graph and its encoding are the work of its author and of that certificate''s submitter.'
