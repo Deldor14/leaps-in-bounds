@@ -1,0 +1,16 @@
+constant: chromatic-number-space-10
+bound: upper
+value: 45619
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.ChromaticNumberTen
+  theorem: LeapsInBounds.Proofs.ChromaticNumberTen.upper
+submitted_by: Deldor14
+date: 2026-12-10
+source: ivanov-glushkova-2026
+notes: >-
+  Formalization of the product construction of Ivanov and Glushkova,
+  Theorem 4.7. Two supporting directions give the squared E8 separation
+  56/3; an index-19 triangular grid supplies the planar factor. The
+  rational block scales 43/10 and 16/5 suffice for distance one.
+  Formalized with OpenAI Codex.

@@ -1,0 +1,17 @@
+constant: affine-line-arrangements-general-position-7
+bound: upper
+value: 922
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.AffineGeneralSeven
+  theorem: LeapsInBounds.Proofs.AffineGeneralSeven.upper
+submitted_by: Deldor14
+date: 2026-12-10
+source: klee-1938
+notes: >-
+  The seven-line count attributed to R. Klee (1938) by G. Ringel (1956).
+  Helly's theorem reconstructs the covectors from 35 triple signs. For
+  each admissible six-line prefix, the twenty four-label packets constrain
+  its fifteen new signs. Lean checks the complete set of extensions and
+  signed relabelings to 922 representatives. The registry already contains
+  922 distinct realizations. Formalized with OpenAI Codex.

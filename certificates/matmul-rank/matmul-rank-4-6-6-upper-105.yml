@@ -1,0 +1,10 @@
+constant: matmul-rank-4-6-6
+bound: upper
+value: 105
+kind: witness
+witness:
+  format: matmul
+  file: matmul-rank-4-6-6-upper-105.txt
+submitted_by: daniel-munro
+date: 2026-12-11
+notes: "The scheme for <4x6x6:105> in Sedoglavic's catalog of fast matrix multiplication algorithms (https://fmm.univ-lille.fr/4x6x6.html, tensor representation, retrieved 2026-12-10), built as the tensor product of <2x2x2:7> and <2x3x3:15>. Converted to a certificate by Claude Opus 5.5 (an AI agent)."

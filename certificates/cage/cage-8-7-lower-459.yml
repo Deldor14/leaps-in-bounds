@@ -1,0 +1,17 @@
+constant: cage-8-7
+bound: lower
+value: 459
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CageSevenAllDegrees
+  theorem: LeapsInBounds.Proofs.CageSevenAllDegrees.lower_eight
+submitted_by: Deldor14
+date: 2026-12-10
+source: bannai-ito-1981
+notes: >-
+  For every degree at least three, a regular graph of girth seven
+  has order at least two above the Moore bound. In degree eight this
+  rules out 457 and 458 vertices. The missing-vertex involution gives
+  the same annihilating polynomial as for diameter three. Its trace
+  residue at excess one is computed over the field of five elements.
+  Formalized with OpenAI Codex.

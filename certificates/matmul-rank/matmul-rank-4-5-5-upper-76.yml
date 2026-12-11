@@ -1,0 +1,11 @@
+constant: matmul-rank-4-5-5
+bound: upper
+value: 76
+kind: witness
+witness:
+  format: matmul
+  file: matmul-rank-4-5-5-upper-76.txt
+submitted_by: daniel-munro
+date: 2026-12-11
+source: fawzi-et-al-2022
+notes: "The scheme for <4x5x5:76> in Sedoglavic's catalog of fast matrix multiplication algorithms (https://fmm.univ-lille.fr/4x5x5.html, tensor representation, retrieved 2026-12-10), which credits it to Fawzi et al. 2022 (AlphaTensor). Converted to a certificate by Claude Opus 5.5 (an AI agent)."

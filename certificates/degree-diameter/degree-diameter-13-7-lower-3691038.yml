@@ -1,0 +1,17 @@
+constant: degree-diameter-13-7
+bound: lower
+value: 3691038
+kind: witness
+witness:
+  format: cayley-metacyclic
+  data:
+    M: 78
+    N: 47321
+    r: 13955
+    connection_set: [[11, 40061], [12, 3293], [28, 33783], [31, 7506], [32, 18597], [37, 9513],
+                     [39, 1185], [41, 21844], [46, 16999], [47, 18375], [50, 24211], [66, 332],
+                     [67, 19511]]
+submitted_by: himin397
+date: 2026-12-10
+source: bhakar-2026-10
+notes: 'A Cayley graph of the metacyclic group of order 78 x 47321 = 3691038, 13-regular with diameter 7, found by Nishant Bhakar, below the current record of 3719898. From https://github.com/f4t4nt/degree-diameter-graphs/blob/937a820/graphs/deg13/dia7/construction.json (SHA-256 35134cb82e861a9e7e53d484fd4846de8be8fca89390018d8358810c5e1740e2), which gives the group as <x, y | x^47321 = y^78 = 1, y x y^-1 = x^3981> and 7 generators x^a y^b, without their inverses; the inverses were added to complete the 13. In that repository the product is x^i y^j x^a y^b = x^(i + r^j a) y^(j + b), where this format has [x, y][u, v] = [x + u, y r^u + v], so M and N are the repository''s, r here is the inverse of the repository''s r modulo N, and each x^a y^b became [b, a r^b mod N], which is an isomorphism of the two groups. A search from the identity in the repository''s convention gives the layer sizes [1, 13, 156, 1872, 22432, 259813, 2001528, 1405223], the same as the profile in the verification.txt next to the construction, and the same search on the converted witness gives the same sizes. Converted and checked by Claude Fable 5.2, an AI agent; the repository''s own verifier wasn''t run.'

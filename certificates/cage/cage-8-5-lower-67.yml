@@ -1,0 +1,14 @@
+constant: cage-8-5
+bound: lower
+value: 67
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CagePentagonExcess
+  theorem: LeapsInBounds.Proofs.CagePentagonExcess.lower_8_5
+submitted_by: Deldor14
+date: 2026-12-10
+source: brown-1967
+notes: >-
+  The radius-two ball contains 65 vertices. A graph of order 65 would
+  have diameter two. At order 66 the excess-one pentagon congruence fails
+  modulo five. Formalized with OpenAI Codex.

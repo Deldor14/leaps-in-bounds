@@ -1,0 +1,23 @@
+constant: ramsey-6-13
+bound: lower
+value: 347
+kind: witness
+witness:
+  format: graph6
+  file: ramsey-6-13-lower-347.g6
+submitted_by: himin397
+date: 2026-12-10
+source: kuznetsov-2016
+notes: >-
+  Circulant graph on Z_346 with connection set {1, 6, 10, 15, 16, 17, 20, 21, 22, 24, 27, 29, 30, 34, 35, 37, 42,
+  44, 45, 49, 50, 51, 52, 53, 55, 56, 57, 58, 59, 63, 64, 66, 71, 73, 74, 78, 79, 81, 84, 86, 87, 88, 91, 92, 93,
+  98, 102, 107, 109, 114, 118, 123, 125, 128, 130, 132, 135, 137, 138, 142} and their negatives (120-regular). It
+  is the complement of the order-346 (6,13) colouring whose bit mask is printed in Figure 1 of Kuznetsov's arXiv
+  preprint 1505.07186v5, in the row labelled (6,13,346) of figure1.png in the LaTeX source (downloaded from
+  arXiv); Table 3 of the paper gives 346 as the largest observed cyclic (6,13) colouring, and the graph is in no
+  table and not in the script review.py. The row has 173 characters (107, a space, 1, a space, 65), and character
+  k is the colour of distance k, as the paper defines its bit masks. They were read from the image by cutting the
+  row at the character pitch and splitting the glyphs into two classes. Two checks on the reading: the first 107
+  characters equal the row above, the (6,7,108) colouring that the figure marks as their source, which reads as a
+  palindrome, as the mask of a cyclic colouring must; and the graph here has no 6-clique and no independent set
+  of size 13. Built and checked with Claude Fable 5.2 (an AI agent, Anthropic), December 2026.

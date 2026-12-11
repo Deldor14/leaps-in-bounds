@@ -1,0 +1,15 @@
+constant: cage-4-16
+bound: lower
+value: 6563
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CageAntipodalTrace
+  theorem: LeapsInBounds.Proofs.CageAntipodalTrace.lower_four_sixteen
+submitted_by: Deldor14
+date: 2026-12-10
+source: biggs-ito-1980
+notes: >-
+  The even Moore equality and excess one are impossible. With excess
+  two the antipodal permutation commutes with adjacency. Frobenius
+  contradicts the counts of walks to the antipode at lengths 3 and
+  15 modulo 5. Formalized with OpenAI Codex.
