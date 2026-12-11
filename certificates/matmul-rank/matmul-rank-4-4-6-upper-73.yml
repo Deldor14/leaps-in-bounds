@@ -1,0 +1,11 @@
+constant: matmul-rank-4-4-6
+bound: upper
+value: 73
+kind: witness
+witness:
+  format: matmul
+  file: matmul-rank-4-4-6-upper-73.txt
+submitted_by: daniel-munro
+date: 2026-12-11
+source: smirnov-2023
+notes: "The scheme for <4x4x6:73> in Sedoglavic's catalog of fast matrix multiplication algorithms (https://fmm.univ-lille.fr/4x4x6.html, tensor representation, retrieved 2026-12-10), which credits it to Smirnov 2023. Converted to a certificate by Claude Opus 5.5 (an AI agent)."

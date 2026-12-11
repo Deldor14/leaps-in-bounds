@@ -1,0 +1,11 @@
+constant: matmul-rank-2-6-6
+bound: upper
+value: 56
+kind: witness
+witness:
+  format: matmul
+  file: matmul-rank-2-6-6-upper-56.txt
+submitted_by: daniel-munro
+date: 2026-12-11
+source: kauers-moosbauer-2023
+notes: "The scheme for <2x6x6:56> in Sedoglavic's catalog of fast matrix multiplication algorithms (https://fmm.univ-lille.fr/2x6x6.html, tensor representation, retrieved 2026-12-10), which credits it to Kauers and Moosbauer 2023. Converted to a certificate by Claude Opus 5.5 (an AI agent)."
