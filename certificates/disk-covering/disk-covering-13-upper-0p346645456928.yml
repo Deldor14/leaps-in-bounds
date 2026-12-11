@@ -1,0 +1,15 @@
+constant: disk-covering-13
+bound: upper
+value: '0.346645456928'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.DiskCoveringThirteen
+  theorem: LeapsInBounds.Proofs.DiskCoveringThirteen.upper
+submitted_by: Deldor14
+date: 2026-12-10
+source: vonequinox-2026
+notes: >-
+  Rational centers rounded from entries 18 through 43 of the published
+  119-variable Krawczyk midpoint for the thirteen-disk configuration.
+  Their covering radius is verified independently by the rational
+  nearest-site cell proof in Lean. Formalized with OpenAI Codex.

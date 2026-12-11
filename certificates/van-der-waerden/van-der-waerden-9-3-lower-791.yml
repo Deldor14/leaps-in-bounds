@@ -1,0 +1,22 @@
+constant: van-der-waerden-9-3
+bound: lower
+value: 791
+kind: witness
+witness:
+  format: coloring
+  file: van-der-waerden-9-3-lower-791.txt
+submitted_by: Gusanidas
+date: 2026-12-10
+notes: >-
+  A 9-coloring of 790 consecutive integers with no monochromatic 3-term arithmetic progression, improving
+  W(9,3) >= 764 (van-der-waerden-9-3-lower-764) by 27. It does not start from an earlier certificate. Work modulo
+  388 = 4*97. For x not divisible by 97 let c(x) = ind(x mod 97) - 2*(x mod 4) mod 8, where ind is the discrete
+  logarithm to base 5 modulo 97. Each of the eight classes has 48 residues and no 3-term progression modulo 388,
+  the degenerate x, x+194, x included. With x = i + 277 for the zero-based position i, six classes keep a color of
+  their own; their only monochromatic progressions are eight columns i, i+388, i+776. The other two classes and the
+  multiples of 97 are released: three free colors take those sites and one site of each column, chosen by SAT
+  search (MiniSat, CaDiCaL): first a 786-point word of the same kind, then one more integer at the left end four
+  times, each search started from the previous word. The coloring can't be extended by one integer at either end,
+  even after recoloring the 400 integers nearest that end (unit propagation refutes it; CaDiCaL agrees). Searches
+  of the same kind for 791 integers all ended undecided. Found by AI agents (Claude and Astra), directed by
+  Gusanidas.

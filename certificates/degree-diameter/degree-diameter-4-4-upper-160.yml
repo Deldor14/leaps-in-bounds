@@ -1,0 +1,16 @@
+constant: degree-diameter-4-4
+bound: upper
+value: 160
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.DegreeDiameterMooreWalkTrace
+  theorem: LeapsInBounds.Proofs.DegreeDiameterMooreWalkTrace.upper_four_four
+submitted_by: Deldor14
+date: 2026-12-10
+source: damerell-1973
+notes: >-
+  At Moore equality every distance layer has explicit intersection
+  numbers. They determine the return-walk count at every length.
+  At order 161, the trace at length eleven is nonzero modulo eleven,
+  contradicting Frobenius for the zero-diagonal adjacency matrix.
+  The strongest literature upper bound is 158. Formalized with OpenAI Codex.

@@ -1,0 +1,12 @@
+constant: kissing-number-18
+bound: upper
+value: 17877
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.KissingDelsarteBounds
+  theorem: LeapsInBounds.Proofs.KissingDelsarteBounds.kissing_18_upper
+submitted_by: pinetail-a
+date: 2026-12-10
+source: odlyzko-sloane-1979
+notes: >-
+  Formalized with Google Gemini. Delsarte linear programming upper bound (matching Odlyzko-Sloane 1979) using an explicit rational Gegenbauer polynomial certificate on [-1, 1/2] with nonnegativity certified via Bernstein expansion.

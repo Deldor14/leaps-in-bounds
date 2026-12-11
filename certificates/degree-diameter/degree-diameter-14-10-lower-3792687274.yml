@@ -1,0 +1,16 @@
+constant: degree-diameter-14-10
+bound: lower
+value: 3792687274
+kind: witness
+witness:
+  format: cayley-metacyclic
+  data:
+    M: 982
+    N: 3862207
+    r: 2648227
+    connection_set: [[181, 3114444], [212, 382549], [303, 3540523], [313, 3106168], [345, 43352], [444, 390075],
+                      [491, 3295016], [538, 3464290], [637, 577292], [669, 686985], [679, 1249758], [770, 3711250],
+                      [801, 3521415]]
+submitted_by: himin397
+date: 2026-12-10
+notes: 'The witness of degree-diameter-13-10-lower-3792687274, used for a larger degree: Samir Taghiyev''s 13-regular Cayley graph of diameter 10 on 3792687274 vertices (doi:10.5281/zenodo.24121859). The group and the connection set are that certificate''s, unchanged. A graph of maximum degree at most 13 and diameter at most 10 also has maximum degree at most 14 and diameter at most 10, so N(14,10) >= N(13,10) >= 3792687274. This isn''t a new result and is below the record of 8053596813 for N(14,10); it is given because the certified bound for this constant was 4000. Prepared and checked with this repository''s checker by Claude Fable 5.2, an AI agent; the graph and its encoding are the work of its author and of that certificate''s submitter.'

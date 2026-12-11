@@ -1,0 +1,15 @@
+constant: disk-covering-11
+bound: upper
+value: '0.379983854'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.DiskCoveringEleven
+  theorem: LeapsInBounds.Proofs.DiskCoveringEleven.upper
+submitted_by: Deldor14
+date: 2026-12-10
+source: liyang1145-2026
+notes: >-
+  The eleven centers in Liyang1145/DiskCoveringProofs at revision 6869e8a
+  are read as exact rationals. A certified check of eleven clipped cells
+  proves coverage at the stated outward-rounded radius. Formalized with
+  OpenAI Codex.

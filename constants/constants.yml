@@ -3706,3 +3706,178 @@ zarankiewicz-18-5:
   image:
     generated: zarankiewicz-18-5.svg
     alt_text: "18 by 18 matrix of 0s and 1s with 224 1s and no 5 by 5 submatrix of 1s, drawn with a filled square for each 1"
+
+matmul-rank-2-2-2:
+  image:
+    generated: matmul-rank-2-2-2.svg
+    alt_text: "The best known scheme for multiplying a 2x2 matrix by a 2x2 matrix, one column per multiplication: the coefficients of the entries of each matrix, and where the product goes, positive in blue and negative in orange"
+
+matmul-rank-2-2-3:
+  image:
+    generated: matmul-rank-2-2-3.svg
+    alt_text: "The best known scheme for multiplying a 2x2 matrix by a 2x3 matrix, one column per multiplication: the coefficients of the entries of each matrix, and where the product goes, positive in blue and negative in orange"
+
+matmul-rank-2-2-4:
+  image:
+    generated: matmul-rank-2-2-4.svg
+    alt_text: "The best known scheme for multiplying a 2x2 matrix by a 2x4 matrix, one column per multiplication: the coefficients of the entries of each matrix, and where the product goes, positive in blue and negative in orange"
+
+matmul-rank-2-2-5:
+  image:
+    generated: matmul-rank-2-2-5.svg
+    alt_text: "The best known scheme for multiplying a 2x2 matrix by a 2x5 matrix, one column per multiplication: the coefficients of the entries of each matrix, and where the product goes, positive in blue and negative in orange"
+
+matmul-rank-2-2-6:
+  image:
+    generated: matmul-rank-2-2-6.svg
+    alt_text: "The best known scheme for multiplying a 2x2 matrix by a 2x6 matrix, one column per multiplication: the coefficients of the entries of each matrix, and where the product goes, positive in blue and negative in orange"
+
+matmul-rank-2-3-3:
+  image:
+    generated: matmul-rank-2-3-3.svg
+    alt_text: "The best known scheme for multiplying a 2x3 matrix by a 3x3 matrix, one column per multiplication: the coefficients of the entries of each matrix, and where the product goes, positive in blue and negative in orange"
+
+matmul-rank-2-3-4:
+  image:
+    generated: matmul-rank-2-3-4.svg
+    alt_text: "The best known scheme for multiplying a 2x3 matrix by a 3x4 matrix, one column per multiplication: the coefficients of the entries of each matrix, and where the product goes, positive in blue and negative in orange"
+
+matmul-rank-2-3-5:
+  image:
+    generated: matmul-rank-2-3-5.svg
+    alt_text: "The best known scheme for multiplying a 2x3 matrix by a 3x5 matrix, one column per multiplication: the coefficients of the entries of each matrix, and where the product goes, positive in blue and negative in orange"
+
+matmul-rank-2-3-6:
+  image:
+    generated: matmul-rank-2-3-6.svg
+    alt_text: "The best known scheme for multiplying a 2x3 matrix by a 3x6 matrix, one column per multiplication: the coefficients of the entries of each matrix, and where the product goes, positive in blue and negative in orange"
+
+matmul-rank-2-4-4:
+  image:
+    generated: matmul-rank-2-4-4.svg
+    alt_text: "The best known scheme for multiplying a 2x4 matrix by a 4x4 matrix, one column per multiplication: the coefficients of the entries of each matrix, and where the product goes, positive in blue and negative in orange"
+
+matmul-rank-2-4-5:
+  image:
+    generated: matmul-rank-2-4-5.svg
+    alt_text: "The best known scheme for multiplying a 2x4 matrix by a 4x5 matrix, one column per multiplication: the coefficients of the entries of each matrix, and where the product goes, positive in blue and negative in orange"
+
+matmul-rank-2-4-6:
+  image:
+    generated: matmul-rank-2-4-6.svg
+    alt_text: "The best known scheme for multiplying a 2x4 matrix by a 4x6 matrix, one column per multiplication: the coefficients of the entries of each matrix, and where the product goes, positive in blue and negative in orange"
+
+matmul-rank-2-5-5:
+  image:
+    generated: matmul-rank-2-5-5.svg
+    alt_text: "The best known scheme for multiplying a 2x5 matrix by a 5x5 matrix, one column per multiplication: the coefficients of the entries of each matrix, and where the product goes, positive in blue and negative in orange"
+
+matmul-rank-2-5-6:
+  image:
+    generated: matmul-rank-2-5-6.svg
+    alt_text: "The best known scheme for multiplying a 2x5 matrix by a 5x6 matrix, one column per multiplication: the coefficients of the entries of each matrix, and where the product goes, positive in blue and negative in orange"
+
+matmul-rank-2-6-6:
+  image:
+    generated: matmul-rank-2-6-6.svg
+    alt_text: "The best known scheme for multiplying a 2x6 matrix by a 6x6 matrix, one column per multiplication: the coefficients of the entries of each matrix, and where the product goes, positive in blue and negative in orange"
+
+matmul-rank-3-3-3:
+  image:
+    generated: matmul-rank-3-3-3.svg
+    alt_text: "The best known scheme for multiplying a 3x3 matrix by a 3x3 matrix, one column per multiplication: the coefficients of the entries of each matrix, and where the product goes, positive in blue and negative in orange"
+
+matmul-rank-3-3-4:
+  image:
+    generated: matmul-rank-3-3-4.svg
+    alt_text: "The best known scheme for multiplying a 3x3 matrix by a 3x4 matrix, one column per multiplication: the coefficients of the entries of each matrix, and where the product goes, positive in blue and negative in orange"
+
+matmul-rank-3-3-5:
+  image:
+    generated: matmul-rank-3-3-5.svg
+    alt_text: "The best known scheme for multiplying a 3x3 matrix by a 3x5 matrix, one column per multiplication: the coefficients of the entries of each matrix, and where the product goes, positive in blue and negative in orange"
+
+matmul-rank-3-3-6:
+  image:
+    generated: matmul-rank-3-3-6.svg
+    alt_text: "The best known scheme for multiplying a 3x3 matrix by a 3x6 matrix, one column per multiplication: the coefficients of the entries of each matrix, and where the product goes, positive in blue and negative in orange"
+
+matmul-rank-3-4-4:
+  image:
+    generated: matmul-rank-3-4-4.svg
+    alt_text: "The best known scheme for multiplying a 3x4 matrix by a 4x4 matrix, one column per multiplication: the coefficients of the entries of each matrix, and where the product goes, positive in blue and negative in orange"
+
+matmul-rank-3-4-5:
+  image:
+    generated: matmul-rank-3-4-5.svg
+    alt_text: "The best known scheme for multiplying a 3x4 matrix by a 4x5 matrix, one column per multiplication: the coefficients of the entries of each matrix, and where the product goes, positive in blue and negative in orange"
+
+matmul-rank-3-4-6:
+  image:
+    generated: matmul-rank-3-4-6.svg
+    alt_text: "The best known scheme for multiplying a 3x4 matrix by a 4x6 matrix, one column per multiplication: the coefficients of the entries of each matrix, and where the product goes, positive in blue and negative in orange"
+
+matmul-rank-3-5-5:
+  image:
+    generated: matmul-rank-3-5-5.svg
+    alt_text: "The best known scheme for multiplying a 3x5 matrix by a 5x5 matrix, one column per multiplication: the coefficients of the entries of each matrix, and where the product goes, positive in blue and negative in orange"
+
+matmul-rank-3-5-6:
+  image:
+    generated: matmul-rank-3-5-6.svg
+    alt_text: "The best known scheme for multiplying a 3x5 matrix by a 5x6 matrix, one column per multiplication: the coefficients of the entries of each matrix, and where the product goes, positive in blue and negative in orange"
+
+matmul-rank-3-6-6:
+  image:
+    generated: matmul-rank-3-6-6.svg
+    alt_text: "The best known scheme for multiplying a 3x6 matrix by a 6x6 matrix, one column per multiplication: the coefficients of the entries of each matrix, and where the product goes, positive in blue and negative in orange"
+
+matmul-rank-4-4-4:
+  image:
+    generated: matmul-rank-4-4-4.svg
+    alt_text: "The best known scheme for multiplying a 4x4 matrix by a 4x4 matrix, one column per multiplication: the coefficients of the entries of each matrix, and where the product goes, positive in blue and negative in orange"
+
+matmul-rank-4-4-5:
+  image:
+    generated: matmul-rank-4-4-5.svg
+    alt_text: "The best known scheme for multiplying a 4x4 matrix by a 4x5 matrix, one column per multiplication: the coefficients of the entries of each matrix, and where the product goes, positive in blue and negative in orange"
+
+matmul-rank-4-4-6:
+  image:
+    generated: matmul-rank-4-4-6.svg
+    alt_text: "The best known scheme for multiplying a 4x4 matrix by a 4x6 matrix, one column per multiplication: the coefficients of the entries of each matrix, and where the product goes, positive in blue and negative in orange"
+
+matmul-rank-4-5-5:
+  image:
+    generated: matmul-rank-4-5-5.svg
+    alt_text: "The best known scheme for multiplying a 4x5 matrix by a 5x5 matrix, one column per multiplication: the coefficients of the entries of each matrix, and where the product goes, positive in blue and negative in orange"
+
+matmul-rank-4-5-6:
+  image:
+    generated: matmul-rank-4-5-6.svg
+    alt_text: "The best known scheme for multiplying a 4x5 matrix by a 5x6 matrix, one column per multiplication: the coefficients of the entries of each matrix, and where the product goes, positive in blue and negative in orange"
+
+matmul-rank-4-6-6:
+  image:
+    generated: matmul-rank-4-6-6.svg
+    alt_text: "The best known scheme for multiplying a 4x6 matrix by a 6x6 matrix, one column per multiplication: the coefficients of the entries of each matrix, and where the product goes, positive in blue and negative in orange"
+
+matmul-rank-5-5-5:
+  image:
+    generated: matmul-rank-5-5-5.svg
+    alt_text: "The best known scheme for multiplying a 5x5 matrix by a 5x5 matrix, one column per multiplication: the coefficients of the entries of each matrix, and where the product goes, positive in blue and negative in orange"
+
+matmul-rank-5-5-6:
+  image:
+    generated: matmul-rank-5-5-6.svg
+    alt_text: "The best known scheme for multiplying a 5x5 matrix by a 5x6 matrix, one column per multiplication: the coefficients of the entries of each matrix, and where the product goes, positive in blue and negative in orange"
+
+matmul-rank-5-6-6:
+  image:
+    generated: matmul-rank-5-6-6.svg
+    alt_text: "The best known scheme for multiplying a 5x6 matrix by a 6x6 matrix, one column per multiplication: the coefficients of the entries of each matrix, and where the product goes, positive in blue and negative in orange"
+
+matmul-rank-6-6-6:
+  image:
+    generated: matmul-rank-6-6-6.svg
+    alt_text: "The best known scheme for multiplying a 6x6 matrix by a 6x6 matrix, one column per multiplication: the coefficients of the entries of each matrix, and where the product goes, positive in blue and negative in orange"

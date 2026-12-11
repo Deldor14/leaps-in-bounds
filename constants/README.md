@@ -49,7 +49,7 @@ If you're not sure a family fits, start a [GitHub Discussion](https://github.com
 
    - `description`: defines the constants precisely, in LaTeX between `$`s. The templates fill in `{k}` and so on for each constant; write a literal brace as `{{` or `}}`.
    - `external_ids`: any of `wikipedia_en`, `wikidata`, `mathworld`, `metamath`, `msc`, `planetmath`, and `oeis`.
-   - `display_type`: `sequence` for one parameter, `grid` for two, with `display_rows` and `display_columns` listing the values to show, or `single` for a family of one constant with no parameters, which then has no templates or `parameter_values`.
+   - `display_type`: `sequence` for one parameter, `grid` for two, with `display_rows` and `display_columns` listing the values to show (with more than two parameters, the columns are values of the last, each row lists values of the others, and `display_row_label` is a template for its label, such as `"{n}×{m}"`), or `single` for a family of one constant with no parameters, which then has no templates or `parameter_values`.
    - `representative_image`: optional, the ID of a constant whose image represents the family.
    - `added_by`: optional, the GitHub username to credit for adding the family (see [Credit](../literature/README.md#credit)).
 

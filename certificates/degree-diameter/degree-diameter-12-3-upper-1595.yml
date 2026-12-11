@@ -1,0 +1,16 @@
+constant: degree-diameter-12-3
+bound: upper
+value: 1595
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.DegreeDiameterThreeAllDegrees
+  theorem: LeapsInBounds.Proofs.DegreeDiameterThreeAllDegrees.upper_twelve
+submitted_by: Deldor14
+date: 2026-12-10
+source: bannai-ito-1981
+notes: >-
+  The full diameter-three theorem excludes both Moore orders and defect
+  one in every degree at least three. In degree twelve, a polynomial
+  identity over the field of seventeen elements contradicts the first
+  two adjacency walk moments at order 1596.
+  Formalized with OpenAI Codex.

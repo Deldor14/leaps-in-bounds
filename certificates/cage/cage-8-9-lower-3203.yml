@@ -1,0 +1,16 @@
+constant: cage-8-9
+bound: lower
+value: 3203
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CageOddGirth
+  theorem: LeapsInBounds.Proofs.CageOddGirth.lower_eight_nine
+submitted_by: Deldor14
+date: 2026-12-10
+source: bannai-ito-1981
+notes: >-
+  Newton's identities imply that the ninth adjacency trace is
+  divisible by nine when all shorter odd traces vanish. Counting the
+  middle edges of these walks at orders 3201 and 3202 contradicts
+  divisibility in both cases. This attains the literature lower bound.
+  Formalized with OpenAI Codex.

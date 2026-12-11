@@ -1,0 +1,11 @@
+constant: matmul-rank-3-4-6
+bound: upper
+value: 54
+kind: witness
+witness:
+  format: matmul
+  file: matmul-rank-3-4-6-upper-54.txt
+submitted_by: daniel-munro
+date: 2026-12-11
+source: novikov-et-al-2025-white-paper
+notes: "The scheme for <3x4x6:54> in Sedoglavic's catalog of fast matrix multiplication algorithms (https://fmm.univ-lille.fr/3x4x6.html, tensor representation, retrieved 2026-12-10), which credits it to Novikov et al. 2025 (AlphaEvolve). Converted to a certificate by Claude Opus 5.5 (an AI agent)."

@@ -80,6 +80,11 @@
     - sorting-network-depth
     - sorting-network-size
 
+- msc: "68Q"
+  name: "Theory of computing"
+  families:
+    - matmul-rank
+
 - msc: "94B"
   name: "Theory of error-correcting codes and error-detecting codes"
   families:

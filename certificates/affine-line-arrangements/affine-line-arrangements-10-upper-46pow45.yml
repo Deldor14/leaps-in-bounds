@@ -1,0 +1,16 @@
+constant: affine-line-arrangements-10
+bound: upper
+value: 666964050017266831101313774948704302169308057501714201740927385964459851776
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.AffineLineSweep
+  theorem: LeapsInBounds.Proofs.AffineLineSweep.upper_ten
+submitted_by: Deldor14
+date: 2026-12-10
+notes: >-
+  The sweep counts at most 46^45 codes for the 45 line pairs. The
+  code records the weak order of crossings and a separate value
+  for parallel pairs. The family research notes give much sharper
+  numerical estimates. This certificate supplies a direct Lean proof
+  for arbitrary real arrangements, including degeneracies.
+  Formalized with OpenAI Codex.

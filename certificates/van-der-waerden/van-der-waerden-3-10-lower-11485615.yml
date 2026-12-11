@@ -1,0 +1,32 @@
+constant: van-der-waerden-3-10
+bound: lower
+value: 11485615
+kind: witness
+witness:
+  format: coloring
+  file: van-der-waerden-3-10-lower-11485615.txt.gz
+submitted_by:
+  github: tridentintelfree
+  name: J.B. Horton
+date: 2026-12-10
+source: horton-2026-twisted-cubic-blocks
+notes: >-
+  A 3-colouring of 0..11485613 with no monochromatic 10-term progression, built as a product
+  (Kim, arXiv:2610.32000, Theorem 2.1) of a 10-polychromatic block of size q = 111 = 3*37 and
+  Kim's 2-colouring of length n = 103474 (Legendre base, P = 11497). The block is a cubic-residue
+  colouring mod 37 twisted by u mod 3: m(u) = (I(u mod 37) + (u mod 3)) mod 3 if 37 does not divide u,
+  else u mod 3, where I(y) is the discrete log of y mod 37, mod 3. Found by J.B. Horton with an AI
+  agent (Claude, Anthropic) doing the SAT search, computation and verification; the formula came from
+  drawing a SAT-found block of size 111 as a 3 x 37 grid. Published on Zenodo, doi:10.5281/zenodo.24872105.
+attestation:
+  by: tridentintelfree
+  checker: https://github.com/tridentintelfree/RNG-coherence-monitor-/blob/0a154bb8b14c0bf06e8ea6c9c63dc9784c071515/research/van-der-waerden/three-colour-3p-family/verify_certificate.py
+  evidence: https://github.com/tridentintelfree/RNG-coherence-monitor-/blob/0a154bb8b14c0bf06e8ea6c9c63dc9784c071515/research/van-der-waerden/three-colour-3p-family/W_3_10_len11485614.txt.gz
+  command: python3 verify_certificate.py W_3_10_len11485614.txt 111 10
+  notes: >-
+    The witness here is the same file (gzip). The checker reads only the colouring and checks the
+    product structure (each residue class mod 111 uses two colours, the missing-colour block is
+    10-polychromatic, all classes encode one base sequence) and then all 594,774,301 progressions of
+    the length-103474 base sequence exhaustively; 25 s on one core. The family's brute-force checker
+    would take well over an hour at this length. sha256 of the uncompressed colouring:
+    1ade86b84f426b9c808479e7eb95b23ee129e4471bcf8f9402d84cfe398ceb2b.

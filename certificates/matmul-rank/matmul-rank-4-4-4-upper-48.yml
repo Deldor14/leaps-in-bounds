@@ -1,0 +1,11 @@
+constant: matmul-rank-4-4-4
+bound: upper
+value: 48
+kind: witness
+witness:
+  format: matmul
+  file: matmul-rank-4-4-4-upper-48.txt
+submitted_by: daniel-munro
+date: 2026-12-11
+source: novikov-et-al-2025-white-paper
+notes: "The scheme for <4x4x4:48> in Sedoglavic's catalog of fast matrix multiplication algorithms (https://fmm.univ-lille.fr/4x4x4.html, tensor representation, retrieved 2026-12-10), which credits it to Novikov et al. 2025 (AlphaEvolve). It's the catalog's rational variant of AlphaEvolve's scheme, from Dumas, Pernet and Sedoglavic (2025); AlphaEvolve's own used complex coefficients. Converted to a certificate by Claude Opus 5.5 (an AI agent)."
