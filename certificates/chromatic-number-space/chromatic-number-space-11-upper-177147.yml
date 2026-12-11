@@ -1,0 +1,16 @@
+constant: chromatic-number-space-11
+bound: upper
+value: 177147
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.ChromaticNumberEleven
+  theorem: LeapsInBounds.Proofs.ChromaticNumberEleven.upper
+submitted_by: Deldor14
+date: 2026-12-10
+source: arman-bondarenko-prymak-radchenko-2021
+notes: >-
+  Formal proof of the known bound via an even-sum lattice and a half-shift
+  in ten coordinates. Two-layer rounding gives a covering radius strictly
+  below the shortest nonzero lattice-vector length. The coloring uses the
+  coordinate residues of nearest sites modulo three. Formalized with
+  OpenAI Codex.

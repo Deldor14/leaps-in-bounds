@@ -1,0 +1,15 @@
+constant: cage-3-16
+bound: lower
+value: 512
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CageRegularOctagon
+  theorem: LeapsInBounds.Proofs.CageRegularOctagon.lower_3_16
+submitted_by: Deldor14
+date: 2026-12-10
+source: biggs-ito-1980
+notes: >-
+  Equal thick parameters are impossible for a generalized octagon.
+  The trace of a weighted adjacency polynomial excludes the Moore order
+  510, and cubic regularity excludes 511. The published lower bound is 514.
+  Formalized with OpenAI Codex.

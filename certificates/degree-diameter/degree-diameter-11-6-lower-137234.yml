@@ -1,0 +1,12 @@
+constant: degree-diameter-11-6
+bound: lower
+value: 137234
+kind: witness
+witness:
+  format: generator
+  file: degree-diameter-11-6-lower-137234.py
+  output: sparse6
+  output_sha256: "0f3136bae24be2cc938d4a59ecc2866bf1a873d38ec5125fbcc11201ee5f21d7"
+submitted_by: himin397
+date: 2026-12-10
+notes: 'The witness of degree-diameter-10-6-lower-137234, used for a larger degree: D. Yugeswardeenoo''s 10-regular graph of diameter 6 on 137234 vertices (doi:10.5281/zenodo.24478282, CC BY 4.0). The generator is a copy of that certificate''s, and prints the same graph. A graph of maximum degree at most 10 and diameter at most 6 also has maximum degree at most 11 and diameter at most 6, so N(11,6) >= N(10,6) >= 137234. This isn''t a new result and is below the record of 194758 for N(11,6); it is given because the certified bound for this constant was 4000. Prepared and checked with this repository''s checker by Claude Fable 5.2, an AI agent; the graph and its encoding are the work of its author and of that certificate''s submitter.'

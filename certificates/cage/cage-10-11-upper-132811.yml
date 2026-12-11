@@ -3,20 +3,15 @@ bound: upper
 value: 132811
 kind: witness
 witness:
-  format: sparse6
-  url: https://zenodo.org/records/24060987/files/k10_g11_n132811.s6
-  sha256: 4399b84229c5a258c010cda0d5b22a3de2f0aae4af3cccdd86c9611952416ba9
-submitted_by: daniel-munro
-date: 2026-12-01
+  format: generator
+  file: cage-10-11-upper-132811.py
+  output: sparse6
+  output_sha256: "de3afe1cad2d84c1481a9320d44230703e0e5cca01ff72e7e33426ddddcdb4cd"
+submitted_by: weiwenlan
+date: 2026-12-10
 source: taghiyev-2026-11-08-cages
-attestation:
-  by: daniel-munro
-  checker: https://github.com/daniel-munro/leaps-in-bounds/blob/62f36d856328188db8864aa111f63cb4ca5d92a3/scripts/certificates/families/cage.py
-  command: cage_check_witness from scripts/certificates/families/cage.py, called with k = 10, g = 11 and the downloaded file as a sparse6 witness
-  notes: >-
-    The family's own checker, at the commit linked, passed the file in 49.5 s on a laptop.
-    The file is over the size limit even with xz.
 notes: >-
   A 10-regular graph of girth 11 on 132811 vertices, from S. Taghiyev's Zenodo deposit
-  (doi:10.5281/zenodo.24060987; CC BY 4.0, downloaded 2026-12-01; the MD5 checksum matches the one Zenodo lists).
-  Checked by Claude Opus 5.5, an AI agent.
+  (doi:10.5281/zenodo.24060987; CC BY 4.0). The deterministic generator losslessly reconstructs
+  the deposited adjacency data from a compact local delta encoding and emits sparse6;
+  it uses no network or external files. Written and run by an AI agent (GitHub Copilot).

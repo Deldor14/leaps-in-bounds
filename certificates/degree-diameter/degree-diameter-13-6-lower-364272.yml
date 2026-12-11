@@ -1,0 +1,12 @@
+constant: degree-diameter-13-6
+bound: lower
+value: 364272
+kind: witness
+witness:
+  format: generator
+  file: degree-diameter-13-6-lower-364272.py
+  output: sparse6
+  output_sha256: "2f945538c218653fbdd959577e86449bbec9a9ca3f3b331e4fb14d2e0de0bf2f"
+submitted_by: himin397
+date: 2026-12-10
+notes: 'The witness of degree-diameter-12-6-lower-364272, used for a larger degree: D. Yugeswardeenoo''s 12-regular graph of diameter 6 on 364272 vertices (doi:10.5281/zenodo.24478282, CC BY 4.0). The generator is a copy of that certificate''s, and prints the same graph. A graph of maximum degree at most 12 and diameter at most 6 also has maximum degree at most 13 and diameter at most 6, so N(13,6) >= N(12,6) >= 364272. This isn''t a new result and is below the record of 538740 for N(13,6); it is given because the certified bound for this constant was 4000. Prepared and checked with this repository''s checker by Claude Fable 5.2, an AI agent; the graph and its encoding are the work of its author and of that certificate''s submitter.'

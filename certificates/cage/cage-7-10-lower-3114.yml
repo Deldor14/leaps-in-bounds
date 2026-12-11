@@ -1,0 +1,15 @@
+constant: cage-7-10
+bound: lower
+value: 3114
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CageExcessTwoSpectrum
+  theorem: LeapsInBounds.Proofs.CageExcessTwoSpectrum.lower_seven_ten
+submitted_by: Deldor14
+date: 2026-12-10
+source: biggs-ito-1980
+notes: >-
+  The regular generalized pentagon obstruction excludes Moore equality.
+  At excess two, the two antipodal spectra force both 5q²+4 and 5q²−4
+  to be squares, with q one less than the degree. Odd degree excludes
+  odd orders. Formalized with OpenAI Codex.

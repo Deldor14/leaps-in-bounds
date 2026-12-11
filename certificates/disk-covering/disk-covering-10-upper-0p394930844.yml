@@ -1,0 +1,15 @@
+constant: disk-covering-10
+bound: upper
+value: '0.394930844'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.DiskCoveringTen
+  theorem: LeapsInBounds.Proofs.DiskCoveringTen.upper
+submitted_by: Deldor14
+date: 2026-12-10
+source: nagy-1975
+notes: >-
+  The central disk and nine equally spaced outer disks realize the exact
+  construction radius 1/(1+2 cos(2π/9)). The certificate rounds this
+  radius upward using the cubic satisfied by 2 cos(2π/9). See also
+  G. Fejes Tóth (2005). Formalized with OpenAI Codex.

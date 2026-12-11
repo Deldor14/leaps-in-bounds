@@ -1,0 +1,16 @@
+constant: degree-diameter-14-7
+bound: lower
+value: 3691038
+kind: witness
+witness:
+  format: cayley-metacyclic
+  data:
+    M: 78
+    N: 47321
+    r: 13955
+    connection_set: [[11, 40061], [12, 3293], [28, 33783], [31, 7506], [32, 18597], [37, 9513],
+                     [39, 1185], [41, 21844], [46, 16999], [47, 18375], [50, 24211], [66, 332],
+                     [67, 19511]]
+submitted_by: himin397
+date: 2026-12-10
+notes: 'The witness of degree-diameter-13-7-lower-3691038, used for a larger degree: Nishant Bhakar''s 13-regular Cayley graph of diameter 7 on 3691038 vertices (https://github.com/f4t4nt/degree-diameter-graphs/blob/937a820/graphs/deg13/dia7/construction.json). The group and the connection set are that certificate''s, unchanged. A graph of maximum degree at most 13 and diameter at most 7 also has maximum degree at most 14 and diameter at most 7, so N(14,7) >= N(13,7) >= 3691038. This isn''t a new result and is below the record of 6333203 for N(14,7); it is given because the certified bound for this constant was 4000. Prepared and checked with this repository''s checker by Claude Fable 5.2, an AI agent; the graph and its encoding are the work of its author and of that certificate''s submitter.'

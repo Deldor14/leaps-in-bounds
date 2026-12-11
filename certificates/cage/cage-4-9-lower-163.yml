@@ -1,0 +1,17 @@
+constant: cage-4-9
+bound: lower
+value: 163
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CageGirthNine
+  theorem: LeapsInBounds.Proofs.CageGirthNine.lower_four_nine
+submitted_by: Deldor14
+date: 2026-12-10
+source: bannai-ito-1981
+notes: >-
+  The diameter-four Moore obstruction excludes 161 vertices. At 162
+  vertices the unique vertex outside each radius-four ball gives an
+  involution. Its matrix and the first four distance matrices force
+  the length-eleven walk trace to be one modulo eleven, contradicting
+  the finite-field trace theorem. The strongest literature bound is 165.
+  Formalized with OpenAI Codex.

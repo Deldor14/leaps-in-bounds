@@ -90,16 +90,23 @@ def generate_grid_html(
     family: Mapping[str, Any],
     constants: Mapping[str, Mapping[str, Any]],
 ) -> str:
-    """Generate HTML table for a family with two parameters."""
-    param1, param2 = family['parameters']
+    """Generate HTML table for a family with two or more parameters: the
+    columns are values of the last, and the rows values of the others, given
+    as lists and labeled by display_row_label when there are more than one."""
+    *row_params, col_param = family['parameters']
     rows = family['display_rows']
     cols = family['display_columns']
+    if len(row_params) == 1:
+        rows = [[r] for r in rows]
+        row_label = '{' + row_params[0] + '}'
+    else:
+        row_label = family['display_row_label']
     
     html = [
         '<div class="table-responsive">',
         '  <table class="table table-bordered border-secondary-subtle align-middle constant-grid w-auto">',
         '    <thead>',
-        f'      <tr><th scope="col">{param1}\\{param2}</th>'
+        f'      <tr><th scope="col">{row_label.format(**{q: q for q in row_params})}\\{col_param}</th>'
     ]
     
     # Column headers
@@ -111,9 +118,10 @@ def generate_grid_html(
     
     # Table cells
     for r in rows:
-        html.append(f'      <tr><th scope="row">{r}</th>')
+        row_values = dict(zip(row_params, r, strict=True))
+        html.append(f'      <tr><th scope="row">{row_label.format(**row_values)}</th>')
         for c in cols:
-            const_id = family['id_template'].format(**{param1: r, param2: c})
+            const_id = family['id_template'].format(**row_values, **{col_param: c})
             
             if const_id not in constants:
                 html.append('        <td class="table-secondary"></td>')
