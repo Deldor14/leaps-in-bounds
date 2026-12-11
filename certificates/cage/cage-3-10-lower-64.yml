@@ -1,0 +1,15 @@
+constant: cage-3-10
+bound: lower
+value: 64
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CageDecagon
+  theorem: LeapsInBounds.Proofs.CageDecagon.lower_3_10
+submitted_by: Deldor14
+date: 2026-12-10
+source: okeefe-wong-1980
+notes: >-
+  Partial certificate toward the published value 70. At the even Moore
+  order 62, the exact radial walk counts violate the length-ten versus
+  length-two trace congruence modulo five. Cubic regularity excludes 63.
+  Formalized with OpenAI Codex.

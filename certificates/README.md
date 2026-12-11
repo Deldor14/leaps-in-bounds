@@ -407,6 +407,27 @@ Formal statements are in [`formal/LeapsInBounds/Statements/SortingNetwork.lean`]
 
 Witnesses can certify upper bounds only. A witness for `S(n) <= L` or `D(n) <= L` uses `format: comparators`: a sorting network on `n` wires, as its comparators `i,j` in order, separated by whitespace, with at most `L` comparators or depth at most `L`. Writing each step's comparators on one line is clearer, but not needed. For example, `'0,2 1,3 0,1 2,3 1,2'` for `S(4) <= 5` and `D(4) <= 3`. The checker uses the 0-1 principle, and checks only the inputs that the network's first comparators can output, so it's fastest when they make a full layer.
 
+### Ranks of matrix multiplication tensors: `matmul-rank-{n}-{m}-{p}`
+
+Formal statements are in [`formal/LeapsInBounds/Statements/MatMulRank.lean`](../formal/LeapsInBounds/Statements/MatMulRank.lean). The tensor of multiplying an `n × m` matrix by an `m × p` matrix is `⟨n,m,p⟩ = ∑ a_ij ⊗ b_jk ⊗ c_ki`, and its rank is over `ℂ`. Constants are listed only for `n <= m <= p`, since permuting `n`, `m` and `p` doesn't change the rank.
+
+- `LowerBound n m p r` means `R(⟨n,m,p⟩) >= r`: the tensor isn't a sum of fewer than `r` terms `u ⊗ v ⊗ w`.
+- `UpperBound n m p r` means `R(⟨n,m,p⟩) <= r`: it's a sum of at most `r` such terms.
+
+Witnesses can certify upper bounds only. A witness for `R(⟨n,m,p⟩) <= r` uses `format: matmul`: at most `r` lines, one per term, each with the coefficients of `u` (an `n × m` matrix), `v` (`m × p`) and `w` (`p × n`), each row by row and separated by whitespace, with semicolons between the three matrices. Coefficients are integers or fractions, such as `-1` or `1/2`, so schemes that need irrational or complex coefficients can't be given yet. The checker computes the sum exactly. Each term is one multiplication of a combination of the entries of `A` by one of `B`, and entry `(i, k)` of `A B` gets that product times `w_ki`. For example, Strassen's `R(⟨2,2,2⟩) <= 7` in a symmetric form:
+
+```
+1 0 0 1 ; 1 0 0 1 ; 1 0 0 1
+0 1 0 -1 ; 0 0 1 1 ; 1 0 0 0
+-1 0 1 0 ; 1 1 0 0 ; 0 0 0 1
+1 1 0 0 ; 0 0 0 1 ; -1 0 1 0
+1 0 0 0 ; 0 1 0 -1 ; 0 0 1 1
+0 0 0 1 ; -1 0 1 0 ; 1 1 0 0
+0 0 1 1 ; 1 0 0 0 ; 0 1 0 -1
+```
+
+Schemes valid only in characteristic 2, such as many found by flip-graph searches before they are lifted to the integers, don't certify a bound here.
+
 ### Snake-in-the-box and coil-in-the-box: `snake-in-the-box-{n}` and `coil-in-the-box-{n}`
 
 Formal statements are in [`formal/LeapsInBounds/Statements/SnakeInTheBox.lean`](../formal/LeapsInBounds/Statements/SnakeInTheBox.lean). The vertices of the hypercube `Q_n` are the binary vectors of length `n`, two of them adjacent if they differ in one coordinate. A snake is an induced path in `Q_n` (its vertices are adjacent only when consecutive), and a coil is an induced cycle. Lengths count edges.

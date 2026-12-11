@@ -47,6 +47,8 @@ for constant in constants.values():
 for family in families.values():
     if 'display_rows' in family:
         del family['display_rows']
+    if 'display_row_label' in family:
+        del family['display_row_label']
     if 'display_columns' in family:
         del family['display_columns']
     if 'parameter_values' in family:

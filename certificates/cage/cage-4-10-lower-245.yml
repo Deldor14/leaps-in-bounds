@@ -1,0 +1,17 @@
+constant: cage-4-10
+bound: lower
+value: 245
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CageEvenTwo
+  theorem: LeapsInBounds.Proofs.CageEvenTwo.lower_four_ten
+submitted_by: Deldor14
+date: 2026-12-10
+source: biggs-ito-1980
+notes: >-
+  At order 244 the four edges outside each radius-four ball form a
+  star. Its center is at distance six. The antipodal matrix and
+  parity classes force the fourteenth adjacency trace to be one
+  modulo seven, while Frobenius gives three. Together with the
+  exclusions of 242 and 243 on this branch, this reaches the
+  literature lower bound. Formalized with OpenAI Codex.

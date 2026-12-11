@@ -1,0 +1,17 @@
+constant: degree-diameter-16-3
+bound: upper
+value: 3855
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.DegreeDiameterThreeLargeDegree
+  theorem: LeapsInBounds.Proofs.DegreeDiameterThreeLargeDegree.upper_sixteen
+submitted_by: Deldor14
+date: 2026-12-10
+source: bannai-ito-1981
+notes: >-
+  In every degree d at least thirteen, the two nonprincipal cubic
+  factors for a defect-one graph of diameter three are irreducible
+  over the rationals. Their degrees and next coefficients force the
+  factor 3d+1 to divide 13, an impossibility. Combining this with
+  the Moore obstruction gives 3855 in degree sixteen.
+  Formalized with OpenAI Codex.
