@@ -1,0 +1,15 @@
+constant: disk-covering-22
+bound: upper
+value: '0.25325145984'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.DiskCoveringTwentyTwo
+  theorem: LeapsInBounds.Proofs.DiskCoveringTwentyTwo.upper
+submitted_by: Deldor14
+date: 2026-12-10
+source: liyang1145-2026
+notes: >-
+  Published centers from Liyang1145/DiskCoveringProofs at revision 6869e8a,
+  interpreted as rational numbers. The proof checks each clipped nearest-site
+  cell in the Lean kernel at the stated outward-rounded radius. Formalized
+  with OpenAI Codex.

@@ -1,0 +1,15 @@
+constant: disk-covering-17
+bound: upper
+value: '0.29853158925644'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.DiskCoveringSeventeen
+  theorem: LeapsInBounds.Proofs.DiskCoveringSeventeen.upper
+submitted_by: Deldor14
+date: 2026-12-10
+source: vonequinox-2026
+notes: >-
+  Rational centers rounded from entries 22 through 55 of the published
+  Krawczyk midpoint for the 17-disk configuration. The Lean kernel
+  checks the covering via rational nearest-site cells. Formalized with
+  OpenAI Codex.

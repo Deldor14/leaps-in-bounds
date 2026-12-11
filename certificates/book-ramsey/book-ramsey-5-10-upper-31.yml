@@ -1,0 +1,21 @@
+constant: book-ramsey-5-10
+bound: upper
+value: 31
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BookRamsey51031.Upper
+  theorem: LeapsInBounds.Proofs.BookRamsey51031.upper
+submitted_by:
+  github: iFrav
+  name: Ruslan Varfolomeev
+date: 2026-12-10
+notes: >-
+  Found and formalised with AI agents (Claude Opus 5.5 and Claude Fable 5.2 in Claude Code) and
+  ChatGPT (GPT-6.2), directed by Ruslan Varfolomeev. The modular trace argument for 14^31, the
+  tight-set theorem with the identity at tight vertices, and three universal-vertex case analyses
+  are due to ChatGPT (GPT-6.2). A graph on 31 vertices with no red B_5 and no blue B_10 has one of
+  531 degree histograms, all checked in the kernel. 381 are excluded by plain counting of the row
+  deficits of A^2; 124 with degrees in 12..16 and 21 near-regular ones by the tight-set theorem
+  (two trace inequalities for the shifted adjacency matrix on a set of tight vertices); 14^31 by a
+  modular trace obstruction; and 4 by a local count at a tight vertex. Improves Rousseau and
+  Sheehan (1978), 32.

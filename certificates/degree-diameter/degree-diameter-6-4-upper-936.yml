@@ -1,0 +1,16 @@
+constant: degree-diameter-6-4
+bound: upper
+value: 936
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.DegreeDiameterMooreQuartic
+  theorem: LeapsInBounds.Proofs.DegreeDiameterMooreQuartic.upper_six_four
+submitted_by: Deldor14
+date: 2026-12-10
+source: damerell-1973
+notes: >-
+  For every maximum degree at least three, a graph of diameter at most
+  four falls short of the Moore bound. The proof uses the four roots
+  of the nonprincipal polynomial and the eigenvalue multiplicity identity.
+  At degree six this certifies 936. The literature upper bound is 934.
+  Formalized with OpenAI Codex.

@@ -1,0 +1,14 @@
+constant: coil-in-the-box-7
+bound: upper
+value: 60
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.ShellLPBounds
+  theorem: LeapsInBounds.Proofs.ShellLPBounds.coil_7_upper
+submitted_by: pinetail-a
+date: 2026-12-10
+source: deimer-1985
+notes: >-
+  Formalized with Google Gemini. End-to-end complement-shell LP dual
+  certificate from IsCoil in Q_7 combining shell identities, C3 pairing cut
+  (c3_coil_n78), and even cycle parity.

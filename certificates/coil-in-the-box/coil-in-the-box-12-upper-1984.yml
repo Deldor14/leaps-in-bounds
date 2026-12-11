@@ -1,0 +1,15 @@
+constant: coil-in-the-box-12
+bound: upper
+value: 1984
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.ShellLPBounds
+  theorem: LeapsInBounds.Proofs.ShellLPBounds.coil_12_upper
+submitted_by: pinetail-a
+date: 2026-12-10
+source: hashimoto-2026-snake-coil
+notes: >-
+  Formalized with Google Gemini. End-to-end complement-shell LP dual
+  certificate from IsCoil in Q_12 combining shell identities, C3 cut,
+  34-pattern P_8 3-leaf star cut (zemor_c5_star), F5_coil_p0_t10, and even
+  parity.

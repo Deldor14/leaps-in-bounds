@@ -1,0 +1,14 @@
+constant: snake-in-the-box-13
+bound: upper
+value: 3979
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.ShellLPBounds
+  theorem: LeapsInBounds.Proofs.ShellLPBounds.snake_13_upper
+submitted_by: pinetail-a
+date: 2026-12-10
+notes: >-
+  Formalized with Google Gemini. End-to-end complement-shell LP dual
+  certificate from IsSnake in Q_13 using the sharpened open-snake C3 bound
+  (RHS 12n - 12), 34-pattern P_8 3-leaf star cut, and F5_univ_p0_t11,
+  improving the catalogued upper bound from 3980 to 3979.

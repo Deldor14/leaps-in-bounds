@@ -1,0 +1,15 @@
+constant: cage-3-14
+bound: lower
+value: 256
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CageRegularHeptagon
+  theorem: LeapsInBounds.Proofs.CageRegularHeptagon.lower_3_14
+submitted_by: Deldor14
+date: 2026-12-10
+source: biggs-ito-1980
+notes: >-
+  The regular generalized heptagon obstruction rules out the even Moore
+  order 254 in degree three. The handshake lemma excludes 255. This is
+  a partial certificate toward the published lower bound of 262.
+  Formalized with OpenAI Codex.

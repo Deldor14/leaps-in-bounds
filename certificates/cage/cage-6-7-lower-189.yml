@@ -1,0 +1,17 @@
+constant: cage-6-7
+bound: lower
+value: 189
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CageSevenExcess
+  theorem: LeapsInBounds.Proofs.CageSevenExcess.lower_six
+submitted_by: Deldor14
+date: 2026-12-10
+source: bannai-ito-1981
+notes: >-
+  The radius-three Moore ball covers all but one vertex at order 188.
+  Its symmetric missing-vertex matrix is an involution. Over the field
+  of five elements the same polynomial divisibility as for degree six
+  and diameter three now gives a nonzero trace residue at this order.
+  The Moore graph obstruction separately excludes order 187.
+  Formalized with OpenAI Codex.

@@ -1,0 +1,11 @@
+constant: matmul-rank-5-5-5
+bound: upper
+value: 93
+kind: witness
+witness:
+  format: matmul
+  file: matmul-rank-5-5-5-upper-93.txt
+submitted_by: daniel-munro
+date: 2026-12-11
+source: moosbauer-poole-2025
+notes: "The scheme for <5x5x5:93> in Sedoglavic's catalog of fast matrix multiplication algorithms (https://fmm.univ-lille.fr/5x5x5.html, tensor representation, retrieved 2026-12-10), which credits it to Moosbauer and Poole 2025. Converted to a certificate by Claude Opus 5.5 (an AI agent)."

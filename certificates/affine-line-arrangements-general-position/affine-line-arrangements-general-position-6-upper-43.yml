@@ -1,0 +1,17 @@
+constant: affine-line-arrangements-general-position-6
+bound: upper
+value: 43
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.AffineGeneralSix
+  theorem: LeapsInBounds.Proofs.AffineGeneralSix.upper
+submitted_by: Deldor14
+date: 2026-12-10
+source: klee-1938
+notes: >-
+  The six-line count attributed to R. Klee (1938) by G. Ringel (1956).
+  Helly's theorem reconstructs the covectors from twenty signed triples.
+  Extending the 62 five-label masks through the four-label packet
+  inequalities yields 908 consistent masks. Every such mask is a signed
+  relabeling of one of 43 representatives. This matches the 43
+  witnesses already certified in the registry. Formalized with OpenAI Codex.

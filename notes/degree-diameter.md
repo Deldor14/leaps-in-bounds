@@ -140,6 +140,10 @@ Adding a false twin of a vertex (a new vertex joined to the same neighbors) keep
 
 That graph is too big for sparse6 under the size limit, but it's made of 624 copies of the Hamming graph H(4,4) whose lines are matched in pairs, each pair joined as K_{4,4}, so the `hamming-lines` format stores only the matching and the clone sources (377 kB). See certificates/README.md. The degree-diameter checker runs a numpy BFS from 512 vertices at a time, as bits of eight 64-bit words per vertex, instead of a Python big-integer BFS per vertex: the 167680-vertex graph takes about 2.5 minutes.
 
+## Carrying witnesses over
+
+The statements ask for maximum degree at most d and diameter at most k, so a witness for (d', k') is also one for every (d, k) with d >= d' and k >= k'. It needs no new graph: a `cayley-metacyclic` witness is copied as it is, and a generator under a new file name. The carried witness costs what its own check costs, since the checker does the same work on it. This matters only where a constant's own certificates lag far behind its neighbours', and the best carried witness is often well under half the record. Where Bhakar's `construction.json` files (see [above](#the-cayley-metacyclic-witness-format)) have a below-record graph for the constant itself, it does much better than carrying over (about 99% of the record for (6,10), (13,7) and (13,8)).
+
 ## Upper bounds below the Moore bound: Damerell's argument in Lean
 
 `LeapsInBounds.Proofs.DegreeDiameterDamerell` proves N(d,k) <= M(d,k) - 2 for odd d and k >= 3, one pair (d,k) at a time, by Damerell's argument (`damerell-1973`) as presented in Steller's MSc thesis (University of Delaware, 2020), chapter 5.
