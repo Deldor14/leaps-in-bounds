@@ -1,0 +1,15 @@
+constant: degree-diameter-4-3
+bound: upper
+value: 51
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.DegreeDiameterThreeDefectOne
+  theorem: LeapsInBounds.Proofs.DegreeDiameterThreeDefectOne.upper
+submitted_by: Deldor14
+date: 2026-12-10
+source: bannai-ito-1981
+notes: >-
+  The excess of the short nonbacktracking walk counts at order 52 is a
+  symmetric permutation matrix. A trace identity over the field of five
+  elements excludes this order. The strongest literature bound is 50.
+  Formalized with OpenAI Codex.

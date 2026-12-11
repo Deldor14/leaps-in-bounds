@@ -1,0 +1,26 @@
+constant: matmul-rank-2-3-3
+bound: upper
+value: 15
+kind: witness
+witness:
+  format: matmul
+  data: |
+    0 0 0 1 0 0 ; 1 0 -1 -1 0 0 0 0 0 ; 1 1 0 0 0 0
+    0 1 0 0 0 0 ; 0 -1 0 0 1 -1 0 0 0 ; 0 0 1 1 0 0
+    0 0 1 0 0 0 ; 0 0 -1 0 0 0 0 -1 1 ; 0 0 0 0 1 0
+    0 0 0 0 0 1 ; 0 0 0 0 0 -1 -1 0 1 ; 0 0 0 0 0 1
+    1 1 0 0 0 0 ; 0 1 0 0 0 0 0 0 0 ; 1 0 1 0 0 0
+    1 0 1 0 0 0 ; 0 0 1 0 0 0 0 0 0 ; 1 1 0 0 1 1
+    1 0 0 -1 0 0 ; 1 -1 0 0 0 0 -1 0 0 ; 1 0 0 0 0 0
+    0 1 0 1 0 0 ; 0 -1 0 1 0 0 0 0 0 ; 1 0 0 -1 0 0
+    0 0 0 1 1 0 ; 0 0 0 1 0 0 0 0 0 ; 0 1 0 1 0 0
+    0 1 0 0 -1 0 ; 0 0 0 1 -1 0 0 1 0 ; 0 0 0 1 0 0
+    0 0 0 0 1 1 ; 0 0 0 0 0 1 0 0 0 ; 0 0 1 1 1 1
+    1 0 1 -1 0 0 ; 0 0 -1 0 0 0 1 0 0 ; 1 1 0 0 0 1
+    0 1 0 0 -1 -1 ; 0 0 0 0 0 1 0 -1 0 ; 0 0 1 1 1 0
+    0 1 1 0 -1 -1 ; 0 0 0 0 0 0 0 1 0 ; 0 0 1 0 1 0
+    -1 0 -1 1 0 1 ; 0 0 0 0 0 0 1 0 0 ; 0 1 0 0 0 1
+submitted_by: daniel-munro
+date: 2026-12-11
+source: hopcroft-kerr-1971
+notes: "The scheme for <2x3x3:15> in Sedoglavic's catalog of fast matrix multiplication algorithms (https://fmm.univ-lille.fr/2x3x3.html, tensor representation, retrieved 2026-12-10), which credits it to Hopcroft and Kerr 1971. Converted to a certificate by Claude Opus 5.5 (an AI agent)."

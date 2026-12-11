@@ -1,0 +1,14 @@
+constant: cage-7-7
+bound: lower
+value: 304
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CageOddMoore
+  theorem: LeapsInBounds.Proofs.CageOddMoore.lower_7_7
+submitted_by: Deldor14
+date: 2026-12-10
+source: bannai-ito-1981
+notes: >-
+  At the Moore order 302, a graph of girth seven would have diameter
+  three, contrary to the checked bound on N(7,3). Degree seven forces
+  even order, also excluding 303. Formalized with OpenAI Codex.

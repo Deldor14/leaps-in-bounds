@@ -1,0 +1,12 @@
+constant: kissing-number-8
+bound: upper
+value: 240
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.KissingDelsarteBounds
+  theorem: LeapsInBounds.Proofs.KissingDelsarteBounds.kissing_8_upper
+submitted_by: pinetail-a
+date: 2026-12-10
+source: odlyzko-sloane-1979
+notes: >-
+  Formalized with Google Gemini. Exact kissing number upper bound matching the E8 lattice (Odlyzko-Sloane 1979 / Levenshtein 1979), proved via Delsarte's linear programming bound with the degree-6 rational Gegenbauer certificate f_8(t) = (t+1)(t+1/2)^2 t^2 (t-1/2).

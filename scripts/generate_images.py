@@ -44,6 +44,7 @@ from certificates.families.cap_set import is_cap, read_ternary_points
 from certificates.families.golomb import read_marks
 from certificates.families.isosceles_set import affine_dimension, is_isosceles_set, read_radical_points
 from certificates.families.kissing_number import orbit_closure, read_symmetries, read_vectors
+from certificates.families.matmul_rank import matmul_rank_check_witness, read_matrix as read_coefficients
 from certificates.families.multicolor_ramsey import has_monochromatic_triangle
 from certificates.families.no_three_in_line import read_grid_points
 from certificates.families.nonoverlapping_code import first_overlap, read_code
@@ -2314,6 +2315,61 @@ def render_ternary_covering_code(constant_id: str, n: int, R: int) -> Svg | None
 # Zarankiewicz numbers #
 ########################
 
+def render_matmul_rank(constant_id: str, n: int, m: int, p: int) -> Svg | None:
+    """The best known scheme for multiplying an n x m matrix A by an m x p
+    matrix B: one column per multiplication, with the coefficients of A
+    (n x m) at the top, of B (m x p) in the middle, and at the bottom where
+    the product goes in A B (n x p, the transpose of w). Positive
+    coefficients are blue and negative ones orange, lighter for magnitudes
+    below 1 and darker above."""
+    cert = witness(constant_id, "upper")
+    if cert is None:
+        return None
+    matmul_rank_check_witness({"n": n, "m": m, "p": p}, "upper", cert["value"], cert)
+    terms = []
+    for line in read_witness_data(cert).splitlines():
+        if line.strip():
+            a, b, c = line.split(";")
+            w = read_coefficients(c, p, n, "")
+            terms.append([read_coefficients(a, n, m, ""), read_coefficients(b, m, p, ""),
+                          {(i, k): x for (k, i), x in w.items()}])
+    shapes = [(n, m), (m, p), (n, p)]
+    gap, sep = 0.3, 1.2
+    tile_w = max(m, p)
+    tile_h = n + m + n + 2 * gap
+    r = len(terms)
+
+    def layout(k: int) -> tuple[float, float]:
+        rows = -(-r // k)
+        return k * tile_w + (k - 1) * sep, rows * tile_h + (rows - 1) * sep
+
+    # As close to a 3:2 landscape as the rows allow, with the last row as full as possible
+    cols = min(range(1, r + 1), key=lambda k: (abs(math.log(layout(k)[0] / layout(k)[1] / 1.5)) + ((-r) % k) / k))
+    width, height = layout(cols)
+    svg = Svg(0, 0, width, height)
+    backgrounds = []
+    classes: dict[str, list[str]] = {}
+    for t, term in enumerate(terms):
+        x0 = (t % cols) * (tile_w + sep)
+        top = height - (t // cols) * (tile_h + sep)
+        for matrix, (rows, columns) in zip(term, shapes):
+            backgrounds.append(svg.rect(x0, top - rows, columns, rows))
+            for (i, j), x in matrix.items():
+                color = EDGE if x > 0 else PALETTE[1]
+                if abs(x) < 1:
+                    color = mix(color, "#ffffff", 0.5)
+                elif abs(x) > 1:
+                    color = mix(color, INK, 0.4)
+                px, py = svg.x(x0 + j + 0.08), svg.y(top - i - 0.08)
+                size = 0.84 * svg.scale
+                classes.setdefault(color, []).append(f"M{num(px)} {num(py)}h{num(size)}v{num(size)}h-{num(size)}z")
+            top -= rows + gap
+    svg.add(svg.group(backgrounds, fill="#f1f3f5"))
+    for color, cells in classes.items():
+        svg.add(svg.path("".join(cells), fill=color))
+    return svg
+
+
 def render_zarankiewicz(constant_id: str, n: int, t: int) -> Svg | None:
     """The best known n x n matrix with no t x t submatrix of 1s, with a
     filled square for each 1."""
@@ -2345,6 +2401,7 @@ def ints(constant_id: str, prefix: str) -> list[int]:
 # Each family maps a constant ID to an image, or None if it can't draw that one
 FAMILIES: dict[str, tuple[str, Callable[[str], Svg | None]]] = {
     "ramsey": ("ramsey-", lambda c: render_ramsey(c, *ints(c, "ramsey-"))),
+    "matmul-rank": ("matmul-rank-", lambda c: render_matmul_rank(c, *ints(c, "matmul-rank-"))),
     "book-ramsey": ("book-ramsey-", lambda c: render_book_ramsey(c, *ints(c, "book-ramsey-"))),
     "van-der-waerden": ("van-der-waerden-", lambda c: render_van_der_waerden(c, *ints(c, "van-der-waerden-"))),
     "cage": ("cage-", lambda c: render_cage(c, *ints(c, "cage-"))),

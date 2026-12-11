@@ -20,6 +20,7 @@ public import LeapsInBounds.Statements.IsoscelesSet
 public import LeapsInBounds.Statements.KissingNumber
 public import LeapsInBounds.Statements.LebesgueCover
 public import LeapsInBounds.Statements.LineArrangement
+public import LeapsInBounds.Statements.MatMulRank
 public import LeapsInBounds.Statements.MoserWorm
 public import LeapsInBounds.Statements.MovingSofa
 public import LeapsInBounds.Statements.MulticolorRamsey

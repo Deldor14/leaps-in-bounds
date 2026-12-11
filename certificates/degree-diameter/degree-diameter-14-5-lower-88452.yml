@@ -1,0 +1,12 @@
+constant: degree-diameter-14-5
+bound: lower
+value: 88452
+kind: witness
+witness:
+  format: generator
+  file: degree-diameter-14-5-lower-88452.py
+  output: sparse6
+  output_sha256: "be64632568c6577ac50da2177da8f0bdb57e522b6de52a7fe87ef7785ee38a82"
+submitted_by: himin397
+date: 2026-12-10
+notes: 'The witness of degree-diameter-13-5-lower-88452, used for a larger degree: Mizuno''s 13-regular graph of diameter 5 on 88452 vertices (https://github.com/rmizuno42/ddp/tree/9723ef1/results/degree13-diameter5, CC BY 4.0). The generator is a copy of that certificate''s, and prints the same graph. A graph of maximum degree at most 13 and diameter at most 5 also has maximum degree at most 14 and diameter at most 5, so N(14,5) >= N(13,5) >= 88452. This isn''t a new result and is below the record of 95790 for N(14,5); it is given because the certified bound for this constant was 4000. Prepared and checked with this repository''s checker by Claude Fable 5.2, an AI agent; the graph and its encoding are the work of its author and of that certificate''s submitter.'
